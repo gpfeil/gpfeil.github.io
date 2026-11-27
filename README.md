@@ -20,9 +20,15 @@ Ask Claude ("add a tile about X, with this link/image"), or copy a block in `til
 
 1. Create a repo named `gpfeil.github.io` (or use an existing one).
 2. Upload everything in this folder to the repo's root.
-3. Settings → Pages → Deploy from branch → `main` / root.
+3. Settings → Pages → Build and deployment → Source: **GitHub Actions** (the workflow in `.github/workflows/pages.yml` publishes the site and rebuilds `llms.txt`).
 4. The site appears at https://gpfeil.github.io within a minute or two.
 
 ## Browser caching
 
 `index.html` loads each script and stylesheet with a `?v=` date tag. Change that tag whenever `tiles.js`, `css/` or `js/` changes, so visitors get the new version right away.
+
+## llms.txt and AGENTS.md
+
+- `llms.txt` is a plain-language map of the site for language models. It's generated from `tiles.js` and `essays/` by `scripts/build-llms.js`; don't edit it by hand.
+- The workflow in `.github/workflows/pages.yml` rebuilds it and publishes the site on every push. **One-time setup:** Settings → Pages → Build and deployment → Source: **GitHub Actions** (instead of "Deploy from a branch").
+- `AGENTS.md` tells AI agents (Claude and others) how to work in this repo.

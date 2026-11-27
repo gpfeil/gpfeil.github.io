@@ -1,0 +1,100 @@
+// Builds llms.txt (a plain-language map of the site for language models)
+// from tiles.js and the pages in essays/. No dependencies.
+// Run: node scripts/build-llms.js   (GitHub Actions runs it on every push)
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.join(__dirname, "..");
+const BASE = "https://gpfeil.github.io/";
+
+// Load tiles.js the way the browser does.
+const sandbox = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "tiles.js"), "utf8"), sandbox);
+const site = sandbox.window.SITE || { links: [], tiles: [] };
+
+const abs = (u) => (!u ? "" : /^(https?:|mailto:|#)/.test(u) ? u : BASE + u.replace(/^\.?\//, ""));
+const ents = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
+function toText(html) {
+  return String(html || "")
+    .replace(/<a\s[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, h, t) => `[${toText(t)}](${abs(h)})`)
+    .replace(/<\/?(em|i|cite)>/gi, "*")
+    .replace(/<\/?(strong|b)>/gi, "**")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&[a-z#0-9]+;/gi, (e) => ents[e] || e)
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function firstSentences(s, max = 300) {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const end = cut.lastIndexOf(". ");
+  return (end > 80 ? cut.slice(0, end + 1) : cut.replace(/\s\S*$/, "") + " …");
+}
+
+// Essay and research-brief pages.
+const pages = [];
+const dir = path.join(ROOT, "essays");
+for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".html")).sort()) {
+  const h = fs.readFileSync(path.join(dir, f), "utf8");
+  const pick = (re) => (h.match(re) || [])[1] || "";
+  pages.push({
+    url: BASE + "essays/" + f,
+    title: toText(pick(/<h1[^>]*class="essay__title"[^>]*>([\s\S]*?)<\/h1>/i)) || toText(pick(/<title>([\s\S]*?)<\/title>/i)),
+    dek: toText(pick(/<p class="essay__dek">([\s\S]*?)<\/p>/i)),
+    desc: toText(pick(/<meta name="description" content="([^"]*)"/i)),
+    date: pick(/<time datetime="([^"]+)"/i),
+    brief: /class="essay__kicker"[^>]*>\s*Research brief/i.test(h),
+  });
+}
+pages.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+const essayUrls = new Set(pages.map((p) => p.url));
+const pageLine = (p) =>
+  `- [${p.title}](${p.url})${p.date ? ` (${p.date})` : ""}: ${p.desc || p.dek}`;
+
+// Home-page tiles.
+const tileLines = [];
+for (const t of site.tiles || []) {
+  if (t.hidden) continue;
+  const title = toText(t.title) || toText(t.kicker) || toText(t.linkLabel);
+  const url = t.url ? abs(t.url) : "";
+  if (url && essayUrls.has(url)) continue; // already listed above
+  let body = "";
+  if (Array.isArray(t.text) && t.text.length) body = firstSentences(toText(t.text[0]));
+  else if (t.quote) body = "Quotation: " + firstSentences(toText([].concat(t.quote.text).join(" "))) + (t.quote.cite ? " " + toText(t.quote.cite) : "");
+  else if (t.verse) body = firstSentences(toText(t.verse));
+  else if (Array.isArray(t.list)) body = t.list.map((i) => (i.url ? `[${toText(i.label)}](${abs(i.url)})` : toText(i.label)) + (i.note ? ` (${toText(i.note)})` : "")).join("; ");
+  if (!title && !body) continue;
+  const head = url ? `[${title || "Link"}](${url})` : `**${title || "Note"}**`;
+  tileLines.push(`- ${head}${t.kicker && title !== toText(t.kicker) ? ` (${toText(t.kicker)})` : ""}${body ? ": " + body : ""}`);
+}
+
+const metaDesc = toText((fs.readFileSync(path.join(ROOT, "index.html"), "utf8").match(/<meta name="description" content="([^"]*)"/i) || [])[1]);
+
+const out = [
+  "# Gretchen Pfeil",
+  "",
+  `> ${metaDesc}`,
+  "",
+  "Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chicago) and product researcher. Her dissertation, \"Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal\" (University of Chicago, 2020), is open access at https://doi.org/10.6082/uchicago.2194. Essays on this site are her own arguments; pages labeled \"Research brief\" are plain explainers.",
+  "",
+  "## Essays",
+  "",
+  ...pages.filter((p) => !p.brief).map(pageLine),
+  "",
+  "## Research briefs",
+  "",
+  ...pages.filter((p) => p.brief).map(pageLine),
+  "",
+  "## On the home page",
+  "",
+  ...tileLines,
+  "",
+  "## Elsewhere",
+  "",
+  ...(site.links || []).map((l) => `- [${l.label}](${l.url})`),
+  "",
+].join("\n");
+
+fs.writeFileSync(path.join(ROOT, "llms.txt"), out);
+console.log(`llms.txt: ${pages.length} pages, ${tileLines.length} tiles, ${out.length} chars`);

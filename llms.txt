@@ -1,0 +1,48 @@
+# Gretchen Pfeil
+
+> Linguistic anthropologist and emerging tech product researcher. Writing Mass Intelligence, a book on what LLMs model, and how.
+
+Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chicago) and product researcher. Her dissertation, "Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal" (University of Chicago, 2020), is open access at https://doi.org/10.6082/uchicago.2194. Essays on this site are her own arguments; pages labeled "Research brief" are plain explainers.
+
+## Essays
+
+- [Having data, being data](https://gpfeil.github.io/essays/having-data-being-data.html) (2026-11-27): Personal-data law treats data as something we have. John Cheney-Lippold’s We Are Data argues it is something we are. An essay on how the two link, and what rights that calls for.
+- [Keeping a face](https://gpfeil.github.io/essays/keeping-a-face.html) (2026-11-27): The NO FAKES Act treats likeness as property that can be licensed. An essay on why a face fits better as an inalienable possession, in the anthropologist Annette Weiner’s sense, and what that would change in a US likeness law.
+- [What a collar can’t tell you](https://gpfeil.github.io/essays/what-a-collar-cant-tell-you.html) (2026-11-20): A new Harvard framework sorts AI agents like dogs, from Pomeranian to Wolf, and asks who pays when one bites. An essay on the question working dogs raise instead: how to read a signal from a sense you don’t share, and how much of it is you.
+- [What the trace doesn’t say](https://gpfeil.github.io/essays/what-the-trace-doesnt-say.html) (2026-11-03): An AI agent’s trace records every step it took, but not whether the work was good, what it really cost or when someone should have stepped in.
+
+## Research briefs
+
+- [AI video generation: industry and policy](https://gpfeil.github.io/essays/ai-video-generation-brief.html) (2026-11-27): A research brief on where AI video generation stands in late 2026: who leads, why OpenAI left, how copyright suits now shape model licenses, and where labeling and likeness law stand in China, the EU and the US.
+- [The NO FAKES Act and Senegal’s 2008 laws](https://gpfeil.github.io/essays/no-fakes-act-vs-senegal-2008.html) (2026-11-27): A research brief comparing the US NO FAKES Act with Senegal’s 2008 copyright, personal-data and cybercrime laws: property versus personality, consent versus disclosure, private versus public enforcement.
+- [The NO FAKES Act: background, players and the stall](https://gpfeil.github.io/essays/no-fakes-act.html) (2026-11-27): A research brief on the US federal bill that would give everyone a right over AI replicas of their voice and likeness: what it does, who backs and opposes it, and why it stalled in the Senate in 2026.
+
+## On the home page
+
+- **Mass Intelligence** (Book in progress): A book about AI as the commodification of human intellectual labor: what large language models model, and how; whose language they are built from; and what gets withheld along the way.
+- **Where to find me** (About): I’m a linguistic anthropologist (PhD, University of Chicago) and product researcher. For fifteen years I’ve studied how people work with complex flows of information: alms networks in Dakar, the data-rich workspace of JPMorgan Chase’s new global headquarters, and now large language models.
+- **Data-rich physical environments**: In a data-rich environment, space, people, and software are one system. Current technology represents this system as split in two. Technology collects behavioral data (sensor readings, occupancy, analytics) that records what happened without saying what it meant.
+- [i think so much about containers.](https://docs.google.com/document/d/1jKSEZdu0KX2TzSJdCyX19_iWDasX8ahRDEdna0XfXFY/edit?usp=sharing)
+- **Language as the mass mind**: Quotation: Language thus represents the mass mind. Benjamin Lee Whorf, *Language, Thought, and Reality* (1956), p. 156
+- **Note**: Quotation: “When I use a word,” Humpty Dumpty said, in rather a scornful tone, “it means just what I choose it to mean — neither more nor less.” “The question is,” said Alice, “whether you can make words mean so many different things.” “The question is,” said Humpty Dumpty, “which is to be master — that’s … Lewis Carroll, *Through the Looking-Glass* (1871), chapter 6
+- **On voicing in the model**: Does the LLM model the varieties of social personas that exist in the massive corpus of machine readable text that it represents? The human reader hears and experiences these personas all the time, often without being aware they're doing it - and uses them to judge where a piece of language is …
+- **Note**: so much of what i do with claude and how i do it is about preserving the 'taste' of the information i collect, and thereby its evidentiary value, but i don't yet know if the model has any 'taste' for the information on which it was trained.
+- **Research on the workplace, at the scale of a firm** (JPMorgan Chase, 2021–2025): I founded JPMC’s first multi-product-line orchestration research function, embedded in the work for 270 Park Avenue and the firm’s new data-rich workspace technology. I hired a team of 10 and built practices adopted by 50+ researchers firmwide.
+- **Sarax and Sutura** (Dakar, Senegal): My dissertation, *Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal* (University of Chicago, Saller Prize for best dissertation), is about almsgiving, anonymity, and the work it takes to keep some things from being known.
+- **On the privatization of infrastructure**: One thread I've been following for about 15 years now is the consequences of the privatization (and at times mystification) of infrastructure, and the possibilities presented when crucial aspects of infrastructure are not designed to be public in any traditional sense.
+- [semiotics talks to cryptography about containers](https://docs.google.com/document/d/1hgLJojU9h8x-zuj4P_p_TcqxUq0zmcsLsufXwVq7lHo/edit?usp=sharing): Quotation: For something to be disclosed (properly speaking)...requires a mode of enclosure that permits it to move along certain paths, and be opened by certain addressees; and, simultaneously, a mode of enclosure that prohibits it from moving along other paths, or being opened by other addressees. — Kockelman (2017, 71)
+- **Quit screen** (February 21, 2024)
+- **the art of the coverup**: *The Subconscious Art of Graffiti Removal*, a film by Matt McCormick. [Watch on YouTube](https://www.youtube.com/watch?v=dDCGkrnbSSw).
+- **one of my dogs in the summertime**
+- **The Phi Beta Kappa address** (Barnard College, 2021): In 2021 I gave Barnard's Phi Beta Kappa induction address, the first one delivered over Zoom. I'm revising it into a standalone essay, *Ethnography of Constraint*. A link will go here when it's posted.
+- **Some of my academic publications**: “Bottlenecks and Other Current Problems of Circulation” (— review of Caroline Melly, *Bottleneck*. *Current Anthropology* 60(2), 2019.); “Sarax and the City: Almsgiving and Anonymous Objects in Dakar, Senegal” (— in *The Anthropology of Ignorance*, Palgrave Macmillan, 2012.); “Imperfect Vessels” (— in *Practicing the Faith*, ed. Lindhardt, 2011.)
+- [Semiotomatic Research](https://gretchenpfeil.com) (2025–present): My research consultancy: qualitative and mixed-methods research on how people work with complex data flows in B2B, enterprise workplace, financial/regulated spaces, and data-rich physical environments. Available for engagements: [gpfeil@protonmail.com](mailto:gpfeil@protonmail.com)
+
+## Elsewhere
+
+- [GitHub](https://github.com/gpfeil)
+- [LinkedIn](https://www.linkedin.com/in/gpfeil)
+- [Google Scholar](https://scholar.google.com/citations?user=LEsKLXQAAAAJ&hl=en)
+- [Academia.edu](https://barnard.academia.edu/GretchenPfeil)
+- [Website](https://gretchenpfeil.com)
+- [Email](mailto:gpfeil@protonmail.com)
