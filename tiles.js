@@ -59,6 +59,24 @@ window.SITE = {
     {
       added: "2026-11-27",
       kicker: "Research brief",
+      title: "The NO FAKES Act and Senegal’s 2008 laws",
+      url: "essays/no-fakes-act-vs-senegal-2008.html",
+      text: [
+        "The US bill would make your voice and likeness a licensable property right. Senegal’s 2008 laws treat them as part of the person: inalienable performers’ rights, a data regulator, and a crime of publishing an undisclosed montage. A comparison."
+      ]
+    },
+    {
+      added: "2026-11-27",
+      kicker: "Research brief",
+      title: "The NO FAKES Act: background, players and the stall",
+      url: "essays/no-fakes-act.html",
+      text: [
+        "The US federal bill over AI replicas of a person’s voice and likeness: what it would do, the unusual coalition of Hollywood and big tech behind it, its civil-liberties critics, and why it stalled in the Senate in September 2026."
+      ]
+    },
+    {
+      added: "2026-11-27",
+      kicker: "Research brief",
       title: "AI video generation: industry and policy",
       url: "essays/ai-video-generation-brief.html",
       text: [
