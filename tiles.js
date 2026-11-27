@@ -57,6 +57,15 @@ window.SITE = {
       ]
     },
     {
+      added: "2026-11-27",
+      kicker: "Research brief",
+      title: "AI video generation: industry and policy",
+      url: "essays/ai-video-generation-brief.html",
+      text: [
+        "Where AI video generation stands in late 2026: Chinese labs lead, OpenAI shut Sora down, and copyright suits now shape who may run an “open” model. Plus where labeling and likeness law stand in China, the EU and the US."
+      ]
+    },
+    {
       added: "2026-11-20",
       kicker: "Essay",
       title: "What a collar can’t tell you",

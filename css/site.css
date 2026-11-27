@@ -291,3 +291,11 @@ img { height: auto; max-width: 100%; vertical-align: middle; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .site-header__figures .site-header__credit { margin-top: 0.1rem; }
 .site-header__degree { text-transform: none; letter-spacing: 0.04em; font-weight: 500; }
+
+/* Research brief additions: page label, tables, bullet lists */
+.essay__kicker { margin: 0 0 0.5rem; color: var(--gray-dark); font-family: Futura, "Futura PT", Jost, "Century Gothic", sans-serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.essay ul { padding-left: 1.4rem; }
+.essay__table { width: 100%; margin: 0 0 1.5rem; border-collapse: collapse; font-size: var(--type-text); line-height: 1.45; }
+.essay__table th, .essay__table td { padding: 0.5rem 0.6rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.essay__table th { color: var(--gray-dark); font-weight: 500; }
+[data-theme="dark"] .essay__kicker, [data-theme="dark"] .essay__table th { color: #c8c8c8; }

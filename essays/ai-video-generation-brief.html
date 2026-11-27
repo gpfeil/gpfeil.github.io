@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI video generation: industry and policy · Gretchen Pfeil</title>
+<meta name="description" content="A research brief on where AI video generation stands in late 2026: who leads, why OpenAI left, how copyright suits now shape model licenses, and where labeling and likeness law stand in China, the EU and the US.">
+<meta property="og:title" content="AI video generation: industry and policy">
+<meta property="og:description" content="A research brief on where AI video generation stands in late 2026: who leads, why OpenAI left, how copyright suits now shape model licenses, and where labeling and likeness law stand in China, the EU and the US.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f6f6">
+<script src="../js/keys.js?v=2026-11-27a"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css?v=2026-11-27a">
+</head>
+<body>
+
+<header class="site-header">
+  <p class="site-header__name"><a href="../">Gretchen Pfeil<span class="site-header__degree">, Ph.D.</span></a></p>
+</header>
+
+<main>
+<article class="essay">
+  <p class="essay__kicker">Research brief</p>
+  <h1 class="essay__title">AI video generation: industry and policy</h1>
+  <p class="essay__dek">Who leads, who left, and how copyright and labeling law are reshaping the field</p>
+  <p class="essay__date"><time datetime="2026-11-27">November 27, 2026</time></p>
+
+  <p>AI video generation is a mature product category, led mostly by Chinese labs, with the US market defined as much by lawsuits as by models. Clips with synchronized sound now run 15–30 seconds, and an open-weights model ranks in the top three. OpenAI shut Sora down in 2026, and Google is the main US frontier competitor left. Labeling of synthetic video is now required in China and the EU, while the main US federal likeness bill stalled in September. Copyright litigation now reaches model licenses: MiniMax’s open weights exclude the US, EU, UK and South Korea.</p>
+
+  <h2>Industry</h2>
+
+  <p>The leading models now generate synchronized sound with 15–30 second clips, and most of the leaders are Chinese. A year ago, typical clips ran 5–10 seconds and audio was a separate step.</p>
+
+  <p><strong>What the tools do now.</strong> Product competition has moved from “generate a clip” to “direct a scene.” <a href="https://kling.ai/feature/kling-4-ai-video-generation">Kling 4.0</a> (Kuaishou, general release October 2026) makes 30-second clips with stereo audio and multilingual lip sync. It accepts up to 10 keyframes and up to 15 reference images, videos or subjects, and it exposes MCP and CLI hooks for agent workflows. Long-form coherence is still unsolved: 10–20 minute consistent segments exist in research papers, not products.</p>
+
+  <p><strong>Who leads.</strong> Rankings come from blind human-preference votes in the <a href="https://artificialanalysis.ai/video/leaderboard/text-to-video">Artificial Analysis Video Arena</a>, and they shift by category and by whether audio is counted.</p>
+
+  <table class="essay__table">
+    <thead>
+      <tr><th>Rank, text-to-video (Nov 13)</th><th>Model</th><th>Maker</th><th>Weights</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Wan 3.0</td><td>Alibaba (China)</td><td>Closed</td></tr>
+      <tr><td>2</td><td>Utopai X</td><td>Utopai Studios</td><td>Closed</td></tr>
+      <tr><td>3</td><td>MiniMax H3 (768p)</td><td>MiniMax (China)</td><td>Open, with territorial limits</td></tr>
+    </tbody>
+  </table>
+
+  <p>ByteDance’s Seedance 2.5 leads image-to-video (<a href="https://www.marktechpost.com/2026/11/13/best-ai-video-generation-models-2026/">MarkTechPost, Nov 13</a>). Google (Veo 3.1, Gemini Omni Flash) is the main US company still competing at the top. Runway (Gen-4.5) is focused on editing and production tools, and Luma (Ray3) on HDR.</p>
+
+  <p><strong>Open weights reached the top tier.</strong> MiniMax H3 is the first open-weights video model in the top three, at $0.08 per second through MiniMax’s API. Its license, though, is not open source in the OSI sense (see Policy).</p>
+
+  <p><strong>OpenAI left the market.</strong> OpenAI announced on March 24, 2026 that it would discontinue Sora. The app closed April 26 and the API closed September 24 (<a href="https://the-decoder.com/openai-sets-two-stage-sora-shutdown-with-app-closing-april-2026-and-api-following-in-september/">The Decoder</a>). Reported reasons were compute cost and a move toward text, reasoning and coding products, and Disney’s planned $1 billion investment and character-licensing deal fell through with it.</p>
+
+  <h2>Policy</h2>
+
+  <p>Policy is moving on three fronts: copyright suits against model makers, mandatory labeling of synthetic video, and likeness rights. Labeling is now law in China and the EU, while US federal law on deepfaked likeness is stalled.</p>
+
+  <p><strong>Copyright is shaping who can use which models.</strong> In September 2025, Disney, Universal and Warner Bros. Discovery sued MiniMax in the US District Court for the Central District of California. They alleged that its Hailuo service generates their characters (Darth Vader, the Minions, Wonder Woman) and sought statutory damages of up to $150,000 per work plus an injunction (<a href="https://petapixel.com/2025/09/17/disney-and-universal-launch-copyright-lawsuit-against-popular-chinese-ai-video-generator-minimax-hailuo-ai">PetaPixel</a>). It was the first suit by major US studios against a Chinese AI company, and it followed their suits against Midjourney. The case is still open.</p>
+
+  <p><strong>“Open weights” now come with territorial carve-outs.</strong> MiniMax published H3’s weights to Hugging Face on August 3, 2026, under a community license that excludes the US, EU, UK and South Korea from its licensed territory. A MiniMax executive tied the US exclusion to the studio litigation (<a href="https://www.techtimes.com/articles/322904/20260804/minimax-h3-open-weights-exclude-us-eu-uk-korea-local-deployment.htm">Tech Times</a>).</p>
+
+  <ul>
+    <li><strong>What it means in practice:</strong> anyone can download the weights, but running them locally in those regions is unlicensed. The hosted API remains available there, and US users can apply for a formal license.</li>
+    <li><strong>Other terms:</strong> commercial users must display the model name, and no one may distill another model from H3’s outputs (<a href="https://www.deeplearning.ai/the-batch/minimaxs-state-of-the-art-video-model-is-only-minimally-open">The Batch</a>).</li>
+    <li><strong>Precedent:</strong> MiniMax’s <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/QA-about-License.md">license Q&amp;A</a> calls the restriction “not yet,” not “not ever.” The later H3-Image release (November 10) carries the same exclusion, while Music 3.0 does not.</li>
+  </ul>
+
+  <p><strong>Labeling rules by jurisdiction</strong></p>
+
+  <table class="essay__table">
+    <thead>
+      <tr><th>Jurisdiction</th><th>Rule</th><th>Status</th><th>What it requires for video</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>China</td><td><a href="https://www.chinalawtranslate.com/en/ai-labeling/">Labeling Measures + GB 45438-2025</a></td><td>In force since Sept 1, 2025</td><td>Visible labels on the opening screen and around the playback area, plus metadata labels; platforms must check for them</td></tr>
+      <tr><td>EU</td><td><a href="https://digital-strategy.ec.europa.eu/en/node/14729">AI Act Art. 50 + Transparency Code of Practice</a></td><td>Deepfake labeling (50(4)) applies since Aug 2, 2026; machine-readable marking (50(2)) due Dec 2, 2026 for systems already on the market</td><td>Providers mark outputs; deployers label deepfakes, including AI actors, digital replicas and de-aging. The code is voluntary, but the obligations are law (<a href="https://www.reedsmith.com/our-insights/blogs/viewpoints/102nbz0/transparency-obligations-for-ai-generated-content-the-code-of-practice-adequacy/">Reed Smith</a>)</td></tr>
+      <tr><td>US</td><td>No federal labeling law</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>US likeness law is stalled.</strong> The bipartisan NO FAKES Act (S.4591 / H.R.8915) would create a federal right over AI replicas of a person’s voice and likeness, with DMCA-style takedowns. It cleared Senate Judiciary unanimously in June 2026 (<a href="https://hklaw.com/en/insights/publications/2026/06/senate-judiciary-committee-advances-legislation-to-protect-name">Holland &amp; Knight</a>). On September 30, Sen. Ted Cruz objected to passing it by unanimous consent, and sponsors’ hopes of passage before the midterm recess ended (<a href="https://www.dailyjournal.com/article/395055-no-fakes-act-dead-for-now-as-cruz-objects-to-unanimous-consent-request">Daily Journal</a>).</p>
+
+  <h2>What to watch</h2>
+
+  <ul>
+    <li><strong>Dec 2, 2026:</strong> EU machine-readable marking deadline for systems already on the market. Feb 2, 2027: providers owe an interoperable watermark-detection solution.</li>
+    <li><strong>Studios v. MiniMax:</strong> any ruling or settlement will shape whether H3’s territorial carve-out stays, and whether other open-weights releases copy it.</li>
+    <li><strong>NO FAKES Act:</strong> whether it returns in the post-election session or has to be reintroduced in the next Congress.</li>
+    <li><strong>OpenAI’s next video model:</strong> none announced. Its absence leaves Google as the only US frontier lab in the top tier.</li>
+    <li><strong>Kling 4.0’s pending features:</strong> 4K and 1080p 10-bit HDR output and an enterprise API were announced as coming soon.</li>
+  </ul>
+
+  <p class="essay__refs">Current as of November 26, 2026. Rankings, licenses and bill status change quickly; check the linked sources before relying on a figure.</p>
+
+  <p class="essay__back"><a href="../">← Back to all tiles</a></p>
+</article>
+</main>
+
+<script data-goatcounter="https://gpfeil.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
