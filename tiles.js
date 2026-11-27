@@ -58,6 +58,24 @@ window.SITE = {
     },
     {
       added: "2026-11-27",
+      kicker: "Essay",
+      title: "Having data, being data",
+      url: "essays/having-data-being-data.html",
+      text: [
+        "Personal-data law treats data as something we have: we can see it, correct it, delete it, maybe sell it. John Cheney-Lippold’s <em>We Are Data</em> argues it is something we are. An essay on how the two link, and the rights that being requires."
+      ]
+    },
+    {
+      added: "2026-11-27",
+      kicker: "Essay",
+      title: "Keeping a face",
+      url: "essays/keeping-a-face.html",
+      text: [
+        "The NO FAKES Act would make likeness property you can license. Annette Weiner’s inalienable possessions, and a Dakar reading of Senegal’s 2008 laws, suggest a face is better treated as something to keep. What that would change in a US likeness law."
+      ]
+    },
+    {
+      added: "2026-11-27",
       kicker: "Research brief",
       title: "The NO FAKES Act and Senegal’s 2008 laws",
       url: "essays/no-fakes-act-vs-senegal-2008.html",
