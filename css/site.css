@@ -299,3 +299,19 @@ img { height: auto; max-width: 100%; vertical-align: middle; }
 .essay__table th, .essay__table td { padding: 0.5rem 0.6rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .essay__table th { color: var(--gray-dark); font-weight: 500; }
 [data-theme="dark"] .essay__kicker, [data-theme="dark"] .essay__table th { color: #c8c8c8; }
+
+/* Link card standing in for an image we don't have rights to show */
+.essay__linkcard { display: block; margin: 0 0 2rem; padding: 1.5rem 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; color: inherit; text-decoration: none; }
+.essay__linkcard:hover, .essay__linkcard:focus { border-color: var(--gray-dark); }
+.essay__linkcard span { display: block; }
+.essay__linkcard-kicker { margin-bottom: 0.4rem; color: var(--gray-dark); font-family: Futura, "Futura PT", Jost, "Century Gothic", sans-serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.essay__linkcard-title { font-size: 1.2rem; line-height: 1.35; }
+.essay__linkcard-text { margin-top: 0.4rem; color: var(--gray-dark); font-size: var(--type-text); line-height: 1.45; }
+.essay__linkcard-cta { margin-top: 0.75rem; font-size: var(--type-text); text-decoration: underline; }
+[data-theme="dark"] .essay__linkcard { background: transparent; }
+[data-theme="dark"] .essay__linkcard-kicker, [data-theme="dark"] .essay__linkcard-text { color: #c8c8c8; }
+.essay__linkcard--figure { display: flex; gap: 1.25rem; align-items: center; }
+.essay__linkcard-art { flex: 0 0 auto; width: 5.5rem; height: auto; color: #3d3d5c; }
+.essay__linkcard-body { flex: 1 1 auto; min-width: 0; }
+[data-theme="dark"] .essay__linkcard-art { color: #c8c8c8; }
+@media (max-width: 30rem) { .essay__linkcard-art { width: 4rem; } }
