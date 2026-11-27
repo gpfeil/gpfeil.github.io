@@ -208,7 +208,7 @@ window.SITE = {
     },
     {
       added: "2026-10-29",
-      title: "Some things I've written",
+      title: "Some of my academic publications",
       list: [
         { label: "“Bottlenecks and Other Current Problems of Circulation”", note: "— review of Caroline Melly, <cite>Bottleneck</cite>. <cite>Current Anthropology</cite> 60(2), 2019." },
         { label: "“Sarax and the City: Almsgiving and Anonymous Objects in Dakar, Senegal”", note: "— in <cite>The Anthropology of Ignorance</cite>, Palgrave Macmillan, 2012." },
