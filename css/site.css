@@ -255,6 +255,8 @@ img { height: auto; max-width: 100%; vertical-align: middle; }
 [data-theme="dark"] .essay__photo figcaption { color: #c8c8c8; }
 
 .essay__refs { margin-top: 2rem; font-size: var(--type-text); color: var(--gray-dark); }
+.essay__series { margin: -1.25rem 0 2rem; font-size: var(--type-text); color: var(--gray-dark); }
+[data-theme="dark"] .essay__series { color: #c8c8c8; }
 [data-theme="dark"] .essay__refs { color: #c8c8c8; }
 .essay__photo--portrait { max-width: 22rem; margin: 2rem auto; }
 .essay__photo--portrait figcaption { text-align: center; }

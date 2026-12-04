@@ -58,6 +58,19 @@ window.SITE = {
     },
     {
       added: "2026-12-04",
+      kicker: "Essay series",
+      title: "The Charter of the AI Forest, three ways",
+      text: [
+        "Harvard’s Berkman Klein Center proposes governing AI agents through the legal history of dogs. These three essays take the analogy more seriously than its authors do, each from a different place around the dog: the handler who reads it, the people who feed it, and the body that owns it. Read together, they argue that the Charter’s categories sort keepers, not animals."
+      ],
+      list: [
+        { label: "What a collar can’t tell you", url: "essays/what-a-collar-cant-tell-you.html", note: "— the handler: working dogs, and reading a signal from a sense you don’t share." },
+        { label: "The terms were good", url: "essays/the-terms-were-good.html", note: "— the feeder: who wrote the bargain of domestication, and who should pay when an agent no one owns does harm." },
+        { label: "The Aristocrat’s Alaunt or the Aleut Corporation", url: "essays/alaunt-or-aleut-corporation.html", note: "— the owner: Inuit sled dogs, Alaska Native corporations, and what kind of corporation should own an agent." }
+      ]
+    },
+    {
+      added: "2026-12-04",
       kicker: "Essay",
       title: "The Aristocrat’s Alaunt or the Aleut Corporation",
       url: "essays/alaunt-or-aleut-corporation.html",
