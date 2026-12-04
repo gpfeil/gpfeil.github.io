@@ -57,6 +57,15 @@ window.SITE = {
       ]
     },
     {
+      added: "2026-12-02",
+      kicker: "Essay",
+      title: "The terms were good",
+      url: "essays/the-terms-were-good.html",
+      text: [
+        "The Charter of the AI Forest says wolves became dogs by a bargain they entered because the terms were good. The anthropology of dogs asks who wrote the terms. On village dogs, Inuit sled dogs, breed insurance and stud books, and who should pay when an agent no one owns does harm."
+      ]
+    },
+    {
       added: "2026-11-27",
       kicker: "Essay",
       title: "Having data, being data",
