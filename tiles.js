@@ -57,6 +57,15 @@ window.SITE = {
       ]
     },
     {
+      added: "2026-12-04",
+      kicker: "Essay",
+      title: "The Aristocrat’s Alaunt or the Aleut Corporation",
+      url: "essays/alaunt-or-aleut-corporation.html",
+      text: [
+        "Inuit sled dogs were shot in the move into settlements because the law could not see a team as a keeper; what came after was incorporation. On qimmiit, Makivik and the Alaska Native corporations, and the AI agents that already have an owner: not whether a corporation owns them, but what kind."
+      ]
+    },
+    {
       added: "2026-12-02",
       kicker: "Essay",
       title: "The terms were good",
