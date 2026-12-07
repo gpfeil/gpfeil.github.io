@@ -1,6 +1,6 @@
 # Working on this site (instructions for AI agents)
 
-Gretchen Pfeil's personal site, published at https://gpfeil.github.io from this repo (gpfeil/gpfeil.github.io). Plain static HTML, CSS and JS: no framework, no build step except `scripts/build-llms.js`.
+Gretchen Pfeil's personal site, published at https://gretchenpfeil.com from this repo (gpfeil/gpfeil.github.io; https://gpfeil.github.io redirects there). Plain static HTML, CSS and JS: no framework, no build step except `scripts/build-llms.js`.
 
 ## Where things live
 - `tiles.js`: all home-page content (header links and tiles). Field list at the top of the file. Edit content here, not in `index.html`.

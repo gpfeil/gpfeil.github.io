@@ -26,7 +26,6 @@ window.SITE = {
     { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/gpfeil" },
     { label: "Google Scholar", icon: "school", url: "https://scholar.google.com/citations?user=LEsKLXQAAAAJ&hl=en" },
     { label: "Academia.edu", icon: "books", url: "https://barnard.academia.edu/GretchenPfeil" },
-    { label: "Website", icon: "web", url: "https://gretchenpfeil.com" },
     { label: "Email", icon: "mail", url: "mailto:gpfeil@protonmail.com" }
   ],
 
@@ -46,7 +45,7 @@ window.SITE = {
       text: [
         "I’m a linguistic anthropologist (PhD, University of Chicago) and product researcher. For fifteen years I’ve studied how people work with complex flows of information: alms networks in Dakar, the data-rich workspace of JPMorgan Chase’s new global headquarters, and now large language models.",
         "Through Semiotomatic Research I take on qualitative and mixed-methods engagements in B2B, enterprise workplace, financial/regulated spaces, and data-rich physical environments. I’m also writing <em>Mass Intelligence</em>.",
-        "<a href=\"mailto:gpfeil@protonmail.com\">gpfeil@protonmail.com</a> · <a href=\"https://www.linkedin.com/in/gpfeil\">LinkedIn</a> · <a href=\"https://github.com/gpfeil\">GitHub</a> · <a href=\"https://gretchenpfeil.com\">gretchenpfeil.com</a>"
+        "<a href=\"mailto:gpfeil@protonmail.com\">gpfeil@protonmail.com</a> · <a href=\"https://www.linkedin.com/in/gpfeil\">LinkedIn</a> · <a href=\"https://github.com/gpfeil\">GitHub</a>"
       ]
     },
     {
@@ -267,7 +266,6 @@ window.SITE = {
     {
       kicker: "2025–present",
       title: "Semiotomatic Research",
-      url: "https://gretchenpfeil.com",
       text: [
         "My research consultancy: qualitative and mixed-methods research on how people work with complex data flows in B2B, enterprise workplace, financial/regulated spaces, and data-rich physical environments. Available for engagements: <a href=\"mailto:gpfeil@protonmail.com\">gpfeil@protonmail.com</a>"
       ]

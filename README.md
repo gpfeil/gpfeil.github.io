@@ -21,7 +21,7 @@ Ask Claude ("add a tile about X, with this link/image"), or copy a block in `til
 1. Create a repo named `gpfeil.github.io` (or use an existing one).
 2. Upload everything in this folder to the repo's root.
 3. Settings → Pages → Build and deployment → Source: **GitHub Actions** (the workflow in `.github/workflows/pages.yml` publishes the site and rebuilds `llms.txt`).
-4. The site appears at https://gpfeil.github.io within a minute or two.
+4. The site appears at https://gretchenpfeil.com (custom domain, set in Settings → Pages; DNS at WordPress.com) within a minute or two. https://gpfeil.github.io redirects there.
 
 ## Browser caching
 

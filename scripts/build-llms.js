@@ -6,7 +6,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
-const BASE = "https://gpfeil.github.io/";
+const BASE = "https://gretchenpfeil.com/";
 
 // Load tiles.js the way the browser does.
 const sandbox = { window: {} };
