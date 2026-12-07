@@ -40,6 +40,7 @@
 .door__list { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; list-style: none; line-height: 1.35; }
 .door__list time { display: block; color: var(--gray-dark); font-size: var(--type-text); }
 .door__more { margin-top: auto; text-decoration: none; }
+.door__more + .door__more { margin-top: 0.4rem; }
 
 /* Selected work */
 .strip__label { margin-top: 3rem; }

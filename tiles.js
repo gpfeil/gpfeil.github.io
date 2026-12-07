@@ -57,14 +57,6 @@ window.SITE = {
       ]
     },
     {
-      section: "about",
-      added: "2026-11-02",
-      title: "Data-rich physical environments",
-      text: [
-        "In a data-rich environment, space, people, and software are one system. Current technology represents this system as split in two. Technology collects behavioral data (sensor readings, occupancy, analytics) that records what happened without saying what it meant. LLMs are now asked to manage “meanings.” I’m interested in human-centered technologies to bridge the two: how traces become language, who gets to interpret them, and how to keep what people actually do in a space from being lost or overwritten in the translation."
-      ]
-    },
-    {
       section: "writing",
       added: "2026-12-04",
       kicker: "Essay series",
@@ -255,33 +247,6 @@ window.SITE = {
       ]
     },
     {
-      section: "about",
-      kicker: "JPMorgan Chase, 2021–2025",
-      title: "Research on the workplace, at the scale of a firm",
-      text: [
-        "I founded JPMC’s first multi-product-line orchestration research function, embedded in the work for 270 Park Avenue and the firm’s new data-rich workspace technology. I hired a team of 10 and built practices adopted by 50+ researchers firmwide.",
-        "A diary study, passive sensing, and ethnography program for the new global headquarters helped secure a multimillion-dollar infrastructure investment. Research with Deaf and Hard-of-Hearing employees drove global changes to caption display and firmwide accessibility standards that exceed the ADA."
-      ]
-    },
-    {
-      section: "about",
-      kicker: "Case studies",
-      title: "Selected research, 2021–2025",
-      url: "https://drive.google.com/file/d/1QvcXpXcvapjHj6yVqzWasUJPwTasB5aX/view",
-      text: [
-        "A presentation of selected research engagements and outcomes. Available on request: click through and ask for access."
-      ]
-    },
-    {
-      section: "about",
-      kicker: "Dakar, Senegal",
-      title: "Sarax and Sutura",
-      text: [
-        "My dissertation, <em>Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal</em> (University of Chicago, Saller Prize for best dissertation), is about almsgiving, anonymity, and the work it takes to keep some things from being known.",
-        "Fieldwork in English, French, and Wolof."
-      ]
-    },
-    {
       section: "notes",
       added: "2026-10-31",
       title: "On the privatization of infrastructure",
@@ -326,6 +291,68 @@ window.SITE = {
       title: "one of my dogs in the summertime"
     },
     {
+      section: "home",
+      hidden: true, // shown on the landing page instead
+      kicker: "2025–present",
+      title: "Semiotomatic Research",
+      text: [
+        "My research consultancy: qualitative and mixed-methods research on how people work with complex data flows in B2B, enterprise workplace, financial/regulated spaces, and data-rich physical environments. Available for engagements: <a href=\"mailto:gretchen@gretchenpfeil.com\">gretchen@gretchenpfeil.com</a>"
+      ]
+    },
+    {
+      section: "about",
+      kicker: "JPMorgan Chase, 2021–2025",
+      title: "Research on the workplace, at the scale of a firm",
+      text: [
+        "I founded JPMC’s first multi-product-line orchestration research function, embedded in the work for 270 Park Avenue and the firm’s new data-rich workspace technology. I hired a team of 10 and built practices adopted by 50+ researchers firmwide.",
+        "A diary study, passive sensing, and ethnography program for the new global headquarters helped secure a multimillion-dollar infrastructure investment. Research with Deaf and Hard-of-Hearing employees drove global changes to caption display and firmwide accessibility standards that exceed the ADA."
+      ]
+    },
+    {
+      section: "about",
+      kicker: "Case studies",
+      title: "Selected research, 2021–2025",
+      url: "https://drive.google.com/file/d/1QvcXpXcvapjHj6yVqzWasUJPwTasB5aX/view",
+      text: [
+        "A presentation of selected research engagements and outcomes. Available on request: click through and ask for access."
+      ]
+    },
+    {
+      section: "about",
+      kicker: "Dakar, Senegal",
+      title: "Sarax and Sutura",
+      url: "https://doi.org/10.6082/uchicago.2194",
+      text: [
+        "My dissertation, <em>Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal</em> (University of Chicago, Saller Prize for best dissertation), is about almsgiving, anonymity, and the work it takes to keep some things from being known.",
+        "Fieldwork in English, French, and Wolof."
+      ]
+    },
+    {
+      section: "about",
+      kicker: "Honors and fellowships",
+      title: "Prizes and support for the research",
+      list: [
+        { label: "Richard Saller Dissertation Prize", url: "https://socialsciences.uchicago.edu/about/divisional-awards/saller-prize", note: "— best dissertation, Division of the Social Sciences, University of Chicago." },
+        { label: "Charlotte W. Newcombe Doctoral Dissertation Fellowship", url: "https://citizensandscholars.org/", note: "— Institute for Citizens &amp; Scholars." },
+        { label: "Wenner-Gren Foundation Dissertation Research Fellowship", url: "https://wennergren.org/" },
+        { label: "West African Research Association Pre-Doctoral Research Fellowship", url: "https://www.westafricanresearchassociation.org/" },
+        { label: "Graduate Student Abstract Prize, Society for the Anthropology of Religion", url: "https://sar.americananthro.org/" },
+        { label: "Excellence in Undergraduate Teaching Award, Suffolk University, Dakar", url: "https://www.suffolk.edu/" },
+        { label: "NSF Graduate Research Fellowship, Honorable Mention (twice)", url: "https://www.nsfgrfp.org/" },
+        { label: "Mellon Fellowship for Humanistic Study, Finalist and Honorable Mention", url: "https://www.mellon.org/" },
+        { label: "Phi Beta Kappa", url: "https://www.pbk.org/", note: "— <a href=\"https://www.reed.edu/\">Reed College</a>." }
+      ]
+    },
+    {
+      section: "about",
+      title: "Some of my academic publications",
+      list: [
+        { label: "“Bottlenecks and Other Current Problems of Circulation”", url: "https://doi.org/10.1086/702675", note: "— review of Caroline Melly, <cite>Bottleneck</cite>. <cite>Current Anthropology</cite> 60(2): 275–276, 2019." },
+        { label: "“Sarax and the City: Almsgiving and Anonymous Objects in Dakar, Senegal”", url: "https://doi.org/10.1057/9781137033123_2", note: "— in <cite>The Anthropology of Ignorance</cite>, 33–54. Palgrave Macmillan, 2012." },
+        { label: "“Imperfect Vessels: Emotion and Rituals of Anti-Ritual in American Pentecostal and Charismatic Devotional Life”", url: "https://doi.org/10.1515/9780857450487-011", note: "— in <cite>Practicing the Faith</cite>, ed. Lindhardt, 277–305. Berghahn Books, 2011." }
+      ]
+    },
+    {
       section: "about",
       kicker: "Barnard College, 2021",
       title: "The Phi Beta Kappa address",
@@ -335,21 +362,9 @@ window.SITE = {
     },
     {
       section: "about",
-      added: "2026-10-29",
-      title: "Some of my academic publications",
-      list: [
-        { label: "“Bottlenecks and Other Current Problems of Circulation”", note: "— review of Caroline Melly, <cite>Bottleneck</cite>. <cite>Current Anthropology</cite> 60(2), 2019." },
-        { label: "“Sarax and the City: Almsgiving and Anonymous Objects in Dakar, Senegal”", note: "— in <cite>The Anthropology of Ignorance</cite>, Palgrave Macmillan, 2012." },
-        { label: "“Imperfect Vessels”", note: "— in <cite>Practicing the Faith</cite>, ed. Lindhardt, 2011." }
-      ]
-    },
-    {
-      section: "home",
-      hidden: true, // shown on the landing page instead
-      kicker: "2025–present",
-      title: "Semiotomatic Research",
+      title: "Data-rich physical environments",
       text: [
-        "My research consultancy: qualitative and mixed-methods research on how people work with complex data flows in B2B, enterprise workplace, financial/regulated spaces, and data-rich physical environments. Available for engagements: <a href=\"mailto:gretchen@gretchenpfeil.com\">gretchen@gretchenpfeil.com</a>"
+        "In a data-rich environment, space, people, and software are one system. Current technology represents this system as split in two. Technology collects behavioral data (sensor readings, occupancy, analytics) that records what happened without saying what it meant. LLMs are now asked to manage “meanings.” I’m interested in human-centered technologies to bridge the two: how traces become language, who gets to interpret them, and how to keep what people actually do in a space from being lost or overwritten in the translation."
       ]
     }
   ]
