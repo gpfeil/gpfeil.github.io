@@ -55,7 +55,7 @@ const pageLine = (p) =>
 // Home-page tiles.
 const tileLines = [];
 for (const t of site.tiles || []) {
-  if (t.hidden) continue;
+  if (t.hidden || t.section === "about") continue; // About is static HTML now
   const title = toText(t.title) || toText(t.kicker) || toText(t.linkLabel);
   const url = t.url ? abs(t.url) : "";
   if (url && essayUrls.has(url)) continue; // already listed above
@@ -68,6 +68,23 @@ for (const t of site.tiles || []) {
   const head = url ? `[${title || "Link"}](${url})` : `**${title || "Note"}**`;
   tileLines.push(`- ${head}${t.kicker && title !== toText(t.kicker) ? ` (${toText(t.kicker)})` : ""}${body ? ": " + body : ""}`);
 }
+
+// About page: the bio and each section, as plain text.
+const aboutHtml = fs.readFileSync(path.join(ROOT, "about/index.html"), "utf8");
+const aboutBody = (aboutHtml.match(/<article class="about">([\s\S]*?)<\/article>/) || ["", ""])[1];
+const aboutText = [toText((aboutBody.match(/<p class="about__bio">([\s\S]*?)<\/p>/) || [])[1])]
+  .concat([...aboutBody.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)].map((m) => {
+    const part = m[1];
+    const head = toText((part.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1]);
+    if (/about__contact/.test(m[0])) return "";
+    const rows = [];
+    for (const r of part.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)) {
+      rows.push(`- ${toText(r[1])}: ${toText(r[2].replace(/<\/p>\s*<p[^>]*>/g, " "))}`);
+    }
+    for (const r of part.matchAll(/<li>([\s\S]*?)<\/li>/g)) rows.push(`- ${toText(r[1])}`);
+    return head ? `**${head}**\n\n` + rows.join("\n") : "";
+  }))
+  .filter(Boolean).join("\n\n");
 
 const metaDesc = toText((fs.readFileSync(path.join(ROOT, "index.html"), "utf8").match(/<meta name="description" content="([^"]*)"/i) || [])[1]);
 
@@ -86,9 +103,18 @@ const out = [
   "",
   ...pages.filter((p) => p.brief).map(pageLine),
   "",
-  "## Notes and background (https://gretchenpfeil.com/writing/ and https://gretchenpfeil.com/about/)",
+  "## Notes (https://gretchenpfeil.com/writing/)",
   "",
   ...tileLines,
+  "",
+  "## About (https://gretchenpfeil.com/about/)",
+  "",
+  aboutText,
+  "",
+  "## Work with me",
+  "",
+  "- [Project inquiry form](https://tally.so/r/EqXLkA): tell Gretchen what you're working on; the confirmation page offers a 30-minute intro call.",
+  "- Email: gretchen@gretchenpfeil.com",
   "",
   "## Elsewhere",
   "",

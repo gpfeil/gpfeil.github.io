@@ -1,6 +1,6 @@
 # Publishes the site to GitHub Pages on every push to main.
-# Before publishing it rebuilds llms.txt from tiles.js and essays/,
-# so llms.txt can never fall out of date.
+# Before publishing it rebuilds llms.txt, the Writing page tiles, the essays'
+# structured data and sitemap.xml, so none of them can fall out of date.
 # One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 name: Publish site
 
@@ -28,6 +28,8 @@ jobs:
           node-version: 20
       - name: Rebuild llms.txt
         run: node scripts/build-llms.js
+      - name: Prerender tiles, essay JSON-LD and sitemap.xml
+        run: node scripts/build-static.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

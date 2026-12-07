@@ -19,7 +19,7 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 - [The NO FAKES Act and Senegal’s 2008 laws](https://gretchenpfeil.com/essays/no-fakes-act-vs-senegal-2008.html) (2026-11-27): A research brief comparing the US NO FAKES Act with Senegal’s 2008 copyright, personal-data and cybercrime laws: property versus personality, consent versus disclosure, private versus public enforcement.
 - [The NO FAKES Act: background, players and the stall](https://gretchenpfeil.com/essays/no-fakes-act.html) (2026-11-27): A research brief on the US federal bill that would give everyone a right over AI replicas of their voice and likeness: what it does, who backs and opposes it, and why it stalled in the Senate in 2026.
 
-## Notes and background (https://gretchenpfeil.com/writing/ and https://gretchenpfeil.com/about/)
+## Notes (https://gretchenpfeil.com/writing/)
 
 - **The Charter of the AI Forest, three ways** (Essay series): Harvard’s Berkman Klein Center proposes governing AI agents through the legal history of dogs. These three essays take the analogy more seriously than its authors do, each from a different place around the dog: the handler who reads it, the people who feed it, and the body that owns it.
 - [Anthropology of dogs and digital pets: an annotated bibliography](https://docs.google.com/spreadsheets/d/1MFZp3CLb0eULGKPpZpiaoO-QwA4RKkp-M0GBe-nDOwc/edit) (Bibliography): Fifty works on the anthropology of dogs and dog-keeping, and fifteen on Tamagotchi, Neopets and robot pets, each with a Chicago citation and a short summary. Background for *What a collar can’t tell you* and *The terms were good*.
@@ -34,13 +34,50 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 - **Quit screen** (February 21, 2024)
 - **the art of the coverup**: *The Subconscious Art of Graffiti Removal*, a film by Matt McCormick. [Watch on YouTube](https://www.youtube.com/watch?v=dDCGkrnbSSw).
 - **one of my dogs in the summertime**
-- **Research on the workplace, at the scale of a firm** (JPMorgan Chase, 2021–2025): I founded JPMC’s first multi-product-line orchestration research function, embedded in the work for 270 Park Avenue and the firm’s new data-rich workspace technology. I hired a team of 10 and built practices adopted by 50+ researchers firmwide.
-- [Selected research, 2021–2025](https://drive.google.com/file/d/1QvcXpXcvapjHj6yVqzWasUJPwTasB5aX/view) (Case studies): A presentation of selected research engagements and outcomes. Available on request: click through and ask for access.
-- [Sarax and Sutura](https://doi.org/10.6082/uchicago.2194) (Dakar, Senegal): My dissertation, *Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal* (University of Chicago, Saller Prize for best dissertation), is about almsgiving, anonymity, and the work it takes to keep some things from being known.
-- **Prizes and support for the research** (Honors and fellowships): [Richard Saller Dissertation Prize](https://socialsciences.uchicago.edu/about/divisional-awards/saller-prize) (— best dissertation, Division of the Social Sciences, University of Chicago, 2020.); [Charlotte W. Newcombe Doctoral Dissertation Fellowship](https://citizensandscholars.org/) (— Institute for Citizens & Scholars.); [Wenner-Gren Foundation Fellowship](https://wennergren.org/); [West African Research Association Field Grant](https://www.westafricanresearchassociation.org/); [NSF Graduate Research Fellowship, Honorable Mention (twice)](https://www.nsfgrfp.org/); [Andrew W. Mellon Fellowship in Humanistic Studies, Honorable Mention](https://www.mellon.org/); [Phi Beta Kappa](https://www.pbk.org/) (— [Reed College](https://www.reed.edu/).)
-- **Some of my academic publications**: “Bottlenecks and Other Current Problems of Circulation” (— review of Caroline Melly, *Bottleneck*. *Current Anthropology* 60(2), 2019.); “Sarax and the City: Almsgiving and Anonymous Objects in Dakar, Senegal” (— in *The Anthropology of Ignorance*, Palgrave Macmillan, 2012.); “Imperfect Vessels” (— in *Practicing the Faith*, ed. Lindhardt, 2011.)
-- **The Phi Beta Kappa address** (Barnard College, 2021): In 2021 I gave Barnard's Phi Beta Kappa induction address, the first one delivered over Zoom. I'm revising it into a standalone essay, *Ethnography of Constraint*. A link will go here when it's posted.
-- **Data-rich physical environments**: In a data-rich environment, space, people, and software are one system. Current technology represents this system as split in two. Technology collects behavioral data (sensor readings, occupancy, analytics) that records what happened without saying what it meant.
+
+## About (https://gretchenpfeil.com/about/)
+
+I’m a linguistic anthropologist and product researcher. I study how groups live with the models made of them: the reputations a neighborhood keeps, the data a workplace gathers about the people inside it, and now the language models built from everyone’s writing. I have done that work as an ethnographer in Dakar, as a professor at Barnard, as the founder of a research function at JPMorgan Chase, and now through my own consultancy and a book.
+
+**Work**
+
+- 2025–: Semiotomatic Research, founder Qualitative research at large scale, for teams working with complex data flows in enterprise, financial and regulated settings and data-rich physical environments. Since 2026 also writing *Mass Intelligence*. [Work with me →](https://tally.so/r/EqXLkA)
+- 2021–2025: JPMorgan Chase, Vice President Founded the firm’s first multi-product-line orchestration research function, embedded in the work for its new global headquarters at 270 Park Avenue and the firm’s data-rich workspace technology. Built a team of ten and practices adopted by more than fifty researchers across a portfolio of over 250 products. A diary-study, passive-sensing and ethnography program helped secure a multimillion-dollar infrastructure investment; research with Deaf and Hard-of-Hearing employees drove global changes to caption display and firmwide accessibility standards that exceed the ADA. [Case studies (by request) →](https://drive.google.com/file/d/1QvcXpXcvapjHj6yVqzWasUJPwTasB5aX/view)
+- Earlier: Research associate at CODESRIA in Dakar; Wolof medical and legal interpreter in New York City.
+
+**Research**
+
+- PhD, 2020: [*Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal*](https://doi.org/10.6082/uchicago.2194). University of Chicago, Anthropology. Saller Prize for the best dissertation in the Social Sciences Division. Fieldwork in Dakar since 2006, in English, French and Wolof.
+- Now: How data-rich environments turn behavior into traces, and traces into language: who gets to interpret them, and what is lost in the translation. The privatization of infrastructure. What large language models model, and whose language they are built from.
+- Education: PhD and MA in Anthropology, University of Chicago. BA in Linguistics and English Literature, Reed College.
+
+**Teaching**
+
+- 2019–2021: Term Assistant Professor, Barnard College. Gave the 2021 Phi Beta Kappa induction address, the first delivered over Zoom; now being revised as the essay *Ethnography of Constraint*.
+- 2010–2025: The New School, NYU, CUNY, Bard College and the Consortium for the Liberal Arts in Prison.
+
+**Honors and fellowships**
+
+- [Richard Saller Dissertation Prize](https://socialsciences.uchicago.edu/about/divisional-awards/saller-prize), Division of the Social Sciences, University of Chicago
+- [Charlotte W. Newcombe Doctoral Dissertation Fellowship](https://citizensandscholars.org/), Institute for Citizens & Scholars
+- [Wenner-Gren Foundation Dissertation Research Fellowship](https://wennergren.org/)
+- [West African Research Association Pre-Doctoral Research Fellowship](https://www.westafricanresearchassociation.org/)
+- [Graduate Student Abstract Prize](https://sar.americananthro.org/), Society for the Anthropology of Religion
+- [Excellence in Undergraduate Teaching Award](https://www.suffolk.edu/), Suffolk University, Dakar
+- [NSF Graduate Research Fellowship](https://www.nsfgrfp.org/), Honorable Mention (twice)
+- [Mellon Fellowship for Humanistic Study](https://www.mellon.org/), Finalist and Honorable Mention
+- [Phi Beta Kappa](https://www.pbk.org/), [Reed College](https://www.reed.edu/)
+
+**Selected publications**
+
+- [“Bottlenecks and Other Current Problems of Circulation.”](https://doi.org/10.1086/702675) Review of Caroline Melly, *Bottleneck*. *Current Anthropology* 60(2): 275–276, 2019.
+- [“Sarax and the City: Almsgiving and Anonymous Objects in Dakar, Senegal.”](https://doi.org/10.1057/9781137033123_2) In *The Anthropology of Ignorance*, 33–54. Palgrave Macmillan, 2012.
+- [“Imperfect Vessels: Emotion and Rituals of Anti-Ritual in American Pentecostal and Charismatic Devotional Life.”](https://doi.org/10.1515/9780857450487-011) In *Practicing the Faith*, ed. Lindhardt, 277–305. Berghahn Books, 2011.
+
+## Work with me
+
+- [Project inquiry form](https://tally.so/r/EqXLkA): tell Gretchen what you're working on; the confirmation page offers a 30-minute intro call.
+- Email: gretchen@gretchenpfeil.com
 
 ## Elsewhere
 

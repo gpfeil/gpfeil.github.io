@@ -15,7 +15,7 @@
   }
   list.innerHTML = essays.map(function (t) {
     var d = new Date(t.added + "T12:00:00");
-    var label = d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    var label = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
     return '<li><a href="' + esc(t.url) + '">' + t.title + '</a> <time datetime="' + esc(t.added) + '">' + esc(label) + '</time></li>';
   }).join("");
 })();
@@ -41,10 +41,11 @@
     var body = (n.text && n.text[0]) || (n.quote && [].concat(n.quote.text).join(" ")) || n.verse || "";
     body = strip(body); if (body.length > 220) body = body.slice(0, 217).replace(/\s+\S*$/, "") + "…";
     var title = n.title ? strip(n.title) : "";
+    box.querySelector(".right-now__label").textContent = "Newest note · " +
+      new Date(n.added + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
     box.querySelector(".right-now__note").innerHTML =
       (title ? '<p class="right-now__title">' + (n.url ? '<a href="' + esc(n.url) + '">' + esc(title) + '</a>' : esc(title)) + '</p>' : '') +
-      (body ? '<p>' + esc(body) + '</p>' : '') +
-      '<p class="right-now__date">' + esc(new Date(n.added + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) + '</p>';
+      (body ? '<p>' + esc(body) + '</p>' : '');
     box.hidden = false;
   }
 
@@ -61,8 +62,10 @@
   })).then(function (rows) {
     rows = rows.filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
     if (!rows.length) return;
+    var top = rows[0].n;
     list.querySelector("ol").innerHTML = rows.map(function (r) {
-      return '<li><a href="' + esc(r.t.url) + '">' + r.t.title + '</a> <span class="right-now__kind">' + esc(r.t.kicker || "") + '</span></li>';
+      var w = Math.max(12, Math.round(100 * r.n / top));
+      return '<li><a href="' + esc(r.t.url) + '">' + r.t.title + '</a><span class="right-now__bar" style="width:' + w + '%" aria-hidden="true"></span></li>';
     }).join("");
     list.hidden = false;
   });

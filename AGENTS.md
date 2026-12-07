@@ -4,7 +4,7 @@ Gretchen Pfeil's personal site, published at https://gretchenpfeil.com from this
 
 ## Where things live
 - `index.html`: the landing page (hero, three doors, selected work). Plain HTML: edit it directly. Styles in `css/home.css`; `js/home.js` fills the Writing door with the three newest essays from `tiles.js`.
-- `writing/index.html`: essays and research briefs on the left, a Notes feed on the right (newest first). `about/index.html`: background tiles. Both use `<base href="/">`, so tile paths in `tiles.js` stay root-relative, and `js/site.js` fills each `<ul class="cards">` by its `data-section` (`writing`, `notes`, `about`), optional `data-kickers`, and `data-sort="newest"`.
+- `writing/index.html`: essays and research briefs on the left, a Notes feed on the right (newest first). `about/index.html`: a single-column static page (Work, Research, Teaching, Honors, Publications, Contact); edit it directly. The old `section: "about"` tiles in `tiles.js` are retired. Both pages use `<base href="/">`, so tile paths in `tiles.js` stay root-relative. `js/site.js` fills each `<ul class="cards">` on the Writing page by its `data-section` (`writing`, `notes`), optional `data-kickers`, and `data-sort="newest"`.
 - `tiles.js`: all tile content (header links and tiles); each tile's `section` says which page shows it. A new note: add a tile with `section: "notes"` and an `added` date and it appears at the top of the feed. Field list at the top of the file. Edit content here, not in `writing/index.html`.
 - `essays/*.html`: essay and research-brief pages. Copy an existing page as the template.
 - `css/site.css`, `js/`: styles and scripts. `images/`: all pictures.
@@ -20,3 +20,13 @@ Gretchen Pfeil's personal site, published at https://gretchenpfeil.com from this
 - **Images:** public domain or licensed only, with an accurate caption that names the source and rights. Don't hotlink, and don't reproduce copyrighted work without permission (link instead).
 - **Structured data:** `index.html` has a schema.org JSON-LD block (Person + Thesis). Keep its `sameAs` links in step with the header links in `tiles.js`.
 - **Publishing:** Gretchen commits and pushes in GitHub Desktop. Don't push for her unless asked; tell her what changed and that it needs Commit + Push.
+
+## Look ("Blend, quiet", December 2026)
+- `css/quiet.css` is the shared layer on every page: paper page in a black frame, Source Serif 4 for text, IBM Plex Mono for labels, ink hairlines, no rounding, black-and-white images. It loads after `css/site.css`; `css/home.css` adds the landing page only. Every page has the same `header.home-nav` and `footer.home-footer`, and `<body class="quiet">`.
+- Default share image: `images/og-default.jpg` (1200x630). Essays with their own image keep it.
+
+## Built on every push (GitHub Actions)
+- `node scripts/build-llms.js` rebuilds `llms.txt` (essays, notes, the About page as text, the inquiry form).
+- `node scripts/build-static.js` writes the Writing page tiles into the HTML (between `<!-- tiles:start -->` and `<!-- tiles:end -->`, using `window.renderTile` from `js/site.js`), Article/Report JSON-LD into each essay (between `<!-- ld:start -->` and `<!-- ld:end -->`), and `sitemap.xml`. Run both locally before committing so the repo matches the live site.
+- `robots.txt` allows every crawler, AI crawlers included, and points to the sitemap.
+- "Work with me" goes to the Tally form https://tally.so/r/EqXLkA, whose thank-you page links the Calendly intro call.

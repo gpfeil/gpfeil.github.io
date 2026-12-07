@@ -1,0 +1,6 @@
+# gretchenpfeil.com: everything here is public and may be read by search
+# engines and AI crawlers. A plain-language map for language models is at /llms.txt.
+User-agent: *
+Allow: /
+
+Sitemap: https://gretchenpfeil.com/sitemap.xml

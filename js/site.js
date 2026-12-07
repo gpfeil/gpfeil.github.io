@@ -81,6 +81,8 @@
     return h;
   }
 
+  window.renderTile = tile; // used by scripts/build-static.js
+
   // Each <ul class="cards"> shows the tiles of its data-section (all tiles if
   // it has none), optionally only those whose kicker is in data-kickers
   // ("Essay|Essay series"), and newest first when data-sort="newest".
