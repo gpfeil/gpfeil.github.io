@@ -62,3 +62,15 @@
 [data-theme="dark"] .hero__lede, [data-theme="dark"] .door p { color: #d6d6d6; }
 [data-theme="dark"] .button { border-color: currentColor; color: inherit; }
 [data-theme="dark"] .button--solid { background: #f6f6f6; color: #111111; }
+
+/* Right now: most read this month, newest note */
+.right-now { margin-top: 3rem; }
+.right-now__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr)); gap: 1.25rem; margin-top: 0.75rem; }
+.right-now__item { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.5rem 1.75rem; background: var(--card); border-radius: var(--radius); }
+.right-now__item[hidden] { display: none; }
+.right-now__list { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.right-now__kind { display: block; color: var(--gray-dark); font-size: var(--type-small); }
+.right-now__note p { margin: 0 0 0.4rem; color: var(--gray-darker); }
+.right-now__title { font-size: 1.15rem; color: var(--ink) !important; }
+.right-now__date { color: var(--gray-dark) !important; font-size: var(--type-small); }
+[data-theme="dark"] .right-now__note p { color: #d6d6d6; }
