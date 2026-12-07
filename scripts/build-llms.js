@@ -86,7 +86,7 @@ const out = [
   "",
   ...pages.filter((p) => p.brief).map(pageLine),
   "",
-  "## On the writing page (https://gretchenpfeil.com/writing/)",
+  "## Notes and background (https://gretchenpfeil.com/writing/ and https://gretchenpfeil.com/about/)",
   "",
   ...tileLines,
   "",

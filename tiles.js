@@ -16,9 +16,13 @@
 //   quote     { text: "...", cite: "..." }  boxed quotation with attribution;
 //             text can be a list of lines (e.g. dialogue)
 //   list      [{ label, url, note }]  a bulleted list of links
+//   after     list of paragraphs shown after the list (simple HTML allowed)
 //   added     date the tile was first made (YYYY-MM-DD), shown at the bottom
 //   dateLabel optional wording to show instead of that date (e.g. "Mid-August 2026")
 //   hidden    true to keep a tile in the file without showing it
+//   section   which page shows it: "writing" (essays and briefs, left column),
+//             "notes" (the feed on the right of the writing page, newest first),
+//             "about" (the about page). Notes need an `added` date to sort.
 
 window.SITE = {
   links: [
@@ -31,6 +35,8 @@ window.SITE = {
 
   tiles: [
     {
+      section: "home",
+      hidden: true, // shown on the landing page instead
       added: "2026-10-29",
       kicker: "Book in progress",
       title: "Mass Intelligence",
@@ -40,6 +46,8 @@ window.SITE = {
       ]
     },
     {
+      section: "home",
+      hidden: true, // shown on the landing page instead
       kicker: "About",
       title: "Where to find me",
       text: [
@@ -49,6 +57,7 @@ window.SITE = {
       ]
     },
     {
+      section: "about",
       added: "2026-11-02",
       title: "Data-rich physical environments",
       text: [
@@ -56,6 +65,7 @@ window.SITE = {
       ]
     },
     {
+      section: "writing",
       added: "2026-12-04",
       kicker: "Essay series",
       title: "The Charter of the AI Forest, three ways",
@@ -66,45 +76,82 @@ window.SITE = {
         { label: "What a collar can’t tell you", url: "essays/what-a-collar-cant-tell-you.html", note: "— the handler: working dogs, and reading a signal from a sense you don’t share." },
         { label: "The terms were good", url: "essays/the-terms-were-good.html", note: "— the feeder: who wrote the bargain of domestication, and who should pay when an agent no one owns does harm." },
         { label: "The Aristocrat’s Alaunt or the Aleut Corporation", url: "essays/alaunt-or-aleut-corporation.html", note: "— the owner: Inuit sled dogs, Alaska Native corporations, and what kind of corporation should own an agent." }
+      ],
+      after: [
+        "Sources: <a href=\"https://docs.google.com/spreadsheets/d/1MFZp3CLb0eULGKPpZpiaoO-QwA4RKkp-M0GBe-nDOwc/edit\">annotated bibliography of dogs and digital pets</a> and the <a href=\"https://docs.google.com/spreadsheets/d/11OYRyfTW2zNSLkijZsonn5D94e3mPlKHIQZz-jvRtWE/edit\">Alaunt research workbook</a>. Both made with the help of Claude; available on request."
       ]
     },
     {
+      section: "writing",
+      added: "2026-11-20",
+      kicker: "Bibliography",
+      title: "Anthropology of dogs and digital pets: an annotated bibliography",
+      url: "https://docs.google.com/spreadsheets/d/1MFZp3CLb0eULGKPpZpiaoO-QwA4RKkp-M0GBe-nDOwc/edit",
+      text: [
+        "Fifty works on the anthropology of dogs and dog-keeping, and fifteen on Tamagotchi, Neopets and robot pets, each with a Chicago citation and a short summary. Background for <em>What a collar can’t tell you</em> and <em>The terms were good</em>. Made with the help of Claude; the first sheet records the prompt and the process. Available on request."
+      ]
+    },
+    {
+      section: "writing",
+      added: "2026-12-04",
+      kicker: "Research workbook",
+      title: "The Aristocrat’s Alaunt or the Aleut Corporation: research workbook",
+      url: "https://docs.google.com/spreadsheets/d/11OYRyfTW2zNSLkijZsonn5D94e3mPlKHIQZz-jvRtWE/edit",
+      text: [
+        "The sources, facts and figures behind the essay, including the GAO’s comparison of the thirteen Alaska Native regional corporations, a reading log and the open checks. Made with the help of Claude; the first sheet records the prompts and the process. Available on request."
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-12-04",
       kicker: "Essay",
       title: "The Aristocrat’s Alaunt or the Aleut Corporation",
+      image: "images/alaunt-tree-river.jpg",
+      imageAlt: "Black-and-white photograph: on a frozen river under a pale sky, Inuit travellers and their dogs haul two heavily loaded sleds toward low snowy hills.",
       url: "essays/alaunt-or-aleut-corporation.html",
       text: [
         "Inuit sled dogs were shot in the move into settlements because the law could not see a team as a keeper; what came after was incorporation. On qimmiit, Makivik and the Alaska Native corporations, and the AI agents that already have an owner: not whether a corporation owns them, but what kind."
       ]
     },
     {
+      section: "writing",
       added: "2026-12-02",
       kicker: "Essay",
       title: "The terms were good",
+      image: "images/terms-were-good-hounds.jpg",
+      imageAlt: "Medieval manuscript painting: in a flowering meadow, servants in red and blue tend a lord's hunting hounds.",
       url: "essays/the-terms-were-good.html",
       text: [
         "The Charter of the AI Forest says wolves became dogs by a bargain they entered because the terms were good. The anthropology of dogs asks who wrote the terms. On village dogs, Inuit sled dogs, breed insurance and stud books, and who should pay when an agent no one owns does harm."
       ]
     },
     {
+      section: "writing",
       added: "2026-11-27",
       kicker: "Essay",
       title: "Having data, being data",
+      image: "images/bertillon-synoptic-table.jpg",
+      imageAlt: "A reference sheet of hundreds of small cropped photographs of men’s foreheads, noses, lips, chins, ears and eyes, arranged in labeled rows.",
       url: "essays/having-data-being-data.html",
       text: [
         "Personal-data law treats data as something we have: we can see it, correct it, delete it, maybe sell it. John Cheney-Lippold’s <em>We Are Data</em> argues it is something we are. An essay on how the two link, and the rights that being requires."
       ]
     },
     {
+      section: "writing",
       added: "2026-11-27",
       kicker: "Essay",
       title: "Keeping a face",
+      image: "images/beaucorps-algerian-woman.jpg",
+      imageAlt: "A studio photograph of a woman fully covered in a pale draped cloth, wearing a wide straw hat; only her eyes are visible.",
+      imagePosition: "50% 20%",
       url: "essays/keeping-a-face.html",
       text: [
         "The NO FAKES Act would make likeness property you can license. Annette Weiner’s inalienable possessions, and a Dakar reading of Senegal’s 2008 laws, suggest a face is better treated as something to keep. What that would change in a US likeness law."
       ]
     },
     {
+      section: "writing",
       added: "2026-11-27",
       kicker: "Research brief",
       title: "The NO FAKES Act and Senegal’s 2008 laws",
@@ -114,15 +161,19 @@ window.SITE = {
       ]
     },
     {
+      section: "writing",
       added: "2026-11-27",
       kicker: "Research brief",
       title: "The NO FAKES Act: background, players and the stall",
+      image: "images/boilly-woman-showing-her-portrait.jpg",
+      imageAlt: "A late-18th-century interior: a young woman stands beside an oval portrait of herself while a man inspects her through a lorgnette.",
       url: "essays/no-fakes-act.html",
       text: [
         "The US federal bill over AI replicas of a person’s voice and likeness: what it would do, the unusual coalition of Hollywood and big tech behind it, its civil-liberties critics, and why it stalled in the Senate in September 2026."
       ]
     },
     {
+      section: "writing",
       added: "2026-11-27",
       kicker: "Research brief",
       title: "AI video generation: industry and policy",
@@ -132,29 +183,37 @@ window.SITE = {
       ]
     },
     {
+      section: "writing",
       added: "2026-11-20",
       kicker: "Essay",
       title: "What a collar can’t tell you",
+      image: "images/hunters-enter-the-woods-detail.jpg",
+      imageAlt: "Detail of a late-medieval tapestry: a huntsman holds the leash of two hounds, one wearing a red collar.",
       url: "essays/what-a-collar-cant-tell-you.html",
       text: [
         "A new Harvard framework sorts AI agents like dogs, from Pomeranian to Wolf, and asks who pays when one bites. An essay on the question working dogs raise instead: how to read a signal from a sense you don’t share, and how much of it is you."
       ]
     },
     {
+      section: "writing",
       added: "2026-11-03",
       kicker: "Essay",
       title: "What the trace doesn’t say",
+      image: "images/mycelium.jpg",
+      imageAlt: "White button mushrooms growing out of dark soil, with white threads of mycelium spreading beneath them.",
       url: "essays/what-the-trace-doesnt-say.html",
       text: [
         "An AI agent’s trace records every step it took, but not whether the work was good, what it really cost or when someone should have stepped in. An essay on reading agents the way an anthropologist reads any index: as evidence of what goes together, not a statement of what it means."
       ]
     },
     {
+      section: "notes",
       added: "2026-10-31",
       title: "i think so much about containers.",
       url: "https://docs.google.com/document/d/1jKSEZdu0KX2TzSJdCyX19_iWDasX8ahRDEdna0XfXFY/edit?usp=sharing"
     },
     {
+      section: "notes",
       added: "2026-10-29",
       title: "Language as the mass mind",
       quote: {
@@ -163,6 +222,7 @@ window.SITE = {
       }
     },
     {
+      section: "notes",
       added: "2026-10-31",
       quote: {
         text: [
@@ -174,6 +234,7 @@ window.SITE = {
       }
     },
     {
+      section: "notes",
       added: "2026-11-01",
       title: "On voicing in the model",
       text: [
@@ -183,6 +244,7 @@ window.SITE = {
       ]
     },
     {
+      section: "notes",
       added: "2026-11-01",
       quote: {
         text: "“…each word tastes of the context and contexts in which it has lived its socially charged life.”",
@@ -193,6 +255,7 @@ window.SITE = {
       ]
     },
     {
+      section: "about",
       kicker: "JPMorgan Chase, 2021–2025",
       title: "Research on the workplace, at the scale of a firm",
       text: [
@@ -201,6 +264,16 @@ window.SITE = {
       ]
     },
     {
+      section: "about",
+      kicker: "Case studies",
+      title: "Selected research, 2021–2025",
+      url: "https://drive.google.com/file/d/1QvcXpXcvapjHj6yVqzWasUJPwTasB5aX/view",
+      text: [
+        "A presentation of selected research engagements and outcomes. Available on request: click through and ask for access."
+      ]
+    },
+    {
+      section: "about",
       kicker: "Dakar, Senegal",
       title: "Sarax and Sutura",
       text: [
@@ -209,6 +282,7 @@ window.SITE = {
       ]
     },
     {
+      section: "notes",
       added: "2026-10-31",
       title: "On the privatization of infrastructure",
       text: [
@@ -216,6 +290,7 @@ window.SITE = {
       ]
     },
     {
+      section: "notes",
       added: "2026-10-31",
       title: "semiotics talks to cryptography about containers",
       url: "https://docs.google.com/document/d/1hgLJojU9h8x-zuj4P_p_TcqxUq0zmcsLsufXwVq7lHo/edit?usp=sharing",
@@ -225,6 +300,7 @@ window.SITE = {
       }
     },
     {
+      section: "notes",
       added: "2026-10-29",
       image: "images/everything-not-saved.jpg",
       imageAlt: "A printed page reading “Everything not saved will be lost.” — Nintendo “Quit Screen” message",
@@ -232,6 +308,7 @@ window.SITE = {
       title: "Quit screen"
     },
     {
+      section: "notes",
       added: "2026-11-01",
       video: "dDCGkrnbSSw",
       videoTitle: "The Subconscious Art of Graffiti Removal",
@@ -241,6 +318,7 @@ window.SITE = {
       ]
     },
     {
+      section: "notes",
       added: "2026-08-17",
       image: "images/summer-dog.jpg",
       imageAlt: "A tan dog in a blue collar drinking from fans of spray coming off a fire hydrant, beside a parked car",
@@ -248,6 +326,7 @@ window.SITE = {
       title: "one of my dogs in the summertime"
     },
     {
+      section: "about",
       kicker: "Barnard College, 2021",
       title: "The Phi Beta Kappa address",
       text: [
@@ -255,6 +334,7 @@ window.SITE = {
       ]
     },
     {
+      section: "about",
       added: "2026-10-29",
       title: "Some of my academic publications",
       list: [
@@ -264,6 +344,8 @@ window.SITE = {
       ]
     },
     {
+      section: "home",
+      hidden: true, // shown on the landing page instead
       kicker: "2025–present",
       title: "Semiotomatic Research",
       text: [

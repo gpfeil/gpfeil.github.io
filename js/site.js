@@ -27,14 +27,13 @@
 
   // Header links
   var links = document.getElementById("links");
-  links.innerHTML = site.links.map(function (l) {
+  if (links) links.innerHTML = site.links.map(function (l) {
     return '<li><a rel="me" href="' + esc(l.url) + '" aria-label="' + esc(l.label) +
       '" title="' + esc(l.label) + '">' + svg(l.icon) + '</a></li>';
   }).join("");
 
-  // Tiles. Text fields may contain simple HTML (links, <em>, <cite>).
-  var cards = document.getElementById("cards");
-  cards.innerHTML = site.tiles.filter(function (t) { return !t.hidden; }).map(function (t) {
+  // One tile. Text fields may contain simple HTML (links, <em>, <cite>).
+  function tile(t) {
     var linked = !!t.url; // any tile with a url is clickable all over
     var h = '<li class="cards__item"><article class="card' + (linked ? " card--linked" : "") + '">';
     if (t.video) {
@@ -71,6 +70,7 @@
         return '<li>' + label + (i.note ? ' <span class="note">' + i.note + '</span>' : '') + '</li>';
       }).join("") + '</ul>';
     }
+    (t.after || []).forEach(function (p) { h += '<p class="card__after">' + p + '</p>'; });
     h += '</div>';
     if (t.added) {
       var d = new Date(t.added + "T12:00:00");
@@ -79,5 +79,25 @@
     }
     h += '</div></article></li>';
     return h;
-  }).join("");
+  }
+
+  // Each <ul class="cards"> shows the tiles of its data-section (all tiles if
+  // it has none), optionally only those whose kicker is in data-kickers
+  // ("Essay|Essay series"), and newest first when data-sort="newest".
+  var lists = document.querySelectorAll("ul.cards");
+  Array.prototype.forEach.call(lists, function (ul) {
+    var section = ul.getAttribute("data-section");
+    var kickers = ul.getAttribute("data-kickers");
+    var ks = kickers ? kickers.split("|") : null;
+    var items = site.tiles.filter(function (t) {
+      if (t.hidden) return false;
+      if (section && (t.section || "") !== section) return false;
+      if (ks && ks.indexOf(t.kicker || "") < 0) return false;
+      return true;
+    });
+    if (ul.getAttribute("data-sort") === "newest") {
+      items = items.slice().sort(function (a, b) { return (b.added || "").localeCompare(a.added || ""); });
+    }
+    ul.innerHTML = items.map(tile).join("");
+  });
 })();
