@@ -116,3 +116,15 @@ body.quiet {
 .about__contact p + p { margin-top: 0.75rem; }
 .about__small { font-size: 0.88rem; color: var(--muted); }
 @media (max-width: 36rem) { .about__rows { grid-template-columns: 1fr; gap: 0.2rem; } .about__rows dd { margin-bottom: 0.9rem; } }
+
+/* Images are black and white until you point at them (or focus a linked card). */
+.hero__figure img, .quiet .card__image, .quiet .essay__photo img {
+  transition: filter 400ms ease;
+}
+.hero__figure:hover img, .quiet .card:hover .card__image, .quiet .card:focus-within .card__image, .quiet .essay__photo:hover img {
+  filter: grayscale(0);
+}
+[data-theme="dark"] .hero__figure:hover img { filter: grayscale(0) invert(0.92); }
+@media (prefers-reduced-motion: reduce) {
+  .hero__figure img, .quiet .card__image, .quiet .essay__photo img { transition: none; }
+}

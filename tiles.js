@@ -75,6 +75,16 @@ window.SITE = {
     },
     {
       section: "writing",
+      added: "2026-12-07",
+      kicker: "Bibliography",
+      title: "Linguistic anthropology for AI: a bibliography and syllabus builder",
+      url: "https://docs.google.com/spreadsheets/d/1hrVsXGKTA6AF7Y6Vpp0vytlFMj_wCzbRhZrh1ojWGik/edit",
+      text: [
+        "About 120 works, from Hymes, Silverstein and Irvine &amp; Gal to the 2026 <em>Journal of Linguistic Anthropology</em> and <em>JRAI</em> collections on language machines, sorted into nine units (language ideology, meaning, performativity, indexicality, interaction, corpora, multilingualism, ethnographies of AI, evaluation) and paired with the machine-learning papers they help read. A syllabus builder fills a reading list by unit and level, and a draft five-unit seminar sits alongside it. A working list: each entry is marked read, found or still to verify. Made with the help of Claude. Available on request."
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-11-20",
       kicker: "Bibliography",
       title: "Anthropology of dogs and digital pets: an annotated bibliography",
