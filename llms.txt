@@ -1,6 +1,6 @@
 # Gretchen Pfeil
 
-> Linguistic anthropologist and emerging tech product researcher. Writing Mass Intelligence, a book on what LLMs model, and how.
+> Linguistic anthropologist and product researcher. Semiotomatic Research; writing Mass Intelligence, a book on what LLMs model, and how.
 
 Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chicago) and product researcher. Her dissertation, "Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal" (University of Chicago, 2020), is open access at https://doi.org/10.6082/uchicago.2194. Essays on this site are her own arguments; pages labeled "Research brief" are plain explainers.
 
@@ -19,7 +19,7 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 - [The NO FAKES Act and Senegal’s 2008 laws](https://gretchenpfeil.com/essays/no-fakes-act-vs-senegal-2008.html) (2026-11-27): A research brief comparing the US NO FAKES Act with Senegal’s 2008 copyright, personal-data and cybercrime laws: property versus personality, consent versus disclosure, private versus public enforcement.
 - [The NO FAKES Act: background, players and the stall](https://gretchenpfeil.com/essays/no-fakes-act.html) (2026-11-27): A research brief on the US federal bill that would give everyone a right over AI replicas of their voice and likeness: what it does, who backs and opposes it, and why it stalled in the Senate in 2026.
 
-## On the home page
+## On the writing page (https://gretchenpfeil.com/writing/)
 
 - **Mass Intelligence** (Book in progress): A book about AI as the commodification of human intellectual labor: what large language models model, and how; whose language they are built from; and what gets withheld along the way.
 - **Where to find me** (About): I’m a linguistic anthropologist (PhD, University of Chicago) and product researcher. For fifteen years I’ve studied how people work with complex flows of information: alms networks in Dakar, the data-rich workspace of JPMorgan Chase’s new global headquarters, and now large language models.
