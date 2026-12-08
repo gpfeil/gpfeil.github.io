@@ -6,6 +6,7 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 
 ## Essays
 
+- [Why the NTSB works](https://gretchenpfeil.com/essays/why-the-ntsb-works.html) (2026-12-08): Why people tell the National Transportation Safety Board what happened: investigations kept apart from blame, the people who know the machine in the room, recorders for the crew as well as the plane, and candor about lost records. What that suggests for AI agents.
 - [The Aristocrat’s Alaunt or the Aleut Corporation](https://gretchenpfeil.com/essays/alaunt-or-aleut-corporation.html) (2026-12-04): Inuit sled dogs were shot in the move into settlements because the law could not see a team as a keeper; what came after was incorporation. An essay on wildness, corporate ownership and the AI agents that already have an owner, and on the Charter of the AI Forest.
 - [The terms were good](https://gretchenpfeil.com/essays/the-terms-were-good.html) (2026-12-02): A Harvard proposal for governing AI agents says wolves became dogs by a bargain they entered because the terms were good. The anthropology of dogs asks who wrote the terms, and who is doing the feeding. An essay on feeding, keeping and the Charter of the AI Forest.
 - [Having data, being data](https://gretchenpfeil.com/essays/having-data-being-data.html) (2026-11-27): Personal-data law treats data as something we have. John Cheney-Lippold’s We Are Data argues it is something we are. An essay on how the two link, and what rights that calls for.
@@ -25,6 +26,8 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 - [Linguistic anthropology for AI: a bibliography and syllabus builder](https://docs.google.com/spreadsheets/d/1hrVsXGKTA6AF7Y6Vpp0vytlFMj_wCzbRhZrh1ojWGik/edit) (Bibliography): About 120 works, from Hymes, Silverstein and Irvine & Gal to the 2026 *Journal of Linguistic Anthropology* and *JRAI* collections on language machines, sorted into nine units (language ideology, meaning, performativity, indexicality, interaction, corpora, multilingualism, ethnographies of AI, …
 - [Anthropology of dogs and digital pets: an annotated bibliography](https://docs.google.com/spreadsheets/d/1MFZp3CLb0eULGKPpZpiaoO-QwA4RKkp-M0GBe-nDOwc/edit) (Bibliography): Fifty works on the anthropology of dogs and dog-keeping, and fifteen on Tamagotchi, Neopets and robot pets, each with a Chicago citation and a short summary. Background for *What a collar can’t tell you* and *The terms were good*.
 - [The Aristocrat’s Alaunt or the Aleut Corporation: research workbook](https://docs.google.com/spreadsheets/d/11OYRyfTW2zNSLkijZsonn5D94e3mPlKHIQZz-jvRtWE/edit) (Research workbook): The sources, facts and figures behind the essay, including the GAO’s comparison of the thirteen Alaska Native regional corporations, a reading log and the open checks. Made with the help of Claude; the first sheet records the prompts and the process. Available on request.
+- **A skill for a hard diagnosis**: I’m learning to make skills for Claude. Here’s one I worked up when a friend was diagnosed with a fairly rare disease. Help yourself.
+- **Built to learn**: Reading the Justice Department’s new guidance on AI agents, I kept thinking about why people tell the NTSB what happened. The Board is built to learn, not to prosecute, and that’s where its trust comes from. [Why the NTSB works →](https://gretchenpfeil.com/essays/why-the-ntsb-works.html)
 - [i think so much about containers.](https://docs.google.com/document/d/1jKSEZdu0KX2TzSJdCyX19_iWDasX8ahRDEdna0XfXFY/edit?usp=sharing)
 - **Language as the mass mind**: Quotation: Language thus represents the mass mind. Benjamin Lee Whorf, *Language, Thought, and Reality* (1956), p. 156
 - **Note**: Quotation: “When I use a word,” Humpty Dumpty said, in rather a scornful tone, “it means just what I choose it to mean — neither more nor less.” “The question is,” said Alice, “whether you can make words mean so many different things.” “The question is,” said Humpty Dumpty, “which is to be master — that’s … Lewis Carroll, *Through the Looking-Glass* (1871), chapter 6
@@ -74,6 +77,10 @@ I’m a linguistic anthropologist and product researcher. I study how groups liv
 - [“Bottlenecks and Other Current Problems of Circulation.”](https://doi.org/10.1086/702675) Review of Caroline Melly, *Bottleneck*. *Current Anthropology* 60(2): 275–276, 2019.
 - [“Sarax and the City: Almsgiving and Anonymous Objects in Dakar, Senegal.”](https://doi.org/10.1057/9781137033123_2) In *The Anthropology of Ignorance*, 33–54. Palgrave Macmillan, 2012.
 - [“Imperfect Vessels: Emotion and Rituals of Anti-Ritual in American Pentecostal and Charismatic Devotional Life.”](https://doi.org/10.1515/9780857450487-011) In *Practicing the Faith*, ed. Lindhardt, 277–305. Berghahn Books, 2011.
+
+## Tools
+
+- [Condition research: US leaders & clinical trials workbook](https://gretchenpfeil.com/skills/condition-research-workbook/): a free Claude skill. Give it a medical condition and a US ZIP code; it builds a spreadsheet of research leaders, open clinical trials within 100 miles, medical centers, treatments and guidelines.
 
 ## Work with me
 

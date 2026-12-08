@@ -75,6 +75,16 @@ window.SITE = {
     },
     {
       section: "writing",
+      added: "2026-12-08",
+      kicker: "Research note",
+      title: "Why the NTSB works",
+      url: "essays/why-the-ntsb-works.html",
+      text: [
+        "The Justice Department’s new guidance on AI agents is built to prosecute; the National Transportation Safety Board is built to learn. From its own regulations, statutes and pages: why people tell the Board what happened, and what that suggests for agents."
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-12-07",
       kicker: "Bibliography",
       title: "Linguistic anthropology for AI: a bibliography and syllabus builder",
@@ -206,6 +216,24 @@ window.SITE = {
       url: "essays/what-the-trace-doesnt-say.html",
       text: [
         "An AI agent’s trace records every step it took, but not whether the work was good, what it really cost or when someone should have stepped in. An essay on reading agents the way an anthropologist reads any index: as evidence of what goes together, not a statement of what it means."
+      ]
+    },
+    {
+      section: "notes",
+      added: "2026-12-08",
+      title: "A skill for a hard diagnosis",
+      text: [
+        "I’m learning to make skills for Claude. Here’s one I worked up when a friend was diagnosed with a fairly rare disease. Help yourself.",
+        "It’s built for the US. Give it a condition and a US ZIP code and it builds a spreadsheet: who’s doing the strongest current research, which clinical trials are open within 100 miles, the major medical centers nearby, and where treatments and guidelines stand. It pulls from ClinicalTrials.gov, PubMed, NIH RePORTER and OpenAlex, checks each researcher’s current post, and cites its sources. It lists trials abroad that appear on ClinicalTrials.gov, but it doesn’t search other countries’ trial registries. It’s research to bring to your doctors, not medical advice.",
+        "<a href=\"skills/condition-research-workbook/\">Condition research: US leaders &amp; clinical trials workbook →</a>"
+      ]
+    },
+    {
+      section: "notes",
+      added: "2026-12-08",
+      title: "Built to learn",
+      text: [
+        "Reading the Justice Department’s new guidance on AI agents, I kept thinking about why people tell the NTSB what happened. The Board is built to learn, not to prosecute, and that’s where its trust comes from. <a href=\"essays/why-the-ntsb-works.html\">Why the NTSB works →</a>"
       ]
     },
     {

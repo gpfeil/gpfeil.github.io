@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condition research: US leaders &amp; clinical trials workbook · Gretchen Pfeil</title>
+<meta name="description" content="A free Claude skill: give it a medical condition and a US ZIP code and it builds a spreadsheet of research leaders, open clinical trials within 100 miles, medical centers, treatments and guidelines.">
+<meta property="og:title" content="Condition research: US leaders &amp; clinical trials workbook">
+<meta property="og:description" content="A free Claude skill: give it a medical condition and a US ZIP code and it builds a spreadsheet of research leaders, open clinical trials within 100 miles, medical centers, treatments and guidelines.">
+<meta property="og:url" content="https://gretchenpfeil.com/skills/condition-research-workbook/">
+<meta property="og:site_name" content="Gretchen Pfeil">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gretchenpfeil.com/images/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gretchen Pfeil, Ph.D.: I study how groups live with the models made of them. Beside it, a photocopy of a group of people, each face covered by a white box.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0b">
+<script src="js/keys.js?v=2026-12-08a"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="canonical" href="https://gretchenpfeil.com/skills/condition-research-workbook/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="css/site.css?v=2026-12-08a">
+<link rel="stylesheet" href="css/quiet.css?v=2026-12-08a">
+</head>
+<body class="quiet">
+
+<header class="home-nav">
+  <a class="home-nav__name" href="/">Gretchen Pfeil, Ph.D.</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="https://tally.so/r/EqXLkA">Work with me</a></li>
+      <li><a href="/writing/">Writing</a></li>
+      <li><a href="/#book">Mass Intelligence</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="mailto:gretchen@gretchenpfeil.com">Email</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<article class="about">
+  <p class="about__label">Claude skill</p>
+  <h1 class="about__name">Condition research: US leaders &amp; clinical trials workbook</h1>
+  <p class="about__bio">I’m learning to make skills for Claude. I worked this one up when a friend was diagnosed with a fairly rare disease. Help yourself.</p>
+
+  <section class="about__section" aria-labelledby="s-what">
+    <h2 class="about__label" id="s-what">What it does</h2>
+    <p>Give it a medical condition and a US ZIP code. It builds a spreadsheet of who is doing the strongest current research on that condition, which clinical trials are open within 100 miles (it can widen that), the major medical centers nearby, and where treatments and guidelines stand. It pulls from ClinicalTrials.gov, PubMed, NIH RePORTER and OpenAlex, checks each researcher’s current post and whether they see patients, and cites its sources.</p>
+    <p style="margin-top:0.75rem">It’s research to bring to your doctors, not medical advice.</p>
+  </section>
+
+  <section class="about__section" aria-labelledby="s-scope">
+    <h2 class="about__label" id="s-scope">Built for the US</h2>
+    <p>It takes a US ZIP code, ranks US trial sites and US doctors first, and uses NIH grant data. Trials abroad that are listed on ClinicalTrials.gov appear in the workbook, but it doesn’t search other countries’ trial registries, such as the EU Clinical Trials Information System, the UK’s ISRCTN registry or the WHO trial portal.</p>
+  </section>
+
+  <section class="about__section" aria-labelledby="s-get">
+    <h2 class="about__label" id="s-get">Get it</h2>
+    <p><a href="https://github.com/gpfeil/gpfeil.github.io/releases/download/condition-research-v1/condition-research-workbook.zip" data-goatcounter-click="download-condition-research-skill" data-goatcounter-title="Download: condition research skill (v1)">Download the skill (.zip) →</a></p>
+    <dl class="about__rows" style="margin-top:1.25rem">
+      <dt>1. Add it</dt>
+      <dd><p>In Claude, go to Customize › Skills and upload the .zip. Skills need code execution turned on.</p></dd>
+      <dt>2. Ask</dt>
+      <dd><p>Start a chat and ask for it by name, for example: “Use the condition research skill for sarcoidosis, ZIP 60611.” It will ask how you want “strongest research” defined.</p></dd>
+      <dt>3. Get the workbook</dt>
+      <dd><p>You get a spreadsheet file, or a Google Sheet if Google Drive is connected. The first tab is a short list of key findings.</p></dd>
+    </dl>
+  </section>
+
+  <section class="about__section" aria-labelledby="s-tabs">
+    <h2 class="about__label" id="s-tabs">What’s in the workbook</h2>
+    <ul class="about__list">
+      <li>Key findings, and a Start Here tab with methods and limitations</li>
+      <li>Researchers, tiered by whether you can reach them, with papers, citations, trial and guideline authorship, and NIH grants</li>
+      <li>Studies and trial sites, sorted by distance from your ZIP code</li>
+      <li>Medical centers, treatments and guidelines, with a numbered reference list</li>
+    </ul>
+  </section>
+
+  <section class="about__section about__contact" aria-labelledby="s-tell">
+    <h2 class="about__label" id="s-tell">Tell me how it went</h2>
+    <p>If you use it, I’d like to hear what worked and what didn’t. <a href="mailto:gretchen@gretchenpfeil.com?subject=Condition%20research%20skill" data-goatcounter-click="feedback-condition-research-skill" data-goatcounter-title="Feedback email: condition research skill">gretchen@gretchenpfeil.com</a></p>
+  </section>
+</article>
+</main>
+
+<footer class="home-footer">
+  <ul>
+    <li><a rel="me" href="mailto:gretchen@gretchenpfeil.com">Email</a></li>
+    <li><a rel="me" href="https://www.linkedin.com/in/gpfeil">LinkedIn</a></li>
+    <li><a rel="me" href="https://github.com/gpfeil">GitHub</a></li>
+    <li><a rel="me" href="https://scholar.google.com/citations?user=LEsKLXQAAAAJ&amp;hl=en">Google Scholar</a></li>
+    <li><a rel="me" href="https://barnard.academia.edu/GretchenPfeil">Academia.edu</a></li>
+  </ul>
+  <p>gretchenpfeil.com</p>
+</footer>
+
+
+<script src="js/track.js?v=2026-12-08a"></script>
+<script data-goatcounter="https://gpfeil.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
