@@ -1,0 +1,102 @@
+/* A/B test, variant B only (js/ab.js sets html[data-ab="b"]).
+   The landing page leaning toward a newspaper look, on Benjamin Moore Porcelain
+   (2113-60, #D0C5C5) mixed 50% toward white. Variant A uses no rules from this file. */
+
+/* Colors (light mode only; dark mode stays as it is) */
+html[data-ab="b"]:not([data-theme="dark"]) {
+  --paper: #e8e2e2; --paper-band: #dad1d1; --grid: transparent; --muted: #4a4444; --hair: #c3b8b8;
+  --claret: #8c1d3f; --teal: #0f5e6b; --text: #33302e;
+}
+html[data-ab="b"]:not([data-theme="dark"]) body.home { color: var(--text); }
+html[data-ab="b"]:not([data-theme="dark"]) body.home h1,
+html[data-ab="b"]:not([data-theme="dark"]) body.home h2,
+html[data-ab="b"]:not([data-theme="dark"]) body.home a { color: var(--ink); }
+html[data-ab="b"]:not([data-theme="dark"]) body.home .door__kicker { color: var(--claret); }
+html[data-ab="b"]:not([data-theme="dark"]) body.home .door__more,
+html[data-ab="b"]:not([data-theme="dark"]) body.home .selected__head a,
+html[data-ab="b"]:not([data-theme="dark"]) body.home .strip a[href*="drive.google"],
+html[data-ab="b"]:not([data-theme="dark"]) body.home #newest-note > a { color: var(--teal); }
+html[data-ab="b"]:not([data-theme="dark"]) body.home .button:not(.button--solid) { border-color: var(--teal); color: var(--teal); }
+html[data-ab="b"]:not([data-theme="dark"]) body.home .button--solid { color: var(--paper) !important; }
+html[data-ab="b"] body.home a:hover { color: var(--claret, inherit); }
+
+/* Header: plain band, heavy rule */
+html[data-ab="b"] body.home .home-nav { background-image: none; border-bottom: 4px solid var(--ink); }
+html[data-ab="b"] body.home .home-nav__name { font-size: 1.375rem; }
+
+/* Type */
+html[data-ab="b"] body.home .hero__title { font-weight: 400; letter-spacing: -0.015em; }
+html[data-ab="b"] body.home .door__title { font-weight: 400; font-size: 1.9rem; }
+html[data-ab="b"] body.home #book .door__title { font-size: 2.75rem; line-height: 1.05; }
+html[data-ab="b"] body.home #book p:not(.door__kicker) { font-size: 1.25rem; line-height: 1.5; max-width: 39rem; }
+html[data-ab="b"] body.home .door__more, html[data-ab="b"] body.home .selected__head a,
+html[data-ab="b"] body.home #newest-note > a {
+  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.04em; text-decoration: none;
+}
+
+/* Layout: writing across the page; book and newest note on the left; most read and work with me on the right */
+html[data-ab="b"] body.home .doors,
+html[data-ab="b"] body.home .right-now,
+html[data-ab="b"] body.home .right-now__grid { display: contents; }
+html[data-ab="b"] body.home main { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 3rem;
+  grid-template-areas: "hero" "writing" "book" "note" "most" "work" "selected"; }
+html[data-ab="b"] body.home .hero { grid-area: hero; }
+html[data-ab="b"] body.home #writing { grid-area: writing; }
+html[data-ab="b"] body.home #book { grid-area: book; }
+html[data-ab="b"] body.home #newest-note { grid-area: note; }
+html[data-ab="b"] body.home #most-read { grid-area: most; }
+html[data-ab="b"] body.home #work { grid-area: work; }
+html[data-ab="b"] body.home .selected { grid-area: selected; }
+@media (min-width: 60rem) {
+  html[data-ab="b"] body.home main { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas: "hero hero" "writing writing" "book most" "note work" "selected selected"; }
+}
+
+/* Sections: heavy rule on top, no hairline grid */
+html[data-ab="b"] body.home .door { background: transparent; padding: 0.7rem 0 2rem; border-top: 4px solid var(--ink); align-self: start; }
+html[data-ab="b"] body.home #book { border-top: 0; padding-top: 2.2rem; }
+html[data-ab="b"] body.home #writing { margin-top: 2.25rem; }
+html[data-ab="b"] body.home .door__title::after { display: none; }
+html[data-ab="b"] body.home #work { background: var(--paper-band); padding: 1.1rem 1.25rem 1.3rem; margin-bottom: 2rem; }
+html[data-ab="b"] body.home #work .door__title { font-size: 1.5rem; }
+html[data-ab="b"] body.home #work p:not(.door__kicker) { font-size: 1rem; line-height: 1.5; }
+
+/* Writing: the three essays as a row of teasers */
+html[data-ab="b"] body.home #writing .door__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+html[data-ab="b"] body.home #writing .door__list li {
+  flex-direction: column; justify-content: flex-start; gap: 0.5rem; border-top: 0; padding: 0.9rem 1.5rem 1.2rem 0;
+}
+@media (min-width: 48rem) {
+  html[data-ab="b"] body.home #writing .door__list li + li { border-left: 1px solid var(--hair); padding-left: 1.5rem; }
+}
+html[data-ab="b"] body.home #writing .door__list li::before {
+  content: "Essay"; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--claret, var(--muted));
+}
+html[data-ab="b"] body.home #writing .door__list a { font-size: 1.5rem; line-height: 1.2; text-decoration: none; }
+html[data-ab="b"] body.home #writing .door__list a:hover { text-decoration: underline; }
+html[data-ab="b"] body.home #writing .door__list time { padding-top: 0; }
+
+/* Newest note */
+html[data-ab="b"] body.home #newest-note { border-top: 1px solid var(--hair); padding: 0.9rem 0 2rem; align-self: start; }
+
+/* Most read: numbered list, no dark box or bars */
+html[data-ab="b"] body.home #most-read { background: transparent; color: inherit; padding: 0.7rem 0 1.5rem; border-top: 4px solid var(--ink); margin-top: 2.2rem; }
+html[data-ab="b"] body.home #most-read .right-now__label { font-family: "Source Serif 4", Georgia, serif; font-size: 1.25rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
+html[data-ab="b"] body.home #most-read a { color: var(--ink); text-decoration: none; }
+html[data-ab="b"] body.home #most-read a:hover { text-decoration: underline; }
+html[data-ab="b"] body.home .right-now__list { counter-reset: mr; gap: 0; }
+html[data-ab="b"] body.home .right-now__list li { counter-increment: mr; flex-direction: row; gap: 0.9rem; padding: 0.6rem 0; border-bottom: 1px solid var(--hair); }
+html[data-ab="b"] body.home .right-now__list li:last-child { border-bottom: 0; }
+html[data-ab="b"] body.home .right-now__list li::before { content: counter(mr); flex: none; width: 1.4rem; font-size: 1.9rem; line-height: 0.9; color: var(--claret, var(--ink)); }
+html[data-ab="b"] body.home .right-now__bar { display: none; }
+
+/* Selected work: heavy rule, thin column dividers */
+html[data-ab="b"] body.home .selected { margin-top: 0.5rem; border-top: 4px solid var(--ink); }
+@media (min-width: 48rem) {
+  html[data-ab="b"] body.home .strip { gap: 0; }
+  html[data-ab="b"] body.home .strip > div { padding: 0 1.4rem; border-left: 1px solid var(--hair); }
+  html[data-ab="b"] body.home .strip > div:first-child { padding-left: 0; border-left: 0; }
+}
+
+/* Footer */
+html[data-ab="b"] body.home .home-footer { border-top-width: 4px; }

@@ -18,7 +18,7 @@
     if (url.host && url.host !== location.host) return "out-" + url.host.replace(/^www\./, "");
     if (home) {
       var sec = a.closest("[id]");
-      return "home-" + slug(sec ? sec.id : "page") + "-" + slug(a.textContent);
+      return "home-" + slug(sec ? sec.id : "page") + "-" + slug(a.textContent) + (window.AB_HOME ? "--" + window.AB_HOME : "");
     }
     return null;
   }
