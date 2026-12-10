@@ -75,6 +75,18 @@ window.SITE = {
     },
     {
       section: "writing",
+      added: "2026-12-10",
+      kicker: "Essay",
+      title: "Invention Is the Mother of Necessity",
+      image: "images/invention-valentine.jpg",
+      imageAlt: "Illustration in the style of a Victorian paper-lace valentine: a lace-edged pink heart holding two speech bubbles, one with typing dots and one with a small heart, framed by roses, forget-me-nots and the mottos “To My Valentine” and “Ever at Your Service.”",
+      url: "essays/invention-is-the-mother-of-necessity.html",
+      text: [
+        "ChatGPT and Meta’s Muse are sold to mothers as time back with their children. A century of household appliances, and Micaela di Leonardo’s “work of kinship,” suggest where that time will go. A holiday gift, in memory of K. Surkan."
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-12-08",
       kicker: "Research note",
       title: "Why the NTSB works",
