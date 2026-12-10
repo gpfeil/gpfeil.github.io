@@ -82,7 +82,7 @@ window.SITE = {
       imageAlt: "Illustration in the style of a Victorian paper-lace valentine: a lace-edged pink heart holding two speech bubbles, one with typing dots and one with a small heart, framed by roses, forget-me-nots and the mottos “To My Valentine” and “Ever at Your Service.”",
       url: "essays/invention-is-the-mother-of-necessity.html",
       text: [
-        "ChatGPT and Meta’s Muse are sold to mothers as time back with their children. A century of household appliances, and Micaela di Leonardo’s “work of kinship,” suggest where that time will go. A holiday gift, in memory of K. Surkan."
+        "The Algorithm™ has been serving me a lot of ads for tech products, pitched at mothers. So, in the grand tradition of reading gender off advertisements (see Erving Goffman’s Gender Advertisements, which still holds up in an undergrad classroom!), I thought I would write something here as a Christmas gift to someone important I lost, K. Surkan. Maybe we can find each other again out here like this, in some vector space."
       ]
     },
     {
@@ -92,7 +92,7 @@ window.SITE = {
       title: "Why the NTSB works",
       url: "essays/why-the-ntsb-works.html",
       text: [
-        "The Justice Department’s new guidance on AI agents is built to prosecute; the National Transportation Safety Board is built to learn. From its own regulations, statutes and pages: why people tell the Board what happened, and what that suggests for agents."
+        "Reading the Justice Department’s new guidance on AI agents, I kept thinking about what a spectacular feat of learning from disaster we have in the National Transportation Safety Board. The DOJ guidance is built to prosecute; the Board is built to learn."
       ]
     },
     {
@@ -134,7 +134,7 @@ window.SITE = {
       imageAlt: "Black-and-white photograph: on a frozen river under a pale sky, Inuit travellers and their dogs haul two heavily loaded sleds toward low snowy hills.",
       url: "essays/alaunt-or-aleut-corporation.html",
       text: [
-        "Inuit sled dogs were shot in the move into settlements because the law could not see a team as a keeper; what came after was incorporation. On qimmiit, Makivik and the Alaska Native corporations, and the AI agents that already have an owner: not whether a corporation owns them, but what kind."
+        "The owner: Inuit sled dogs, Alaska Native corporations, and what kind of corporation should own an agent. In the Qikiqtani region of the Canadian Arctic, in the years when families were moved off the land and into permanent settlements, the dogs were shot."
       ]
     },
     {
@@ -146,7 +146,7 @@ window.SITE = {
       imageAlt: "Medieval manuscript painting: in a flowering meadow, servants in red and blue tend a lord's hunting hounds.",
       url: "essays/the-terms-were-good.html",
       text: [
-        "The Charter of the AI Forest says wolves became dogs by a bargain they entered because the terms were good. The anthropology of dogs asks who wrote the terms. On village dogs, Inuit sled dogs, breed insurance and stud books, and who should pay when an agent no one owns does harm."
+        "The feeder: who wrote the bargain of domestication, and who should pay when an agent no one owns does harm. In the royal forests of medieval England, officers called regarders made their rounds with a loop of iron, asking two questions of every dog they met: whose dog is this, and is it a threat?"
       ]
     },
     {
@@ -158,7 +158,7 @@ window.SITE = {
       imageAlt: "A reference sheet of hundreds of small cropped photographs of men’s foreheads, noses, lips, chins, ears and eyes, arranged in labeled rows.",
       url: "essays/having-data-being-data.html",
       text: [
-        "Personal-data law treats data as something we have: we can see it, correct it, delete it, maybe sell it. John Cheney-Lippold’s <em>We Are Data</em> argues it is something we are. An essay on how the two link, and the rights that being requires."
+        "Alphonse Bertillon’s Tableau synoptique des traits physionomiques is a reference sheet for clerks, and it is also a portrait of a new idea: that a person could be broken into measurable parts, filed by those parts, and found again by them, even under a false name. Bertillon’s question was who someone was. A century later the question has changed, and I argue that our laws have not yet caught up with the change."
       ]
     },
     {
@@ -171,7 +171,7 @@ window.SITE = {
       imagePosition: "50% 20%",
       url: "essays/keeping-a-face.html",
       text: [
-        "The NO FAKES Act would make likeness property you can license. Annette Weiner’s inalienable possessions, and a Dakar reading of Senegal’s 2008 laws, suggest a face is better treated as something to keep. What that would change in a US likeness law."
+        "Right now, faces move. A face can now travel without the person who wears it. Against this seemingly unrestricted movement, the NO FAKES Act asks Congress a question that US law has never had to answer directly: who owns a face once it can leave home on its own?"
       ]
     },
     {
@@ -181,7 +181,7 @@ window.SITE = {
       title: "The NO FAKES Act and Senegal’s 2008 laws",
       url: "essays/no-fakes-act-vs-senegal-2008.html",
       text: [
-        "The US bill would make your voice and likeness a licensable property right. Senegal’s 2008 laws treat them as part of the person: inalienable performers’ rights, a data regulator, and a crime of publishing an undisclosed montage. A comparison."
+        "The two systems protect the same thing in different ways. … In practice, in Dakar, the 2008 laws are widely understood as something stronger: as making an identifiable image the person’s own property, which no one may publish without consent and which can’t be signed away."
       ]
     },
     {
@@ -193,7 +193,7 @@ window.SITE = {
       imageAlt: "A late-18th-century interior: a young woman stands beside an oval portrait of herself while a man inspects her through a lorgnette.",
       url: "essays/no-fakes-act.html",
       text: [
-        "The US federal bill over AI replicas of a person’s voice and likeness: what it would do, the unusual coalition of Hollywood and big tech behind it, its civil-liberties critics, and why it stalled in the Senate in September 2026."
+        "The NO FAKES Act would create the first federal right over your own voice and likeness, enforced through a DMCA-style takedown system. After three Congresses it is closer than ever."
       ]
     },
     {
@@ -203,7 +203,7 @@ window.SITE = {
       title: "AI video generation: industry and policy",
       url: "essays/ai-video-generation-brief.html",
       text: [
-        "Where AI video generation stands in late 2026: Chinese labs lead, OpenAI shut Sora down, and copyright suits now shape who may run an “open” model. Plus where labeling and likeness law stand in China, the EU and the US."
+        "AI video generation is a mature product category, led mostly by Chinese labs, with the US market defined as much by lawsuits as by models."
       ]
     },
     {
@@ -215,7 +215,7 @@ window.SITE = {
       imageAlt: "Detail of a late-medieval tapestry: a huntsman holds the leash of two hounds, one wearing a red collar.",
       url: "essays/what-a-collar-cant-tell-you.html",
       text: [
-        "A new Harvard framework sorts AI agents like dogs, from Pomeranian to Wolf, and asks who pays when one bites. An essay on the question working dogs raise instead: how to read a signal from a sense you don’t share, and how much of it is you."
+        "The handler: working dogs, and reading a signal from a sense you don’t share. This week Harvard’s Berkman Klein Center put out a framework for holding AI agents accountable, built in parallel to a very old law about another much older technology of human agency: domestic dogs."
       ]
     },
     {
@@ -227,7 +227,7 @@ window.SITE = {
       imageAlt: "White button mushrooms growing out of dark soil, with white threads of mycelium spreading beneath them.",
       url: "essays/what-the-trace-doesnt-say.html",
       text: [
-        "An AI agent’s trace records every step it took, but not whether the work was good, what it really cost or when someone should have stepped in. An essay on reading agents the way an anthropologist reads any index: as evidence of what goes together, not a statement of what it means."
+        "The logs settled where the demand was. They couldn’t say what it was. That took observation. … An AI agent’s trace is an index in exactly this sense."
       ]
     },
     {

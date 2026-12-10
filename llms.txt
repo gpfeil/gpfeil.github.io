@@ -6,20 +6,20 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 
 ## Essays
 
-- [Invention Is the Mother of Necessity](https://gretchenpfeil.com/essays/invention-is-the-mother-of-necessity.html) (2026-12-10): ChatGPT and Meta’s Muse are sold to mothers as time back with their children. A century of household appliances, and Micaela di Leonardo’s “work of kinship,” suggest where that time will go: into a rising standard of presence, kept with the woman who was already doing the noticing.
-- [Why the NTSB works](https://gretchenpfeil.com/essays/why-the-ntsb-works.html) (2026-12-08): Why people tell the National Transportation Safety Board what happened: investigations kept apart from blame, the people who know the machine in the room, recorders for the crew as well as the plane, and candor about lost records. What that suggests for AI agents.
-- [The Aristocrat’s Alaunt or the Aleut Corporation](https://gretchenpfeil.com/essays/alaunt-or-aleut-corporation.html) (2026-12-04): Inuit sled dogs were shot in the move into settlements because the law could not see a team as a keeper; what came after was incorporation. An essay on wildness, corporate ownership and the AI agents that already have an owner, and on the Charter of the AI Forest.
-- [The terms were good](https://gretchenpfeil.com/essays/the-terms-were-good.html) (2026-12-02): A Harvard proposal for governing AI agents says wolves became dogs by a bargain they entered because the terms were good. The anthropology of dogs asks who wrote the terms, and who is doing the feeding. An essay on feeding, keeping and the Charter of the AI Forest.
-- [Having data, being data](https://gretchenpfeil.com/essays/having-data-being-data.html) (2026-11-27): Personal-data law treats data as something we have. John Cheney-Lippold’s We Are Data argues it is something we are. An essay on how the two link, and what rights that calls for.
-- [Keeping a face](https://gretchenpfeil.com/essays/keeping-a-face.html) (2026-11-27): The NO FAKES Act treats likeness as property that can be licensed. An essay on why a face fits better as an inalienable possession, in the anthropologist Annette Weiner’s sense, and what that would change in a US likeness law.
-- [What a collar can’t tell you](https://gretchenpfeil.com/essays/what-a-collar-cant-tell-you.html) (2026-11-20): A new Harvard framework sorts AI agents like dogs, from Pomeranian to Wolf, and asks who pays when one bites. An essay on the question working dogs raise instead: how to read a signal from a sense you don’t share, and how much of it is you.
-- [What the trace doesn’t say](https://gretchenpfeil.com/essays/what-the-trace-doesnt-say.html) (2026-11-03): An AI agent’s trace records every step it took, but not whether the work was good, what it really cost or when someone should have stepped in.
+- [Invention Is the Mother of Necessity](https://gretchenpfeil.com/essays/invention-is-the-mother-of-necessity.html) (2026-12-10): The Algorithm™ has been serving me a lot of ads for tech products, pitched at mothers.
+- [Why the NTSB works](https://gretchenpfeil.com/essays/why-the-ntsb-works.html) (2026-12-08): The DOJ guidance is built to prosecute; the Board is built to learn.
+- [The Aristocrat’s Alaunt or the Aleut Corporation](https://gretchenpfeil.com/essays/alaunt-or-aleut-corporation.html) (2026-12-04): The owner: Inuit sled dogs, Alaska Native corporations, and what kind of corporation should own an agent.
+- [The terms were good](https://gretchenpfeil.com/essays/the-terms-were-good.html) (2026-12-02): The feeder: who wrote the bargain of domestication, and who should pay when an agent no one owns does harm.
+- [Having data, being data](https://gretchenpfeil.com/essays/having-data-being-data.html) (2026-11-27): Most personal-data law rests on a quiet assumption: that personal data is something a person has.
+- [Keeping a face](https://gretchenpfeil.com/essays/keeping-a-face.html) (2026-11-27): The NO FAKES Act asks Congress a question that US law has never had to answer directly: who owns a face once it can leave home on its own?
+- [What a collar can’t tell you](https://gretchenpfeil.com/essays/what-a-collar-cant-tell-you.html) (2026-11-20): Harvard’s Berkman Klein Center put out a framework for holding AI agents accountable, built in parallel to a very old law about domestic dogs.
+- [What the trace doesn’t say](https://gretchenpfeil.com/essays/what-the-trace-doesnt-say.html) (2026-11-03): The logs settled where the demand was. They couldn’t say what it was. An AI agent’s trace is an index in exactly this sense.
 
 ## Research briefs
 
-- [AI video generation: industry and policy](https://gretchenpfeil.com/essays/ai-video-generation-brief.html) (2026-11-27): A research brief on where AI video generation stands in late 2026: who leads, why OpenAI left, how copyright suits now shape model licenses, and where labeling and likeness law stand in China, the EU and the US.
-- [The NO FAKES Act and Senegal’s 2008 laws](https://gretchenpfeil.com/essays/no-fakes-act-vs-senegal-2008.html) (2026-11-27): A research brief comparing the US NO FAKES Act with Senegal’s 2008 copyright, personal-data and cybercrime laws: property versus personality, consent versus disclosure, private versus public enforcement.
-- [The NO FAKES Act: background, players and the stall](https://gretchenpfeil.com/essays/no-fakes-act.html) (2026-11-27): A research brief on the US federal bill that would give everyone a right over AI replicas of their voice and likeness: what it does, who backs and opposes it, and why it stalled in the Senate in 2026.
+- [AI video generation: industry and policy](https://gretchenpfeil.com/essays/ai-video-generation-brief.html) (2026-11-27): AI video generation is a mature product category, led mostly by Chinese labs, with the US market defined as much by lawsuits as by models.
+- [The NO FAKES Act and Senegal’s 2008 laws](https://gretchenpfeil.com/essays/no-fakes-act-vs-senegal-2008.html) (2026-11-27): The two systems protect the same thing in different ways.
+- [The NO FAKES Act: background, players and the stall](https://gretchenpfeil.com/essays/no-fakes-act.html) (2026-11-27): The NO FAKES Act would create the first federal right over your own voice and likeness, enforced through a DMCA-style takedown system.
 
 ## Notes (https://gretchenpfeil.com/writing/)
 
