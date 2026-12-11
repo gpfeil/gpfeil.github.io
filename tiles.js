@@ -87,6 +87,16 @@ window.SITE = {
     },
     {
       section: "writing",
+      added: "2026-12-11",
+      kicker: "Research note",
+      title: "Unanticipated, not unintended",
+      url: "essays/unanticipated-not-unintended.html",
+      text: [
+        "Most unintended consequences are anticipated by someone. Usually the people closest to the work have already met the consequence and found a way around it. My work is finding them."
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-12-08",
       kicker: "Research note",
       title: "Why the NTSB works",
@@ -229,6 +239,12 @@ window.SITE = {
       text: [
         "The logs settled where the demand was. They couldn’t say what it was. That took observation. … An AI agent’s trace is an index in exactly this sense."
       ]
+    },
+    {
+      section: "notes",
+      added: "2026-12-11",
+      title: "Note for website (silly): 'What if I market my work as seeing unintended consequences before they happen?'",
+      url: "essays/unanticipated-not-unintended.html"
     },
     {
       section: "notes",
