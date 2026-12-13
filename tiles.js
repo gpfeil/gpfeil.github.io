@@ -86,6 +86,8 @@ window.SITE = {
       added: "2026-12-12",
       kicker: "Essay",
       title: "An LLM is a model of language",
+      image: "images/bay-model.jpg",
+      imageAlt: "A warehouse-sized scale model of San Francisco Bay, its water painted bright blue and dotted with small upright strips. In front is the Richmond shoreline; beyond it, from left to right, are the Bay Bridge, Yerba Buena and Treasure Islands, Alcatraz, the Golden Gate and a green Angel Island, with labeled signposts throughout. Wooden roof trusses hang overhead, and a mural of the Pacific Ocean covers the far wall.",
       url: "essays/an-llm-is-a-model-of-language.html",
       text: [
         "Ok here it goes: a large language model is a model of language. You can make models out of lots of different things, for different purposes. What the model is made of has an impact on what you can do with the model."
