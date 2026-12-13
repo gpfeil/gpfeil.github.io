@@ -74,6 +74,24 @@ window.SITE = {
       ]
     },
     {
+      section: "notes",
+      added: "2026-12-13",
+      title: "Not wet",
+      text: [
+        "Nobody asks the model of the Bay whether it likes being wet. A chatbot gets asked whether it understands, though, because it answers in the very stuff it models. <a href=\"essays/an-llm-is-a-model-of-language.html\">An LLM is a model of language →</a>"
+      ]
+    },
+    {
+      section: "writing",
+      added: "2026-12-12",
+      kicker: "Essay",
+      title: "An LLM is a model of language",
+      url: "essays/an-llm-is-a-model-of-language.html",
+      text: [
+        "Ok here it goes: a large language model is a model of language. You can make models out of lots of different things, for different purposes. What the model is made of has an impact on what you can do with the model."
+      ]
+    },
+    {
       section: "writing",
       added: "2026-12-10",
       kicker: "Essay",
