@@ -28,6 +28,7 @@ window.SITE = {
   links: [
     { label: "GitHub", icon: "github", url: "https://github.com/gpfeil" },
     { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/gpfeil" },
+    { label: "X", icon: "x", url: "https://x.com/pfeil" },
     { label: "Google Scholar", icon: "school", url: "https://scholar.google.com/citations?user=LEsKLXQAAAAJ&hl=en" },
     { label: "Academia.edu", icon: "books", url: "https://barnard.academia.edu/GretchenPfeil" },
     { label: "Email", icon: "mail", url: "mailto:gretchen@gretchenpfeil.com" }
