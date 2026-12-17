@@ -143,8 +143,8 @@
     return '<section class="card bg-cream share" hidden><p class="eyebrow">Your card</p>' +
       '<div class="preview"><img alt="" id="share-img"></div>' +
       '<p class="your-link">Your link: <a id="share-link" href="#"></a></p><p class="status" role="status" id="share-status"></p>' +
-      '<div class="btns"><button class="btn" data-act="share">Share</button>' +
-      '<div class="btns btns--row"><button class="btn btn--ghost" data-act="download">Download</button>' +
+      '<div class="btns"><button class="btn" data-act="share">Share link</button>' +
+      '<div class="btns btns--row"><button class="btn btn--ghost" data-act="download">Save image</button>' +
       '<button class="btn btn--ghost" data-act="copy">Copy link</button></div>' +
       '<button class="btn btn--ghost" data-act="back-to-pick">Pick another</button></div></section>';
   }
@@ -272,17 +272,22 @@
     a.download = "my-2026-quote-" + n + ".png"; a.href = canvas.toDataURL("image/png");
     document.body.appendChild(a); a.click(); a.remove();
   }
+  // Share sends the link only: its preview already shows the quote card, so apps like
+  // iMessage don't show the picture twice. "Save image" hands over the picture alone.
   function doShare() {
-    var n = picked, q = Q[n], canvas = document.getElementById("share-img")._canvas; if (!canvas) return;
-    var text = "My quote of 2026: \u201c" + q.quote + "\u201d (" + q.speaker + "). What the press heard: " + shareUrl(n);
+    var n = picked, q = Q[n];
+    var data = { title: "2026, the year in quotes", text: "My quote of 2026: " + q.speaker + ", \u201c" + short(q, 90) + "\u201d", url: shareUrl(n) };
+    if (navigator.share) {
+      navigator.share(data).then(function () { count("wrapped-share-" + n, "Shared link #" + n); }).catch(function () {});
+    } else copyLink();
+  }
+  function saveImage() {
+    var n = picked, canvas = document.getElementById("share-img")._canvas; if (!canvas) return;
     blob(canvas).then(function (b) {
       var file = new File([b], "my-2026-quote-" + n + ".png", { type: "image/png" });
-      // With an image attached, many apps drop the url field, so the link also rides in the text.
-      var data = { title: "2026, the year in quotes", text: text };
-      if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file]; else data.url = shareUrl(n);
-      if (navigator.share) {
-        navigator.share(data).then(function () { count("wrapped-share-" + n, "Shared #" + n); }).catch(function () {});
-      } else { download(canvas, n); count("wrapped-share-" + n, "Downloaded #" + n); status("Downloaded. Your link is below."); }
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).then(function () { count("wrapped-share-" + n, "Saved image #" + n); }).catch(function () {});
+      } else { download(canvas, n); count("wrapped-share-" + n, "Downloaded #" + n); status("Saved. Your link is above."); }
     });
   }
   function copyLink() {
@@ -348,7 +353,7 @@
     else if (a === "mine") makeCard(+el.getAttribute("data-n"));
     else if (a === "make" && picked) makeCard(picked);
     else if (a === "share") doShare();
-    else if (a === "download") { var cv = document.getElementById("share-img")._canvas; if (cv) { download(cv, picked); count("wrapped-share-" + picked, "Downloaded #" + picked); } }
+    else if (a === "download") saveImage();
     else if (a === "copy") copyLink();
     else if (a === "back-to-pick") go(PICK);
     else if (a === "close") closeQuote();
