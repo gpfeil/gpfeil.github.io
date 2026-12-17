@@ -6,6 +6,7 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 
 ## Essays
 
+- [Friends of friends means no more “internet friends”](https://gretchenpfeil.com/essays/friends-of-friends-means-no-more-internet-friends.html) (2026-12-17): A riff on xkcd’s “Internet Friends”: the web of trust keeps the bots out, and the strangers too.
 - [An LLM is a model of language](https://gretchenpfeil.com/essays/an-llm-is-a-model-of-language.html) (2026-12-12): What the model is made of has an impact on what you can do with the model. A model is not the thing it models.
 - [Unanticipated, not unintended](https://gretchenpfeil.com/essays/unanticipated-not-unintended.html) (2026-12-11): Most unintended consequences are anticipated by someone. My work is finding who.
 - [Invention Is the Mother of Necessity](https://gretchenpfeil.com/essays/invention-is-the-mother-of-necessity.html) (2026-12-10): The Algorithm™ has been serving me a lot of ads for tech products, pitched at mothers.
@@ -26,6 +27,7 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 ## Notes (https://gretchenpfeil.com/writing/)
 
 - **The Charter of the AI Forest, three ways** (Essay series): Harvard’s Berkman Klein Center proposes governing AI agents through the legal history of dogs. These three essays take the analogy more seriously than its authors do, each from a different place around the dog: the handler who reads it, the people who feed it, and the body that owns it.
+- [What the press heard](https://gretchenpfeil.com/2026/): Every December, the year comes back to us as a list: songs played, miles run, words searched. Spotify Wrapped made that into a genre, the year reflected back as a set of countable habits, bright enough to share.
 - **Not wet**: Nobody asks the model of the Bay whether it likes being wet. A chatbot gets asked whether it understands, though, because it answers in the very stuff it models. [An LLM is a model of language →](https://gretchenpfeil.com/essays/an-llm-is-a-model-of-language.html)
 - [Linguistic anthropology for AI: a bibliography and syllabus builder](https://docs.google.com/spreadsheets/d/1hrVsXGKTA6AF7Y6Vpp0vytlFMj_wCzbRhZrh1ojWGik/edit) (Bibliography): About 120 works, from Hymes, Silverstein and Irvine & Gal to the 2026 *Journal of Linguistic Anthropology* and *JRAI* collections on language machines, sorted into nine units (language ideology, meaning, performativity, indexicality, interaction, corpora, multilingualism, ethnographies of AI, …
 - [Anthropology of dogs and digital pets: an annotated bibliography](https://docs.google.com/spreadsheets/d/1MFZp3CLb0eULGKPpZpiaoO-QwA4RKkp-M0GBe-nDOwc/edit) (Bibliography): Fifty works on the anthropology of dogs and dog-keeping, and fifteen on Tamagotchi, Neopets and robot pets, each with a Chicago citation and a short summary. Background for *What a collar can’t tell you* and *The terms were good*.
@@ -85,6 +87,11 @@ I’m a linguistic anthropologist and product researcher. I study how groups liv
 ## Tools
 
 - [Condition research: US leaders & clinical trials workbook](https://gretchenpfeil.com/skills/condition-research-workbook/): a free Claude skill. Give it a medical condition and a US ZIP code; it builds a spreadsheet of research leaders, open clinical trials within 100 miles, medical centers, treatments and guidelines.
+
+## 2026, the year in quotes
+
+- [2026, the year in quotes](https://gretchenpfeil.com/2026/): a year-in-review Wrapped of the 25 most-covered lines of 2026 from government, tech and industry, plus an AI top 10, each with what the press took it to mean.
+- [How the ranking works](https://gretchenpfeil.com/2026/method/): the method (85 candidate quotes, each counted in GDELT for 60 days after it was said), the full lists with counts and flags, and the limits.
 
 ## Work with me
 

@@ -84,6 +84,8 @@ const urls = [
   { url: BASE + "writing/", date: newest },
   { url: BASE + "about/", date: today },
   { url: BASE + "skills/condition-research-workbook/", date: "2026-12-08" },
+  { url: BASE + "2026/", date: "2026-12-17" },
+  { url: BASE + "2026/method/", date: "2026-12-17" },
   ...pages,
 ];
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

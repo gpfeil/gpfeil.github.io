@@ -76,6 +76,28 @@ window.SITE = {
     },
     {
       section: "notes",
+      added: "2026-12-17",
+      title: "What the press heard",
+      url: "2026/",
+      text: [
+        "Every December, the year comes back to us as a list: songs played, miles run, words searched. Spotify Wrapped made that into a genre, the year reflected back as a set of countable habits, bright enough to share. <a href=\"2026/\">This one</a> borrows the genre and points it somewhere else. It isn’t what <em>I</em> listened to in 2026; it’s what the press listened to: the sentences, spoken by people in government, tech, and industry, that other people could not stop repeating.",
+        "I started with a simple bar. A quote is “notable” if it drives at least one whole news story in more than ten outlets: not mentioned in passing, but the reason the story exists. My first pass was by hand: twenty-five quotes, each traced to eleven or more outlets, each with a note on what the press took it to mean. When I asked whether those were the <em>top</em> twenty-five, the honest answer was no. They were a well-documented sample, gathered by searching, and a count that stops at eleven can’t rank anything.",
+        "So I rebuilt it. I gathered eighty-five candidates month by month, January 1 through December 12, and counted each one the same way using GDELT, a public database that reads the world’s online news as it’s published. For each quote, I searched its distinctive phrase plus the speaker’s surname, from the day it was said through the following sixty days. GDELT throttles busy addresses, so the counts ran from my own laptop. The result is two lists: a top twenty-five on any topic, and a top ten on AI.",
+        "The rankings measure what a machine reading of the news made visible, which is not the same thing as reach. GDELT matches exact words on the open web. It misses paraphrase, translation, paywalls, broadcast, and podcasts, and it counts every reprint of a wire story separately. That gap turned out to be a finding of its own. Political quotes travel verbatim, repeated word for word; AI quotes mostly travel as paraphrase, retold in each outlet’s own words. Some of the year’s most argued-over things said about AI barely register as text, even though, as ideas, they were everywhere.",
+        "Made with the help of Claude. The source workbook, with every count, flag, and press reading, is available by request. <a href=\"2026/\">2026, the year in quotes →</a> · <a href=\"2026/method/\">How the ranking works →</a>"
+      ]
+    },
+    {
+      section: "notes",
+      added: "2026-12-17",
+      title: "Friends of friends means no more “internet friends”",
+      url: "essays/friends-of-friends-means-no-more-internet-friends.html",
+      text: [
+        "A riff on xkcd 3338, <a href=\"https://xkcd.com/3338/\">“Internet Friends”</a>"
+      ]
+    },
+    {
+      section: "notes",
       added: "2026-12-13",
       title: "Not wet",
       text: [
