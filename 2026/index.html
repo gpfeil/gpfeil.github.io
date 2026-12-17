@@ -23,20 +23,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap">
-<link rel="stylesheet" href="wrapped.css?v=2026-12-17a">
+<link rel="stylesheet" href="wrapped.css?v=2026-12-17c">
 </head>
 <body>
 <h1 class="sr-only">2026, the year in quotes</h1>
-<button class="desk-nav desk-nav--prev" id="prev" aria-label="Previous card">←</button>
-<main class="stage" id="stage">
+<div class="frame" id="frame">
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <main class="stage" id="stage" tabindex="-1">
+    <noscript><p>This page needs JavaScript. The full lists are on <a href="method/">How the ranking works</a>, and the rest of the site is at <a href="https://gretchenpfeil.com/">gretchenpfeil.com</a>.</p></noscript>
+  </main>
   <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="One quote"></div>
-  <noscript><p>This page needs JavaScript. The full lists are on <a href="method/">How the ranking works</a>, and the rest of the site is at <a href="https://gretchenpfeil.com/">gretchenpfeil.com</a>.</p></noscript>
-</main>
-<button class="desk-nav desk-nav--next" id="next" aria-label="Next card">→</button>
+</div>
+<div class="desk-nav">
+  <button id="prev" aria-label="Previous card">↑</button>
+  <button id="next" aria-label="Next card">↓</button>
+</div>
 <p class="sr-only" aria-live="polite" id="live"></p>
 
 <script src="data.js?v=2026-12-17a"></script>
-<script src="wrapped.js?v=2026-12-17a"></script>
+<script src="wrapped.js?v=2026-12-17c"></script>
 <script src="../js/track.js?v=2026-12-17a"></script>
 <script data-goatcounter="https://gpfeil.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

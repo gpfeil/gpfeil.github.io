@@ -1,5 +1,6 @@
-// 2026, the year in quotes: one card per screen. Tap the right side (or press →) to go on,
-// the left side (or ←) to go back. Counting goes to GoatCounter as events:
+// 2026, the year in quotes: one card per screen. Scroll or swipe up for the next card;
+// on a quote card, swipe sideways (or tap "What the press heard") for the press reading.
+// Counting goes to GoatCounter as events:
 //   wrapped-pick-<n>    someone picked quote n as their card
 //   wrapped-share-<n>   someone shared, downloaded, or copied the link to quote n
 //   wrapped-arrive-<n>  someone opened a shared link (/2026#n)
@@ -11,11 +12,16 @@
   var HOME = "https://gretchenpfeil.com/?ref=wrapped2026";
   var COLORS = { pink: "#FF4FA3", lime: "#C6F432", blue: "#2B4BFF", orange: "#FF6A2B", ink: "#121018", cream: "#FFF4E0" };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var BEHAVIOR = reduce ? "auto" : "smooth";
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Number(n).toLocaleString("en-US"); }
   function day(iso) { var p = iso.split("-"); return MONTHS[+p[1] - 1] + " " + (+p[2]); }
-  function label(q) { return q.rank ? "#" + q.rank + " of 25" + (q.ai ? " · AI #" + q.ai : "") : "AI #" + q.ai + " of 10"; }
+  function label(q, ctx) {
+    if (ctx === "ai" || !q.rank) return "AI #" + q.ai + (q.rank ? " · #" + q.rank + " overall" : " of 10");
+    return "#" + q.rank + " of 25" + (q.ai ? " · AI #" + q.ai : "");
+  }
   function short(q, max) {
     var t = q.quote.replace(/^…\s*/, "").replace(/\s*…$/, "");
     return t.length > max ? t.slice(0, max).replace(/\s+\S*$/, "") + "…" : t;
@@ -28,27 +34,36 @@
   var homeLink = '<a class="home-link" href="' + HOME + '" data-goatcounter-click="wrapped-to-home" data-goatcounter-title="From the 2026 Wrapped">gretchenpfeil.com' +
     '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>';
   var arrow = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>';
+  var down = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg>';
+  function nextBtn(text, alt) { return '<button class="btn' + (alt ? " btn--alt" : "") + '" data-act="next">' + (text || "Next") + " " + down + "</button>"; }
 
   // ---------- Card markup ----------
   function quoteSize(t) { var l = t.length; return l < 30 ? 52 : l < 55 ? 44 : l < 80 ? 38 : 33; }
-  function quoteCard(q, inOverlay) {
+  // A quote card holds two panels side by side: the quote, and what the press heard.
+  function quoteCard(q, inOverlay, ctx) {
     var accent = q.color === "pink" ? "lime" : q.color === "blue" ? "pink" : q.color === "lime" ? "blue" : "cream";
-    return '<section class="card quote bg-' + q.color + '" data-n="' + q.n + '" aria-label="Quote ' + label(q) + '">' +
-      '<p class="mark" aria-hidden="true" style="color:' + COLORS[accent] + '">\u201c</p>' +
-      '<div class="meta' + (inOverlay ? " eyebrow-gap" : "") + '"><p class="eyebrow">' + label(q) + " · " + day(q.date) + '</p><span class="pill">' + fmt(q.count) + ' articles</span></div>' +
-      '<div class="front"><blockquote style="font-size:' + quoteSize(q.quote) + 'px">\u201c' + esc(q.quote) + '\u201d</blockquote>' +
-      '<p class="who">' + esc(q.speaker) + '</p><p class="role">' + esc(q.role) + '</p></div>' +
-      '<div class="back"><h2 class="display">What the press heard</h2>' +
+    var meta = '<div class="meta"><p class="eyebrow">' + label(q, ctx) + " · " + day(q.date) + '</p><span class="pill">' + fmt(q.count) + " articles</span></div>";
+    return '<section class="card quote bg-' + q.color + '" data-n="' + q.n + '" aria-label="Quote ' + label(q, ctx) + '">' +
+      '<div class="slides">' +
+      '<div class="panel front" aria-label="The quote">' +
+      '<p class="mark" aria-hidden="true" style="color:' + COLORS[accent] + '">\u201c</p>' + meta +
+      '<div class="said-block"><blockquote style="font-size:' + quoteSize(q.quote) + 'px">\u201c' + esc(q.quote) + '\u201d</blockquote>' +
+      '<p class="who">' + esc(q.speaker) + '</p><p class="role">' + esc(q.role) + "</p></div>" +
+      '<div class="btns"><button class="btn" data-act="flip">What the press heard ' + arrow + "</button>" +
+      '<button class="btn btn--ghost" data-act="mine" data-n="' + q.n + '">Make this my card</button></div></div>' +
+      '<div class="panel back" aria-label="What the press heard">' + meta +
+      '<h2 class="display">What the press heard</h2>' +
       '<div class="chips">' + q.tags.map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("") + "</div>" +
       '<p class="heard">' + esc(q.heard) + "</p>" +
       '<p class="said">' + esc(q.speaker) + ", " + day(q.date) + ': \u201c' + esc(q.quote) + '\u201d</p>' +
       '<p class="count">' + fmt(q.count) + " articles in 60 days</p>" +
-      (q.flag ? '<p class="flag">' + esc(q.flag) + "</p>" : "") + "</div>" +
-      '<div class="btns">' +
-      '<button class="btn" data-act="flip">What the press heard ' + arrow + "</button>" +
-      '<button class="btn btn--ghost" data-act="mine" data-n="' + q.n + '">Make this my card</button></div></section>';
+      (q.flag ? '<p class="flag">' + esc(q.flag) + "</p>" : "") +
+      '<div class="btns"><button class="btn btn--ghost" data-act="mine" data-n="' + q.n + '">Make this my card</button>' +
+      '<div class="btns btns--row"><button class="btn btn--ghost" data-act="unflip">\u2190 The quote</button>' +
+      (inOverlay ? "" : nextBtn("Next")) + "</div></div></div>" +
+      '</div><div class="dots" aria-hidden="true"><i class="on"></i><i></i></div></section>';
   }
-  function statCard(s, i) {
+  function statCard(s) {
     var extra = "";
     if (s.key === "who") {
       extra = '<div class="bars" aria-hidden="true">' +
@@ -56,41 +71,37 @@
           return '<div class="bar"><span>' + b[0] + '</span><i style="width:' + (b[1] * 19) + 'px;background:' + COLORS[b[2]] + '"></i><b>' + (b[0] === "10 others" ? "1 each" : b[1]) + "</b></div>";
         }).join("") + "</div>";
     }
-    var blobs = ['<div class="blob" style="width:300px;height:300px;border-radius:50%;border:36px solid ' + COLORS[s.color === "pink" ? "lime" : "pink"] + ';bottom:-190px;right:-190px"></div>'];
-    return '<section class="card stat bg-' + s.color + '">' + blobs.join("") +
+    return '<section class="card stat bg-' + s.color + '">' +
+      '<div class="blob" style="width:300px;height:300px;border-radius:50%;border:36px solid ' + COLORS[s.color === "pink" ? "lime" : "pink"] + ';bottom:-190px;right:-190px"></div>' +
       '<p class="eyebrow">' + esc(s.label) + '</p><p class="display big' + (s.big.length > 9 ? " long" : "") + '">' + esc(s.big) + "</p>" +
       '<p class="body" style="margin-top:18px">' + esc(s.line) + "</p>" + extra +
       '<p class="small" style="margin-top:auto">' + esc(s.small) + "</p></section>";
   }
   function row(n, rankText) {
     var q = Q[n];
-    return '<li><button class="row" data-open="' + n + '"><span class="r">' + rankText + '</span><span class="q">\u201c' + esc(short(q, 70)) +
-      '\u201d<span class="s">' + esc(q.speaker) + " · " + day(q.date) + '</span></span><span class="c">' + fmt(q.count) + "</span></button></li>";
+    return '<li><button class="row" data-open="' + n + '"><span class="r">' + rankText + '</span><span class="q"><span class="qt">\u201c' + esc(short(q, 64)) +
+      '\u201d</span><span class="s">' + esc(q.speaker) + " · " + day(q.date) + '</span></span><span class="c">' + fmt(q.count) + "</span></button></li>";
   }
   function threadCard(t) {
     return '<section class="card thread bg-' + t.color + '"><p class="eyebrow">A thread</p>' +
-      '<h2 class="display" style="font-size:40px;line-height:.98;margin-top:10px">' + esc(t.title) + '</h2><p class="small" style="margin-top:10px">' + esc(t.line) + "</p>" +
+      '<h2 class="display" style="font-size:38px;line-height:.98;margin-top:10px">' + esc(t.title) + '</h2><p class="small" style="margin-top:8px">' + esc(t.line) + "</p>" +
       '<ol class="list">' + t.cards.map(function (n) { return row(n, Q[n].rank ? "#" + Q[n].rank : "AI" + Q[n].ai); }).join("") + "</ol>" +
-      '<div class="btns" style="margin-top:0"><button class="btn" data-act="next">Next</button></div></section>';
+      '<div class="btns">' + nextBtn("Next", t.color === "ink") + "</div></section>";
   }
-  function restCard() {
-    var items = []; for (var n = 11; n <= 25; n++) items.push(row(n, "#" + n));
+  function restCard(from, to, first) {
+    var items = []; for (var n = from; n <= to; n++) items.push(row(n, "#" + n));
     return '<section class="card bg-cream"><p class="eyebrow">The rest of the top 25</p>' +
-      '<h2 class="display" style="font-size:44px;line-height:.95;margin-top:8px">#11 to #25</h2><p class="small" style="margin-top:6px">Tap any line for what the press heard. Numbers are articles in 60 days.</p>' +
+      '<h2 class="display" style="font-size:44px;line-height:.95;margin-top:8px">#' + from + " to #" + to + "</h2>" +
+      (first ? '<p class="small" style="margin-top:6px">Tap any line for what the press heard. Numbers are articles in 60 days.</p>' : "") +
       '<ol class="list">' + items.join("") + "</ol>" +
-      '<div class="btns" style="margin-top:0"><button class="btn" data-act="next">Next</button></div></section>';
+      '<div class="btns">' + nextBtn("Next") + "</div></section>";
   }
-  function aiCard() {
-    var ai = W.quotes.filter(function (q) { return q.ai; }).sort(function (a, b) { return a.ai - b.ai; });
-    var cols = ["lime", "pink", "orange"];
-    var top = ai.slice(0, 3).map(function (q, i) {
-      return '<button style="background:' + COLORS[cols[i]] + '" data-open="' + q.n + '"><span class="r">AI #' + q.ai + " · " + fmt(q.count) + ' articles</span><span class="q">\u201c' +
-        esc(short(q, 60)) + '\u201d</span><span class="s">' + esc(q.speaker) + "</span></button>";
-    }).join("");
-    return '<section class="card bg-blue"><p class="eyebrow">Meanwhile, in AI…</p>' +
-      '<h2 class="display" style="font-size:42px;line-height:.95;margin-top:8px">The AI top 10</h2>' +
-      '<div class="top3">' + top + '</div><ol class="list">' + ai.slice(3).map(function (q) { return row(q.n, "AI" + q.ai); }).join("") + "</ol>" +
-      '<div class="btns" style="margin-top:0"><button class="btn btn--alt" data-act="next">Next</button></div></section>';
+  function aiIntroCard() {
+    return '<section class="card bg-blue"><div class="blob" style="width:300px;height:300px;border-radius:50%;background:#C6F432;top:-110px;right:-120px"></div>' +
+      '<div class="blob" style="width:140px;height:140px;background:#FF4FA3;bottom:170px;left:-40px;transform:rotate(-14deg);border-radius:20px"></div>' +
+      '<p class="eyebrow">Part two</p><h2 class="display" style="font-size:58px;line-height:.92;margin-top:auto">Meanwhile, in AI\u2026</h2>' +
+      '<p class="body" style="margin-top:16px">The ten most-covered things said about AI this year, whoever said them. Two of them already made the top 25.</p>' +
+      '<div class="btns">' + nextBtn("Start with AI #1", true) + "</div></section>";
   }
   function openerCard() {
     return '<section class="card opener bg-pink">' +
@@ -100,7 +111,7 @@
       '<p class="eyebrow">A Gretchen Pfeil special</p>' +
       '<div style="margin-top:auto"><p class="display year">2026</p><h1 class="display">The year in quotes</h1>' +
       '<p class="body" style="margin-top:18px;max-width:320px">The 25 most-covered lines of the year from government, tech and industry, plus an AI top 10. Here is what was said, and what the press heard.</p></div>' +
-      '<div class="btns"><button class="btn" data-act="next">Tap to start</button></div></section>';
+      '<div class="btns">' + nextBtn("Scroll to start") + "</div></section>";
   }
   function closingStatCard() {
     var c = W.closing;
@@ -113,9 +124,9 @@
     return '<section class="card bg-orange"><div class="blob" style="width:240px;height:240px;border-radius:50%;background:#FF4FA3;top:-80px;right:-80px"></div>' +
       '<p class="eyebrow">That was 2026</p><h2 class="display" style="font-size:54px;line-height:.95;margin-top:auto">That was 2026, as the press heard it.</h2>' +
       '<p class="body" style="margin-top:16px">Pick the line that stuck with you and make it your card.</p>' +
-      '<div class="btns"><button class="btn" data-act="next">Pick your line</button>' +
+      '<div class="btns">' + nextBtn("Pick your line") +
       '<a class="btn btn--ghost" href="method/">How the ranking works</a>' +
-      '<button class="btn btn--ghost" data-act="restart">Start over</button></div></section>';
+      '<button class="btn btn--ghost" data-act="restart">Back to the top</button></div></section>';
   }
   function pickCard() {
     var cols = ["pink", "lime", "orange", "sky", "cream"];
@@ -123,16 +134,16 @@
       return '<button class="tile" aria-pressed="false" data-pick="' + q.n + '" style="background:' + (cols[i % 5] === "sky" ? "#6F86FF" : COLORS[cols[i % 5]]) + '">' +
         '<span class="r">' + (q.rank ? "#" + q.rank : "AI #" + q.ai) + " · " + esc(q.speaker) + '</span><span class="q">\u201c' + esc(short(q, 56)) + '\u201d</span></button>';
     }).join("");
-    return '<section class="card bg-ink"><p class="eyebrow">Pick your line</p>' +
-      '<h2 class="display" style="font-size:36px;line-height:.98;margin-top:8px">Which one stuck with you?</h2>' +
+    return '<section class="card bg-ink pick"><p class="eyebrow">Pick your line</p>' +
+      '<h2 class="display" style="font-size:34px;line-height:.98;margin-top:8px">Which one stuck with you?</h2>' +
       '<div class="grid" role="group" aria-label="The 30 quotes">' + tiles + "</div>" +
-      '<div class="btns" style="margin-top:0"><button class="btn" data-act="make" disabled>Make my card</button></div></section>';
+      '<div class="btns" style="padding-top:12px"><button class="btn btn--alt" data-act="make" disabled>Make my card</button></div></section>';
   }
   function shareCard() {
-    return '<section class="card bg-cream share"><p class="eyebrow">Your card</p>' +
+    return '<section class="card bg-cream share" hidden><p class="eyebrow">Your card</p>' +
       '<div class="preview"><img alt="" id="share-img"></div><p class="status" role="status" id="share-status"></p>' +
       '<div class="btns"><button class="btn" data-act="share">Share</button>' +
-      '<div class="btns btns--row" style="margin-top:0;padding-top:0"><button class="btn btn--ghost" data-act="download">Download</button>' +
+      '<div class="btns btns--row"><button class="btn btn--ghost" data-act="download">Download</button>' +
       '<button class="btn btn--ghost" data-act="copy">Copy link</button></div>' +
       '<button class="btn btn--ghost" data-act="back-to-pick">Pick another</button></div></section>';
   }
@@ -141,67 +152,87 @@
   var S = W.stats, T = W.threads, seq = [];
   seq.push(openerCard());
   S.forEach(function (s) { seq.push(statCard(s)); });
-  [1].forEach(function (n) { seq.push(quoteCard(Q[n])); });
+  seq.push(quoteCard(Q[1]));
   seq.push(threadCard(T.iran));
   [2, 3, 4, 5].forEach(function (n) { seq.push(quoteCard(Q[n])); });
   seq.push(threadCard(T.pope));
   [6, 7, 8, 9, 10].forEach(function (n) { seq.push(quoteCard(Q[n])); });
-  seq.push(restCard());
-  seq.push(aiCard());
+  seq.push(restCard(11, 15, true), restCard(16, 20), restCard(21, 25));
+  seq.push(aiIntroCard());
+  W.quotes.filter(function (q) { return q.ai; }).sort(function (a, b) { return a.ai - b.ai; })
+    .forEach(function (q) { seq.push(quoteCard(q, false, "ai")); });
   W.aiStats.forEach(function (s) { seq.push(statCard(s)); });
-  seq.push(threadCard(T.slow));
-  seq.push(threadCard(T.anthropic));
-  seq.push(closingStatCard());
-  seq.push(closerCard());
-  seq.push(pickCard());
-  seq.push(shareCard());
+  seq.push(threadCard(T.slow), threadCard(T.anthropic));
+  seq.push(closingStatCard(), closerCard(), pickCard(), shareCard());
 
+  var frame = document.getElementById("frame");
   var stage = document.getElementById("stage");
   stage.insertAdjacentHTML("beforeend", seq.join(""));
   var cards = [].slice.call(stage.querySelectorAll(":scope > .card"));
-  cards.forEach(function (c, i) {
-    c.insertAdjacentHTML("afterbegin", '<div class="progress" aria-hidden="true">' + cards.map(function (_, j) { return "<span" + (j <= i ? ' class="on"' : "") + "></span>"; }).join("") + "</div>" + homeLink);
-  });
+  cards.forEach(function (c) { c.insertAdjacentHTML("afterbegin", homeLink); });
   var PICK = cards.length - 2, SHARE = cards.length - 1;
   var cur = 0, picked = null;
+  var bar = document.getElementById("bar");
+  var upBtn = document.getElementById("prev"), downBtn = document.getElementById("next");
   var live = document.getElementById("live");
-  var prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
 
-  function show(i) {
-    i = Math.max(0, Math.min(i, cards.length - 1));
-    if (i === SHARE && !picked) i = PICK;
-    cards[cur].classList.remove("is-on"); cards[cur].setAttribute("aria-hidden", "true"); cards[cur].inert = true;
-    cur = i;
+  // ---------- Where we are ----------
+  function visibleCount() { return cards[SHARE].hidden ? cards.length - 1 : cards.length; }
+  function sync() {
+    var h = stage.clientHeight || 1, i = Math.min(Math.round(stage.scrollTop / h), visibleCount() - 1);
+    if (i !== cur) { cur = i; live.textContent = "Card " + (cur + 1) + " of " + visibleCount(); }
+    bar.style.width = ((cur + 1) / visibleCount() * 100) + "%";
     var c = cards[cur];
-    c.classList.remove("flipped");
-    var fb = c.querySelector('[data-act="flip"]'); if (fb) fb.innerHTML = "What the press heard " + arrow;
-    c.classList.add("is-on"); c.removeAttribute("aria-hidden"); c.inert = false;
-    prevBtn.disabled = cur === 0; nextBtn.disabled = cur >= PICK;
-    live.textContent = "Card " + (cur + 1) + " of " + cards.length;
-    var f = c.querySelector("h1, h2, blockquote, .eyebrow");
-    if (f && document.activeElement && document.activeElement !== document.body) { f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); }
+    frame.className = "frame on-" + ((c.className.match(/bg-(\w+)/) || [])[1] || "pink");
+    upBtn.disabled = cur === 0; downBtn.disabled = cur >= visibleCount() - 1;
   }
-  cards.forEach(function (c) { c.setAttribute("aria-hidden", "true"); c.inert = true; });
-  show(0);
-  function next() { if (cur < PICK) show(cur + 1); }
-  function prev() { if (cur === SHARE) show(PICK); else show(cur - 1); }
+  var ticking = false;
+  stage.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; sync(); }); }
+  }, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
+
+  function go(i) {
+    i = Math.max(0, Math.min(i, visibleCount() - 1));
+    stage.scrollTo({ top: i * stage.clientHeight, behavior: BEHAVIOR });
+  }
+  function next() { go(cur + 1); }
+  function prev() { go(cur - 1); }
+
+  // Each quote card's two panels: swipe sideways, or use the buttons.
+  function slideTo(card, side) {
+    var s = card.querySelector(".slides"); if (!s) return;
+    s.scrollTo({ left: side ? s.clientWidth : 0, behavior: BEHAVIOR });
+  }
+  function watchSlides(root) {
+    [].forEach.call(root.querySelectorAll(".slides"), function (s) {
+      s.addEventListener("scroll", function () {
+        var back = s.scrollLeft > s.clientWidth / 2, d = s.parentNode.querySelectorAll(".dots i");
+        if (d.length) { d[0].classList.toggle("on", !back); d[1].classList.toggle("on", back); }
+        s.querySelector(".front").inert = back; s.querySelector(".back").inert = !back;
+      }, { passive: true });
+      s.querySelector(".back").inert = true;
+    });
+  }
+  watchSlides(stage);
 
   // ---------- One quote on its own (overlay) ----------
   var overlay = document.getElementById("overlay");
   var lastFocus = null;
-  function openQuote(n, flipped) {
+  function openQuote(n) {
     var q = Q[n]; if (!q) return;
     lastFocus = document.activeElement;
     overlay.innerHTML = '<button class="close" data-act="close" aria-label="Close">\u00d7</button>' + quoteCard(q, true);
     overlay.querySelector(".card").insertAdjacentHTML("afterbegin", homeLink);
-    if (flipped) overlay.querySelector(".card").classList.add("flipped");
+    watchSlides(overlay);
     overlay.classList.add("is-open");
-    cards[cur].inert = true;
+    stage.inert = true;
     overlay.querySelector(".close").focus();
   }
   function closeQuote() {
     overlay.classList.remove("is-open"); overlay.innerHTML = "";
-    cards[cur].inert = false;
+    stage.inert = false;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -209,21 +240,23 @@
   function setPick(n) {
     picked = n;
     [].forEach.call(stage.querySelectorAll("[data-pick]"), function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-pick") === n)); });
-    var mk = cards[PICK].querySelector('[data-act="make"]'); mk.disabled = !n;
+    cards[PICK].querySelector('[data-act="make"]').disabled = !n;
   }
   function makeCard(n) {
     setPick(n);
     count("wrapped-pick-" + n, "Picked: " + Q[n].speaker + ", " + short(Q[n], 60));
     if (overlay.classList.contains("is-open")) closeQuote();
-    show(SHARE);
+    cards[SHARE].hidden = false;
+    sync();
+    go(SHARE);
     var img = document.getElementById("share-img");
     img.removeAttribute("src");
-    document.getElementById("share-status").textContent = "Making your card…";
+    status("Making your card…");
     drawShare(Q[n]).then(function (canvas) {
       img.src = canvas.toDataURL("image/png");
       img.alt = "Your card: " + Q[n].speaker + ", \u201c" + Q[n].quote + "\u201d";
       img._canvas = canvas;
-      document.getElementById("share-status").textContent = "";
+      status("");
     });
   }
   function shareUrl(n) { return "https://gretchenpfeil.com/2026#" + n; }
@@ -252,6 +285,7 @@
       status("Link copied: " + u.replace("https://", "")); count("wrapped-share-" + n, "Copied link #" + n);
     }, function () { status(u.replace("https://", "")); });
   }
+
 
   // Share image, 1080×1920
   function wrap(ctx, text, maxW) {
@@ -297,35 +331,42 @@
     });
   }
 
+
   // ---------- Input ----------
-  function act(el, ev) {
+  function act(el) {
     var a = el.getAttribute("data-act");
     if (a === "next") next();
-    else if (a === "restart") show(0);
-    else if (a === "flip") { var c = el.closest(".card"); c.classList.toggle("flipped"); el.innerHTML = c.classList.contains("flipped") ? "Back to the quote" : "What the press heard " + arrow; }
+    else if (a === "restart") go(0);
+    else if (a === "flip") slideTo(el.closest(".card"), 1);
+    else if (a === "unflip") slideTo(el.closest(".card"), 0);
     else if (a === "mine") makeCard(+el.getAttribute("data-n"));
     else if (a === "make" && picked) makeCard(picked);
     else if (a === "share") doShare();
     else if (a === "download") { var cv = document.getElementById("share-img")._canvas; if (cv) { download(cv, picked); count("wrapped-share-" + picked, "Downloaded #" + picked); } }
     else if (a === "copy") copyLink();
-    else if (a === "back-to-pick") show(PICK);
+    else if (a === "back-to-pick") go(PICK);
     else if (a === "close") closeQuote();
   }
   document.addEventListener("click", function (ev) {
     var t = ev.target;
-    var el = t.closest("[data-act]"); if (el) { act(el, ev); return; }
+    var el = t.closest("[data-act]"); if (el) { act(el); return; }
     el = t.closest("[data-open]"); if (el) { openQuote(+el.getAttribute("data-open")); return; }
-    el = t.closest("[data-pick]"); if (el) { setPick(+el.getAttribute("data-pick")); return; }
-    if (t.closest("a, button, .list, .grid, .top3, .overlay, .desk-nav")) return;
-    if (!t.closest("#stage")) return;
-    var r = stage.getBoundingClientRect();
-    if (ev.clientX - r.left < r.width * 0.33) prev(); else next();
+    el = t.closest("[data-pick]"); if (el) { setPick(+el.getAttribute("data-pick")); }
   });
-  prevBtn.addEventListener("click", prev); nextBtn.addEventListener("click", next);
+  upBtn.addEventListener("click", prev); downBtn.addEventListener("click", next);
   document.addEventListener("keydown", function (e) {
-    if (overlay.classList.contains("is-open")) { if (e.key === "Escape") closeQuote(); return; }
-    if (e.key === "ArrowRight" || (e.key === " " && e.target === document.body)) { e.preventDefault(); next(); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+    if (overlay.classList.contains("is-open")) {
+      if (e.key === "Escape") closeQuote();
+      else if (e.key === "ArrowRight") slideTo(overlay.querySelector(".card"), 1);
+      else if (e.key === "ArrowLeft") slideTo(overlay.querySelector(".card"), 0);
+      return;
+    }
+    if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) { e.preventDefault(); next(); }
+    else if (e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) { e.preventDefault(); prev(); }
+    else if (e.key === "ArrowRight") slideTo(cards[cur], 1);
+    else if (e.key === "ArrowLeft") slideTo(cards[cur], 0);
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
   });
 
   // ---------- Shared links: /2026#14 opens quote 14 ----------
