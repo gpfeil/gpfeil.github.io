@@ -16,38 +16,37 @@ button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* The frame: full screen on a phone, a phone-shaped card on a desktop.
-   Inside it, the stage scrolls one card at a time (scroll snap). */
+/* The frame fills the window; each card's color runs edge to edge, and its content
+   sits in a phone-width column in the middle. The stage scrolls one card at a time. */
+:root { --gutter: max(26px, calc((100vw - 480px) / 2)); }
 .frame { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; color: var(--ink); }
-@media (min-width: 600px) {
-  .frame { width: min(440px, 100vw); height: min(900px, calc(100dvh - 48px)); border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
-}
 .stage {
   height: 100%; overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory; overscroll-behavior: contain;
   scrollbar-width: none; -webkit-tap-highlight-color: transparent; outline: none;
 }
 .stage::-webkit-scrollbar { display: none; }
 .frame.on-blue, .frame.on-ink { color: var(--cream); }
-.progress { position: absolute; z-index: 5; top: 12px; left: 14px; right: 14px; height: 3px; border-radius: 2px; background: currentColor; opacity: .9; pointer-events: none; overflow: hidden; }
+.progress { position: absolute; z-index: 5; top: 12px; left: calc(var(--gutter) - 12px); right: calc(var(--gutter) - 12px); height: 3px; border-radius: 2px; background: currentColor; opacity: .9; pointer-events: none; overflow: hidden; }
 .progress::before { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.55); }
 .frame.on-blue .progress::before, .frame.on-ink .progress::before { background: rgba(0,0,0,.55); }
 .progress i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: currentColor; transition: width .2s ease; }
 .desk-nav { display: none; }
 @media (min-width: 600px) {
-  .desk-nav { display: flex; flex-direction: column; gap: 10px; position: fixed; top: 50%; left: calc(50% + 250px); transform: translateY(-50%); }
+  .desk-nav { display: flex; flex-direction: column; gap: 10px; position: fixed; z-index: 30; top: 50%; right: 28px; transform: translateY(-50%); }
+  .desk-nav button { box-shadow: 0 4px 14px rgba(0,0,0,.18); }
   .desk-nav button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--cream); font-size: 22px; font-weight: 700; }
   .desk-nav button:disabled { opacity: .25; cursor: default; }
 }
 
 .home-link {
-  position: absolute; z-index: 6; top: 26px; right: 18px; display: flex; align-items: center; gap: 4px;
+  position: absolute; z-index: 6; top: 26px; right: calc(var(--gutter) - 8px); display: flex; align-items: center; gap: 4px;
   min-height: 28px; font-size: 12px; font-weight: 600; text-decoration: none; color: inherit;
 }
 .home-link svg { width: 12px; height: 12px; }
 
 /* Cards */
 .card {
-  position: relative; height: 100%; overflow: hidden; padding: 64px 26px 28px;
+  position: relative; height: 100%; overflow: hidden; padding: 64px var(--gutter) 28px;
   display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always;
 }
 .card[hidden] { display: none; }
@@ -100,10 +99,10 @@ a { color: inherit; }
 .card.quote { padding: 0; }
 .slides { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .slides::-webkit-scrollbar { display: none; }
-.panel { position: relative; flex: 0 0 100%; height: 100%; padding: 64px 26px 40px; display: flex; flex-direction: column; scroll-snap-align: start; overflow: hidden; }
+.panel { position: relative; flex: 0 0 100%; height: 100%; padding: 64px var(--gutter) 40px; display: flex; flex-direction: column; scroll-snap-align: start; overflow: hidden; }
 .panel > :not(.mark) { position: relative; z-index: 1; }
 .quote .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.quote .mark { position: absolute; top: 70px; left: 10px; font-family: var(--display); font-weight: 800; font-size: 280px; line-height: 1; margin: 0; z-index: 0; pointer-events: none; }
+.quote .mark { position: absolute; top: 70px; left: calc(var(--gutter) - 16px); font-family: var(--display); font-weight: 800; font-size: 280px; line-height: 1; margin: 0; z-index: 0; pointer-events: none; }
 .quote .said-block { margin-top: auto; margin-bottom: auto; }
 .quote blockquote { margin: 0; font-family: var(--display); font-weight: 800; line-height: 1.03; letter-spacing: -.02em; }
 .quote .who { margin: 20px 0 0; font-size: 18px; font-weight: 600; }
@@ -152,7 +151,7 @@ a { color: inherit; }
 .overlay { position: absolute; inset: 0; z-index: 20; display: none; }
 .overlay.is-open { display: block; }
 .overlay .card { height: 100%; }
-.close { position: absolute; z-index: 25; top: 20px; left: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+.close { position: absolute; z-index: 25; top: 20px; left: calc(var(--gutter) - 12px); width: 40px; height: 40px; border: 0; border-radius: 50%;
   background: var(--ink); color: var(--cream); font-size: 22px; line-height: 1; }
 .overlay .meta { margin-left: 44px; }
 
@@ -164,6 +163,7 @@ noscript p { color: var(--cream); padding: 24px; font-size: 18px; }
 .row .qt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (max-height: 760px) {
   .card, .panel { padding-top: 56px; padding-bottom: 22px; }
+  .card.quote { padding: 0; }
   .row { padding: 6px 2px; }
   .row .q { font-size: 14px; }
   .row .s { font-size: 12px; }
@@ -175,3 +175,5 @@ noscript p { color: var(--cream); padding: 24px; font-size: 18px; }
   .btn { min-height: 46px; }
   .btns { gap: 8px; }
 }
+.your-link { margin: 10px 0 0; text-align: center; font-size: 14px; font-weight: 600; }
+.your-link a { text-decoration-thickness: 2px; text-decoration-color: var(--pink); }

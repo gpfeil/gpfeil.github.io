@@ -141,7 +141,8 @@
   }
   function shareCard() {
     return '<section class="card bg-cream share" hidden><p class="eyebrow">Your card</p>' +
-      '<div class="preview"><img alt="" id="share-img"></div><p class="status" role="status" id="share-status"></p>' +
+      '<div class="preview"><img alt="" id="share-img"></div>' +
+      '<p class="your-link">Your link: <a id="share-link" href="#"></a></p><p class="status" role="status" id="share-status"></p>' +
       '<div class="btns"><button class="btn" data-act="share">Share</button>' +
       '<div class="btns btns--row"><button class="btn btn--ghost" data-act="download">Download</button>' +
       '<button class="btn btn--ghost" data-act="copy">Copy link</button></div>' +
@@ -195,7 +196,8 @@
 
   function go(i) {
     i = Math.max(0, Math.min(i, visibleCount() - 1));
-    stage.scrollTo({ top: i * stage.clientHeight, behavior: BEHAVIOR });
+    // Long jumps (to the top, to your card) go straight there; one card at a time glides.
+    stage.scrollTo({ top: i * stage.clientHeight, behavior: Math.abs(i - cur) > 1 ? "auto" : BEHAVIOR });
   }
   function next() { go(cur + 1); }
   function prev() { go(cur - 1); }
@@ -249,7 +251,8 @@
     cards[SHARE].hidden = false;
     sync();
     go(SHARE);
-    var img = document.getElementById("share-img");
+    var img = document.getElementById("share-img"), sl = document.getElementById("share-link");
+    sl.href = shareUrl(n); sl.textContent = shareUrl(n).replace("https://", "").replace(/\/$/, "");
     img.removeAttribute("src");
     status("Making your card…");
     drawShare(Q[n]).then(function (canvas) {
@@ -259,7 +262,9 @@
       status("");
     });
   }
-  function shareUrl(n) { return "https://gretchenpfeil.com/2026#" + n; }
+  // Shared links go to a small page per quote (2026/q/<n>/) that carries its own preview image,
+  // then sends the visitor on to /2026#<n>.
+  function shareUrl(n) { return "https://gretchenpfeil.com/2026/q/" + n + "/"; }
   function status(t) { document.getElementById("share-status").textContent = t; }
   function blob(canvas) { return new Promise(function (res) { canvas.toBlob(res, "image/png"); }); }
   function download(canvas, n) {
@@ -269,14 +274,15 @@
   }
   function doShare() {
     var n = picked, q = Q[n], canvas = document.getElementById("share-img")._canvas; if (!canvas) return;
-    var text = "My quote of 2026: \u201c" + q.quote + "\u201d (" + q.speaker + "). What the press heard:";
+    var text = "My quote of 2026: \u201c" + q.quote + "\u201d (" + q.speaker + "). What the press heard: " + shareUrl(n);
     blob(canvas).then(function (b) {
       var file = new File([b], "my-2026-quote-" + n + ".png", { type: "image/png" });
-      var data = { title: "2026, the year in quotes", text: text, url: shareUrl(n) };
-      if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
+      // With an image attached, many apps drop the url field, so the link also rides in the text.
+      var data = { title: "2026, the year in quotes", text: text };
+      if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file]; else data.url = shareUrl(n);
       if (navigator.share) {
         navigator.share(data).then(function () { count("wrapped-share-" + n, "Shared #" + n); }).catch(function () {});
-      } else { download(canvas, n); count("wrapped-share-" + n, "Downloaded #" + n); status("Downloaded. The link to your quote is gretchenpfeil.com/2026#" + n); }
+      } else { download(canvas, n); count("wrapped-share-" + n, "Downloaded #" + n); status("Downloaded. Your link is below."); }
     });
   }
   function copyLink() {
