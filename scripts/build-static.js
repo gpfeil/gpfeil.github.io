@@ -6,7 +6,8 @@
 //    <ul class="cards"> between <!-- tiles:start --> and <!-- tiles:end -->,
 //    with the same renderer the browser uses (js/site.js, window.renderTile).
 // 2. essays/*.html: writes Article structured data (JSON-LD) between
-//    <!-- ld:start --> and <!-- ld:end --> in <head> (added if missing).
+//    <!-- ld:start --> and <!-- ld:end --> in <head> (added if missing), and the
+//    reading aids: progress line, "In this essay" contents list, share row.
 // 3. sitemap.xml: every page, with the essay dates as lastmod.
 const fs = require("fs");
 const path = require("path");
@@ -43,11 +44,79 @@ write("writing/index.html", w);
 // 2. Article JSON-LD on essay pages
 const ents = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
 const text = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, (e) => ents[e] || e).replace(/\s+/g, " ").trim();
+// Reading aids on every essay, rewritten on each build (all between markers):
+//   <!-- progress:start/end -->  the reading-progress line, right after <body>
+//   <!-- toc:start/end -->       "In this essay": a list of the h2 sections (3 or more), after the date
+//   <!-- share:start/end -->     "Share this essay", before the corrections/works cited (or the back link)
+// Section headings get an id from their text if they have none. Styles in css/quiet.css; js/share.js adds
+// the phone share sheet and Copy link.
+const escAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const slugify = (s) => text(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'“”"]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function readingAids(h, rel, url) {
+  const strip = (re) => { h = h.replace(re, ""); };
+  strip(/<!-- progress:start -->[\s\S]*?<!-- progress:end -->\n?/);
+  strip(/[ \t]*<!-- toc:start -->[\s\S]*?<!-- toc:end -->\n?/);
+  strip(/[ \t]*<!-- share:start -->[\s\S]*?<!-- share:end -->\n?/);
+  const slug = rel.split("/").pop().replace(/\.html$/, "");
+  const title = text((h.match(/<h1[^>]*class="essay__title"[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
+
+  // 1. progress line
+  h = h.replace(/(<body[^>]*>)\n?/, "$1\n<!-- progress:start --><div class=\"read-progress\" aria-hidden=\"true\"></div><!-- progress:end -->\n");
+
+  // 2. section ids and the contents list (headings in the essay body only, not in the refs)
+  const refsAt = h.search(/<p class="essay__refs"|<p class="essay__back"/);
+  const body = refsAt > 0 ? h.slice(0, refsAt) : h;
+  const rest = refsAt > 0 ? h.slice(refsAt) : "";
+  const used = new Set();
+  const heads = [];
+  const body2 = body.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (all, attrs, inner) => {
+    attrs = attrs || "";
+    let id = (attrs.match(/\sid="([^"]+)"/) || [])[1];
+    if (!id) {
+      id = slugify(inner) || "section";
+      let n = 2; while (used.has(id)) id = id.replace(/-\d+$/, "") + "-" + n++;
+      attrs += ' id="' + id + '"';
+    }
+    used.add(id);
+    heads.push({ id, label: inner.trim() });
+    return "<h2" + attrs + ">" + inner + "</h2>";
+  });
+  h = body2 + rest;
+  if (heads.length >= 3) {
+    const what = /class="essay__kicker"[^>]*>\s*Research brief/i.test(h) ? "brief" : "essay";
+    const toc = '  <!-- toc:start --><nav class="essay__toc" aria-label="In this ' + what + '"><p class="essay__toc-label">In this ' + what + '</p><ol>' +
+      heads.map((x) => '<li><a href="#' + x.id + '">' + x.label + "</a></li>").join("") + "</ol></nav><!-- toc:end -->\n";
+    h = h.replace(/(<p class="essay__date">[\s\S]*?<\/p>\n)/, "$1" + toc);
+  }
+
+  // 3. share row
+  const tag = (where) => url + "?ref=share-" + where;
+  const enc = encodeURIComponent;
+  const link = (where, label, href, verb) =>
+    '<li><a href="' + escAttr(href) + '" data-goatcounter-click="share-' + where + "-" + slug + '" data-goatcounter-title="' + escAttr(verb + ": " + title) + '">' + label + "</a></li>";
+  const share = '  <!-- share:start --><div class="essay__share" data-url="' + escAttr(url) + '" data-title="' + escAttr(title) + '">' +
+    '<p class="essay__share-label">Share this ' + (/class="essay__kicker"[^>]*>\s*Research brief/i.test(h) ? "brief" : "essay") + '</p><ul>' +
+    '<li class="essay__share-native" hidden><button type="button" data-share="native">Share…</button></li>' +
+    link("linkedin", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + enc(tag("linkedin")), "Share on LinkedIn") +
+    link("x", "X", "https://x.com/intent/post?url=" + enc(tag("x")) + "&text=" + enc(title), "Share on X") +
+    link("bluesky", "Bluesky", "https://bsky.app/intent/compose?text=" + enc(title + " " + tag("bluesky")), "Share on Bluesky") +
+    link("email", "Email", "mailto:?subject=" + enc(title) + "&body=" + enc(tag("email")), "Share by email") +
+    '<li><button type="button" data-share="copy">Copy link</button></li>' +
+    "</ul></div><!-- share:end -->\n";
+  const at = h.search(/[ \t]*<p class="essay__refs"|[ \t]*<p class="essay__back"/);
+  if (at > 0) h = h.slice(0, at) + share + h.slice(at);
+
+  // 4. share script, loaded with the same cache tag as track.js
+  if (!/js\/share\.js/.test(h)) h = h.replace(/(<script src="\.\.\/js\/track\.js(\?v=[^"]*)?"><\/script>)/, '<script src="../js/share.js$2"></script>\n$1');
+  return { h, heads: heads.length };
+}
+let aided = 0;
 const essays = fs.readdirSync(path.join(ROOT, "essays")).filter((f) => f.endsWith(".html")).sort();
 const pages = [];
 for (const f of essays) {
   const rel = "essays/" + f;
   let h = read(rel);
+  { const r = readingAids(h, rel, BASE + rel); h = r.h; if (r.heads >= 3) aided++; }
   const get = (re) => (h.match(re) || [])[1] || "";
   const url = BASE + rel;
   const date = get(/<time datetime="([^"]+)"/i);
@@ -93,4 +162,4 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   "\n</urlset>\n";
 write("sitemap.xml", xml);
 
-console.log(`build-static: ${count} writing tiles, ${pages.length} essay pages with JSON-LD, ${urls.length} sitemap URLs`);
+console.log(`build-static: ${count} writing tiles, ${pages.length} essay pages with JSON-LD and share row (${aided} with contents list), ${urls.length} sitemap URLs`);

@@ -130,3 +130,41 @@ body.quiet {
 @media (prefers-reduced-motion: reduce) {
   .hero__figure img, .quiet .card__image, .quiet .essay__photo img { transition: none; }
 }
+
+/* Reading aids (Dec 18 2026). Pure CSS; the markup is written into each essay by scripts/build-static.js. */
+/* More width on phones: the black frame becomes a thin edge. */
+@media (max-width: 40rem) {
+  body.quiet { margin: 3px; padding: 0 0.8rem 2rem; min-height: calc(100vh - 6px); }
+  .home-nav { margin: 0 -0.8rem; padding: 0.75rem 0.8rem; }
+}
+/* Reading progress line along the top edge. Browsers without scroll-driven animations show nothing. */
+.read-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: 3px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  .read-progress { animation: read-progress linear both; animation-timeline: scroll(root); }
+  @keyframes read-progress { to { transform: scaleX(1); } }
+}
+/* "In this essay": at the top on phones and narrow screens, in the left margin (and kept in view) on wide ones. */
+html { scroll-behavior: smooth; }
+.quiet .essay h2[id] { scroll-margin-top: 1rem; }
+.quiet .essay__toc { margin: 2rem 0 0; padding: 0.9rem 0 0.4rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.quiet .essay__toc-label { margin: 0 0 0.5rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.quiet .essay__toc ol { margin: 0; padding: 0 0 0 1.4rem; font-size: 1.02rem; line-height: 1.4; }
+.quiet .essay__toc li { margin: 0 0 0.55rem; }
+@media (min-width: 78rem) {
+  .quiet .essay__toc { position: sticky; top: 2rem; z-index: 1; height: 0; margin: 0 0 0 -13.5rem; width: 11rem; padding: 0; border: 0; overflow: visible; }
+  .quiet .essay__toc ol { list-style: none; padding: 0.1rem 0 0 0.9rem; border-left: 1px solid var(--ink); font-size: 0.9rem; line-height: 1.35; }
+  .quiet .essay__toc li { margin: 0 0 0.7rem; }
+  .quiet .essay__toc a { text-decoration: none; }
+  .quiet .essay__toc a:hover { text-decoration: underline; }
+  .quiet .essay__date + .essay__toc + * { margin-top: 2.25rem; }
+}
+/* "Share this essay" row at the end of each essay. */
+.quiet .essay__share { margin: 2.5rem 0 0; padding: 0.9rem 0 1.2rem; border-top: 1px solid var(--ink); }
+.quiet .essay__share-label { margin: 0 0 0.6rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.quiet .essay__share ul { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.quiet .essay__share li { display: flex; margin: 0; padding: 0; }
+.quiet .essay__share li[hidden] { display: none; }
+.quiet .essay__share a, .quiet .essay__share button { display: inline-flex; align-items: center; margin: 0; padding: 0.45rem 0.9rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 0.95rem; line-height: 1.2; text-decoration: none; cursor: pointer; }
+.quiet .essay__share a:hover, .quiet .essay__share button:hover { background: var(--ink); color: var(--paper); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .read-progress, .essay__share, .essay__toc { display: none; } }
