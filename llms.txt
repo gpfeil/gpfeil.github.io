@@ -6,6 +6,8 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 
 ## Essays
 
+- [No perspective, no values](https://gretchenpfeil.com/essays/no-perspective-no-values.html) (2026-12-20): Ask a New Yorker whether to take the A or the 1 and you will get an answer.
+- [The poison oracle, or Pangram](https://gretchenpfeil.com/essays/the-poison-oracle.html) (2026-12-20): A Zande man’s child falls sick, and he does not ask why. He asks who.
 - [Friends of friends means no more “internet friends”](https://gretchenpfeil.com/essays/friends-of-friends-means-no-more-internet-friends.html) (2026-12-17): A riff on xkcd’s “Internet Friends”: the web of trust keeps the bots out, and the strangers too.
 - [An LLM is a model of language](https://gretchenpfeil.com/essays/an-llm-is-a-model-of-language.html) (2026-12-12): What the model is made of has an impact on what you can do with the model. A model is not the thing it models.
 - [Unanticipated, not unintended](https://gretchenpfeil.com/essays/unanticipated-not-unintended.html) (2026-12-11): Most unintended consequences are anticipated by someone. My work is finding who.

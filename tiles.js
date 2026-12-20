@@ -76,6 +76,24 @@ window.SITE = {
     },
     {
       section: "notes",
+      added: "2026-12-20",
+      title: "The poison oracle, or Pangram",
+      url: "essays/the-poison-oracle.html",
+      text: [
+        "A Zande man’s child falls sick, and he does not ask why. He asks who."
+      ]
+    },
+    {
+      section: "notes",
+      added: "2026-12-20",
+      title: "No perspective, no values",
+      url: "essays/no-perspective-no-values.html",
+      text: [
+        "Ask a New Yorker whether to take the A or the 1 and you will get an answer."
+      ]
+    },
+    {
+      section: "notes",
       added: "2026-12-17",
       title: "What the press heard",
       url: "2026/",
