@@ -37,6 +37,7 @@ const pages = [];
 const dir = path.join(ROOT, "essays");
 for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".html")).sort()) {
   const h = fs.readFileSync(path.join(dir, f), "utf8");
+  if (/<meta name="robots" content="noindex">/i.test(h)) continue; // unlisted pages stay out of llms.txt
   const pick = (re) => (h.match(re) || [])[1] || "";
   pages.push({
     url: BASE + "essays/" + f,
@@ -124,6 +125,10 @@ const out = [
   "",
   "- [Project inquiry form](https://tally.so/r/EqXLkA): tell Gretchen what you're working on; the confirmation page offers a 30-minute intro call.",
   "- Email: gretchen@gretchenpfeil.com",
+  "",
+  "## License",
+  "",
+  "Writing (essays, research briefs, notes): © Gretchen Pfeil, CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Share with credit and a link, non-commercially, unchanged; quotation within fair use is welcome. Images carry their own credits. Code and the Claude skills: MIT License (https://github.com/gpfeil/gpfeil.github.io/blob/main/LICENSE).",
   "",
   "## Elsewhere",
   "",

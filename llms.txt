@@ -98,6 +98,10 @@ I’m a linguistic anthropologist and product researcher. I study how groups liv
 - [Project inquiry form](https://tally.so/r/EqXLkA): tell Gretchen what you're working on; the confirmation page offers a 30-minute intro call.
 - Email: gretchen@gretchenpfeil.com
 
+## License
+
+Writing (essays, research briefs, notes): © Gretchen Pfeil, CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Share with credit and a link, non-commercially, unchanged; quotation within fair use is welcome. Images carry their own credits. Code and the Claude skills: MIT License (https://github.com/gpfeil/gpfeil.github.io/blob/main/LICENSE).
+
 ## Elsewhere
 
 - [GitHub](https://github.com/gpfeil)

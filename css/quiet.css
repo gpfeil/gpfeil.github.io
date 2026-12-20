@@ -40,6 +40,7 @@ body.quiet {
 }
 .home-footer ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0; padding: 0; list-style: none; }
 .home-footer p { text-transform: none; letter-spacing: 0; }
+.home-footer .home-footer__license { flex-basis: 100%; margin: 0; }
 
 /* Dark mode (press d): ink page, paper type */
 [data-theme="dark"] { --paper: #121211; --paper-band: #171715; --grid: #24231f; --ink: #ece8de; --muted: #a9a59b; --hair: #3a3934; }

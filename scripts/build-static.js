@@ -134,6 +134,7 @@ for (const f of essays) {
     url,
     mainEntityOfPage: url,
     inLanguage: "en",
+    license: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
     author: { "@type": "Person", "@id": BASE + "#person", name: "Gretchen Pfeil", url: BASE },
     publisher: { "@id": BASE + "#person" },
     isPartOf: { "@type": "WebSite", "@id": BASE + "#website", name: "Gretchen Pfeil", url: BASE },
@@ -142,7 +143,7 @@ for (const f of essays) {
   if (/<!-- ld:start -->[\s\S]*?<!-- ld:end -->/.test(h)) h = h.replace(/<!-- ld:start -->[\s\S]*?<!-- ld:end -->/, block);
   else h = h.replace("</head>", block + "\n</head>");
   write(rel, h);
-  pages.push({ url, date });
+  if (!/<meta name="robots" content="noindex">/i.test(h)) pages.push({ url, date }); // unlisted pages stay out of the sitemap
 }
 
 // 3. sitemap.xml

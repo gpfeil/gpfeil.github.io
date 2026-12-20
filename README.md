@@ -32,3 +32,7 @@ Ask Claude ("add a tile about X, with this link/image"), or copy a block in `til
 - `llms.txt` is a plain-language map of the site for language models. It's generated from `tiles.js` and `essays/` by `scripts/build-llms.js`; don't edit it by hand.
 - The workflow in `.github/workflows/pages.yml` rebuilds it and publishes the site on every push. **One-time setup:** Settings → Pages → Build and deployment → Source: **GitHub Actions** (instead of "Deploy from a branch").
 - `AGENTS.md` tells AI agents (Claude and others) how to work in this repo.
+
+## License
+
+Writing: © Gretchen Pfeil, CC BY-NC-ND 4.0 (see `LICENSE-CONTENT.md`). Code and Claude skills: MIT (see `LICENSE`). Images carry their own credits.
