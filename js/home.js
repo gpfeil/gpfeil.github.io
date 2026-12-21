@@ -36,14 +36,15 @@
     }
     return h;
   }
+  // Plain form (Dec 21 2026): "<Title>, <why this one>." then the opening in her words.
+  var WHY = {
+    "Latest essay": "my newest essay",
+    "New to you": "an essay you haven’t read yet",
+    "Most read this month": "the essay people are reading most this month"
+  };
   function lead(t, label) {
-    var pos = t.imagePosition ? ' style="object-position:' + esc(t.imagePosition) + '"' : "";
-    return '<a class="lead__img" href="' + esc(t.url) + '" tabindex="-1" aria-hidden="true">' +
-      '<img src="' + esc(t.image) + '" alt="' + esc(t.imageAlt || "") + '"' + pos + '></a>' +
-      '<div class="lead__text"><p class="k">' + esc(label) + '</p>' +
-      '<h2><a href="' + esc(t.url) + '">' + t.title + '</a></h2>' +
-      '<p class="lead__hook">' + hook(t) + '</p>' +
-      '<a class="more" href="' + esc(t.url) + '">Read the essay →</a></div>';
+    return '<p class="lead__line"><a href="' + esc(t.url) + '">' + t.title + '</a>, ' + esc(WHY[label] || label) + '.</p>' +
+      '<p class="lead__hook">' + hook(t) + ' <a href="' + esc(t.url) + '">Keep reading</a>.</p>';
   }
   function essays(tiles) {
     return tiles.filter(function (t) {
@@ -64,7 +65,7 @@
   if (!unread.length) return; // read them all: leave the newest
 
   function show(t, label) {
-    box.innerHTML = lead(t, label);
+    box.innerHTML = "<!-- lead:start -->" + lead(t, label) + "<!-- lead:end -->";
     box.setAttribute("data-lead", t.url);
   }
   // Until counts arrive, the newest unread essay (often the one already shown).

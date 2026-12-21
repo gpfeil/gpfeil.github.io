@@ -12,6 +12,8 @@ const BASE = "https://gretchenpfeil.com/";
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "tiles.js"), "utf8"), sandbox);
 const site = sandbox.window.SITE || { links: [], tiles: [] };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "reading.js"), "utf8"), sandbox);
+const READING = sandbox.window.READING || { KINDS: {}, items: [] };
 
 const abs = (u) => (!u ? "" : /^(https?:|mailto:|#)/.test(u) ? u : BASE + u.replace(/^\.?\//, ""));
 const ents = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
@@ -96,6 +98,8 @@ const out = [
   "",
   "Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chicago) and product researcher. Her dissertation, \"Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal\" (University of Chicago, 2020), is open access at https://doi.org/10.6082/uchicago.2194. Essays on this site are her own arguments; pages labeled \"Research brief\" are plain explainers.",
   "",
+  "The full text of every essay and brief is in one file at https://gretchenpfeil.com/llms-full.txt. New pieces are announced in the Atom feed at https://gretchenpfeil.com/feed.xml.",
+  "",
   "## Essays",
   "",
   ...pages.filter((p) => !p.brief).map(pageLine),
@@ -126,6 +130,12 @@ const out = [
   "- [Project inquiry form](https://tally.so/r/EqXLkA): tell Gretchen what you're working on; the confirmation page offers a 30-minute intro call.",
   "- Email: gretchen@gretchenpfeil.com",
   "",
+  "## Reading (https://gretchenpfeil.com/reading/)",
+  "",
+  "What Gretchen has read in full recently and thinks matters, newest first, with one line on why. \"Industry documentation\" is a company's own technical record; \"Industry marketing\" is a company making the case for its product.",
+  "",
+  ...READING.items.slice().sort((a, b) => b.added.localeCompare(a.added)).map((r) => `- [${toText(r.title)}](${r.url}) (${READING.KINDS[r.kind] || r.kind}; ${toText(r.source)}; added ${r.added}): ${toText(r.why)}`),
+  "",
   "## License",
   "",
   "Writing (essays, research briefs, notes): © Gretchen Pfeil, CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Share with credit and a link, non-commercially, unchanged; quotation within fair use is welcome. Images carry their own credits. Code and the Claude skills: MIT License (https://github.com/gpfeil/gpfeil.github.io/blob/main/LICENSE).",
@@ -137,4 +147,38 @@ const out = [
 ].join("\n");
 
 fs.writeFileSync(path.join(ROOT, "llms.txt"), out);
+
+// llms-full.txt: the full text of every listed essay and brief, newest first, as plain
+// Markdown-ish text, so an agent can read the arguments without crawling page by page.
+// Skips the generated reading aids (contents list, share row) and figures.
+function bodyText(h) {
+  let a = (h.match(/<article class="essay">([\s\S]*?)<\/article>/) || ["", ""])[1];
+  a = a.replace(/<!-- (toc|share|progress):start -->[\s\S]*?<!-- \1:end -->/g, "")
+    .replace(/<figure[\s\S]*?<\/figure>/g, "").replace(/<iframe[\s\S]*?<\/iframe>/g, "")
+    .replace(/<p class="essay__(date|back|kicker)">[\s\S]*?<\/p>/g, "");
+  const lines = [];
+  a.replace(/<(h1|h2|h3|p|li)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (all, tag, attrs, inner) => {
+    if (/<(p|li)[\s>]/.test(inner)) return all; // nested block: its children are matched on their own
+    const t = toText(inner);
+    if (!t) return all;
+    lines.push(tag === "h1" ? "# " + t : tag === "h2" ? "## " + t : tag === "h3" ? "### " + t : tag === "li" ? "- " + t : t);
+    return all;
+  });
+  return lines.join("\n\n");
+}
+const fullParts = [
+  "# Gretchen Pfeil: essays and research briefs, full text",
+  "",
+  "> Every essay and research brief on https://gretchenpfeil.com, newest first. Text © Gretchen Pfeil, CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/): share with credit and a link, non-commercially, unchanged. Quotation within fair use is welcome. The map of the site is https://gretchenpfeil.com/llms.txt.",
+  "",
+];
+for (const p of pages) {
+  const f = p.url.replace(BASE, "");
+  const h = fs.readFileSync(path.join(ROOT, f), "utf8");
+  const body = bodyText(h).replace(/^# .*\n\n/, "");
+  fullParts.push("---", "", `# ${p.title}`, "", `${p.url}${p.date ? ` · ${p.date}` : ""}${p.brief ? " · Research brief" : ""}`, "", body, "");
+}
+const fullOut = fullParts.join("\n");
+fs.writeFileSync(path.join(ROOT, "llms-full.txt"), fullOut);
+console.log(`llms-full.txt: ${pages.length} pages, ${fullOut.length} chars`);
 console.log(`llms.txt: ${pages.length} pages, ${tileLines.length} tiles, ${out.length} chars`);

@@ -1,86 +1,30 @@
-/* Landing page (Dec 20 2026 redesign; replaces the A/B test). Loaded after quiet.css.
-   Colors: the newspaper-leaning "B" palette, Benjamin Moore Porcelain mixed toward white,
-   light mode only; dark mode keeps the shared quiet.css colors. */
-html:not([data-theme="dark"]) body.home {
-  --paper: #e8e2e2; --paper-band: #dad1d1; --grid: transparent; --muted: #4a4444; --hair: #c3b8b8;
-  --accent: #8c1d3f; --link: #0f5e6b; color: #33302e;
-}
-body.home { --accent: var(--muted); --link: var(--ink); }
-html:not([data-theme="dark"]) body.home { --accent: #8c1d3f; --link: #0f5e6b; }
-body.home .home-nav { background-image: none; border-bottom: 4px solid var(--ink); }
-body.home .home-nav__name { font-size: 1.375rem; }
-body.home a { color: var(--ink); }
-body.home .k { margin: 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-body.home a.more { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--link); text-decoration: none; }
-body.home a.more:hover { text-decoration: underline; }
-body.home .rule { border-top: 4px solid var(--ink); }
-body.home main img { filter: grayscale(1); transition: filter 0.3s; }
-body.home main a:hover img, body.home main figure:hover img { filter: none; }
-@media (prefers-reduced-motion: reduce) { body.home main img { transition: none; } }
-
-/* Top */
-.top { display: grid; gap: 1.5rem 3rem; padding: 2.2rem 0 2rem; align-items: end; }
-.top h1 { margin: 0; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.05; font-weight: 400; letter-spacing: -0.015em; color: var(--ink); }
-.top h1 .mark, .people__line .mark { background: var(--ink); color: var(--paper); padding: 0 0.12em; }
-.top__lede { margin: 1rem 0 0; font-size: 1.15rem; line-height: 1.5; max-width: 38rem; }
-.top__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.3rem 0 0; }
-.btn { display: inline-block; padding: 0.6rem 1.1rem; border: 1px solid var(--link); color: var(--link) !important; text-decoration: none; font-size: 0.98rem; }
-.btn:hover { background: var(--link); color: var(--paper) !important; }
-.btn--solid { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
-.top figure { margin: 0; }
-.top figure img { width: 100%; height: auto; border: 1px solid var(--ink); }
-.top figcaption { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.35; font-style: italic; color: var(--muted); }
-@media (min-width: 60rem) { .top { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); } }
-@media (max-width: 59.99rem) { .top figure { display: none; } }
-
-/* Lead essay */
-.lead { padding: 0.8rem 0 2.4rem; display: grid; gap: 1.2rem 2.5rem; }
-.lead__img img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-.lead h2 { margin: 0.4rem 0 0.8rem; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.05; font-weight: 400; }
-.lead h2 a { text-decoration: none; }
-.lead h2 a:hover { text-decoration: underline; }
-.lead__hook { margin: 0 0 1rem; font-size: 1.28rem; line-height: 1.5; }
-@media (min-width: 52rem) { .lead { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.4fr); align-items: center; } }
-@media (max-width: 51.99rem) { .lead__img img { aspect-ratio: 2 / 1; } }
-
-/* New: the three newest pieces, one line */
-.new { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.6rem; margin: 0 0 2.4rem; padding: 0.8rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-body.home .new > .k { color: var(--ink); }
-.new ul { display: flex; flex-wrap: wrap; flex: 1; gap: 0.5rem 1.8rem; margin: 0; padding: 0; list-style: none; }
-.new li { display: flex; align-items: baseline; gap: 0.55rem; }
-.new li a { font-size: 1.12rem; text-decoration: none; }
-.new li a:hover { text-decoration: underline; }
-.new__meta { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
-@media (max-width: 40rem) { .new ul { flex-direction: column; flex-basis: 100%; } .new li { flex-direction: column; gap: 0.1rem; } }
-
-/* Series */
-.series { margin: 0 0 2.4rem; padding: 1.2rem 1.4rem 1.5rem; background: var(--paper-band); border-top: 4px solid var(--ink); }
-.series h2 { margin: 0.35rem 0 0.3rem; font-size: 1.7rem; font-weight: 400; line-height: 1.15; }
-.series > p:not(.k) { margin: 0 0 1.1rem; max-width: 46rem; line-height: 1.5; }
-.series ol { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin: 0; padding: 0; list-style: none; }
-.series ol a { display: block; text-decoration: none; }
-.series img { display: block; width: 100%; aspect-ratio: 5 / 2; object-fit: cover; margin-bottom: 0.5rem; }
-.series__role { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-.series h3 { margin: 0.2rem 0 0; font-size: 1.2rem; font-weight: 400; line-height: 1.2; color: var(--ink); }
-.series ol a:hover h3 { text-decoration: underline; }
-
-/* Book and work */
-.lower { display: grid; gap: 2rem 2.5rem; padding: 0 0 2.2rem; }
-.lower > div { padding-top: 0.7rem; }
-.lower h2 { margin: 0.4rem 0 0.6rem; font-size: 1.6rem; font-weight: 400; line-height: 1.1; }
-.lower p:not(.k) { margin: 0 0 0.8rem; line-height: 1.5; }
-.lower .work { padding: 1rem 1.2rem 1.2rem; background: var(--paper-band); }
-.lower .work a.more { display: block; margin-top: 0.4rem; }
-.people__line { margin: 0.5rem 0 0.4rem !important; font-size: clamp(3rem, 7vw, 5.2rem); line-height: 0.95 !important; letter-spacing: -0.02em; color: var(--ink); }
-.people h2 { font-size: 1.45rem; }
-@media (min-width: 60rem) { .lower { grid-template-columns: 1.4fr 1fr; } }
-
-/* Selected work */
-.selected { padding-top: 0.7rem; }
-.selected__head { display: flex; justify-content: space-between; align-items: baseline; }
-body.home .selected__head .k { color: var(--ink); }
-.strip { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); padding: 0.8rem 0 1rem; font-size: 0.95rem; }
-.strip b { display: block; color: var(--ink); }
-.strip p { margin: 0.2rem 0 0; }
-.strip a.more { display: inline-block; margin-top: 0.3rem; }
-body.home .home-footer { border-top-width: 4px; }
+/* Front page (Dec 21 2026): one column, plain. Colours and type come from quiet.css.
+   The B-palette version is in archive/2026-12-plain-redesign/. */
+.plain { max-width: 36rem !important; padding-top: 2.4rem; }
+.home-nav, .home-footer { max-width: 36rem !important; }
+.plain h1 { font-weight: 400; font-size: clamp(1.9rem, 5vw, 2.3rem); line-height: 1.15; margin: 0 0 1.4rem; letter-spacing: 0; }
+.plain h2 { font-size: 1.1rem; font-weight: 700; margin: 2.6rem 0 0.4rem; }
+.plain p { margin: 0 0 1rem; }
+.plain .mark { background: var(--ink); color: var(--paper); padding: 0 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.plain .lead__line a { font-weight: 700; }
+.plain .big { font-size: clamp(2.6rem, 8vw, 3.2rem); line-height: 1.05; margin: 0.2rem 0 1rem; }
+.plain .big.small { font-size: 2rem; }
+.plain .big a { color: inherit; }
+.plain blockquote { margin: 1rem 0 1.4rem; padding-left: 1.6rem; font-style: italic; }
+.plain blockquote .cite { font-style: normal; font-size: 0.95rem; color: var(--muted); }
+.plain figure { margin: 1.8rem 0; }
+.plain img { display: block; width: 100%; height: auto; }
+.plain .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.plain .pair img { aspect-ratio: 4 / 5; object-fit: cover; }
+.plain .pair div:first-child img { object-position: 50% 75%; }
+.plain .one { max-width: 22rem; }
+.plain figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+[data-theme="dark"] .plain .foia img { filter: invert(0.88); }
+/* FOIA image: small, top right, text wraps around it. */
+.plain .foia { float: right; width: 15rem; margin: 0.5rem 0 1rem 1.6rem; }
+.plain .foia figcaption { font-size: 0.8rem; line-height: 1.4; }
+.plain h2 { clear: both; }
+@media (max-width: 40rem) { .plain .foia { float: none; width: 62%; margin: 0.2rem 0 1.4rem auto; } }
+/* Staring strip: three small thumbnails from staring.js. */
+.plain .staring-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0.6rem 0 0.6rem; }
+.plain .staring-strip img { aspect-ratio: 1; object-fit: cover; filter: none !important; }

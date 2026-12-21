@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Gretchen Pfeil</title>
+  <subtitle>Essays, research briefs and notes. I study how groups live with the models made of them.</subtitle>
+  <link href="https://gretchenpfeil.com/"/>
+  <link rel="self" href="https://gretchenpfeil.com/feed.xml"/>
+  <id>https://gretchenpfeil.com/</id>
+  <updated>2026-12-20T12:00:00Z</updated>
+  <author><name>Gretchen Pfeil</name><uri>https://gretchenpfeil.com/</uri></author>
+  <rights>Text © Gretchen Pfeil, CC BY-NC-ND 4.0</rights>
+  <entry>
+    <title>The poison oracle, or Pangram</title>
+    <link href="https://gretchenpfeil.com/essays/the-poison-oracle.html"/>
+    <id>https://gretchenpfeil.com/essays/the-poison-oracle.html</id>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <category term="Note"/>
+    <summary>A Zande man’s child falls sick, and he does not ask why. He asks who.</summary>
+  </entry>
+  <entry>
+    <title>No perspective, no values</title>
+    <link href="https://gretchenpfeil.com/essays/no-perspective-no-values.html"/>
+    <id>https://gretchenpfeil.com/essays/no-perspective-no-values.html</id>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <category term="Note"/>
+    <summary>Ask a New Yorker whether to take the A or the 1 and you will get an answer.</summary>
+  </entry>
+  <entry>
+    <title>Reading: Request for Information Regarding Consumer-Facing Agentic AI</title>
+    <link href="https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI"/>
+    <id>https://gretchenpfeil.com/reading/#2026-12-20-request-for-information-regarding-consumer-facing-agentic-ai</id>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <category term="Reading"/>
+    <category term="Regulator"/>
+    <summary>New York State Department of Financial Services, Dec 3, 2026 · responses due Feb 16, 2027. A regulator noticing that the word “agent” promises a loyalty to the user that the software doesn’t supply, and asking who keeps the record of why an agent acted.</summary>
+  </entry>
+  <entry>
+    <title>Reading: Behavioral Trust and Runtime Accountability in an Agentic Financial Ecosystem</title>
+    <link href="https://palqee.com/post/behavioral-trust-and-runtime-accountability-in-an-agentic-financial-ecosystem"/>
+    <id>https://gretchenpfeil.com/reading/#2026-12-20-behavioral-trust-and-runtime-accountability-in-an-agentic-fi</id>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <category term="Reading"/>
+    <category term="Industry marketing"/>
+    <summary>Sabrina Palme, Palqee, Dec 15, 2026 · a vendor’s response to the DFS request. Proposes licenses, suspensions and reinstatement for AI agents, and admits that fewer detected violations might only mean better hiding.</summary>
+  </entry>
+  <entry>
+    <title>Reading: Defending Authority When Artifacts No Longer Certify Expertise</title>
+    <link href="https://arxiv.org/abs/2612.22768"/>
+    <id>https://gretchenpfeil.com/reading/#2026-12-19-defending-authority-when-artifacts-no-longer-certify-experti</id>
+    <updated>2026-12-19T12:00:00Z</updated>
+    <published>2026-12-19T12:00:00Z</published>
+    <category term="Reading"/>
+    <category term="Preprint"/>
+    <summary>Qing Xiao, Hancheng Cao and Arvind Karunakaran, arXiv, 2026. Once plausible output is cheap, the work product stops saying whose expertise stands behind it, and engineers, designers and journalists are each rebuilding that evidence by hand.</summary>
+  </entry>
+  <entry>
+    <title>Reading: “TikTok Is One Long Conversation with the Universe”</title>
+    <link href="https://ijoc.org/index.php/ijoc/article/view/23563"/>
+    <id>https://gretchenpfeil.com/reading/#2026-12-19-tiktok-is-one-long-conversation-with-the-universe</id>
+    <updated>2026-12-19T12:00:00Z</updated>
+    <published>2026-12-19T12:00:00Z</published>
+    <category term="Reading"/>
+    <category term="Article"/>
+    <summary>Sara Reinis, International Journal of Communication, 2025. People reading the recommendation algorithm as the universe speaking to them: a platform’s commercial logic, supernaturalized.</summary>
+  </entry>
+  <entry>
+    <title>Reading: The Limits of Regulating AI Safety Through Liability and Insurance</title>
+    <link href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5411062"/>
+    <id>https://gretchenpfeil.com/reading/#2026-12-18-the-limits-of-regulating-ai-safety-through-liability-and-ins</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <published>2026-12-18T12:00:00Z</published>
+    <category term="Reading"/>
+    <category term="Article"/>
+    <summary>Daniel Schwarcz and Josephine Wolff, Fordham Law Review, 2026. Twenty years of cyber insurance show insurers pricing firms by size and sector, not by how they behave, so insurance-based plans for AI safety leave the most dangerous risks unmeasured.</summary>
+  </entry>
+  <entry>
+    <title>What the press heard</title>
+    <link href="https://gretchenpfeil.com/2026/"/>
+    <id>https://gretchenpfeil.com/2026/</id>
+    <updated>2026-12-17T12:00:00Z</updated>
+    <published>2026-12-17T12:00:00Z</published>
+    <category term="Note"/>
+    <summary>Every December, the year comes back to us as a list: songs played, miles run, words searched. Spotify Wrapped made that into a genre, the year reflected back as a set of countable habits, bright enough to share. This one borrows the genre and points it somewhere else. It isn’t what I listened to in 2026; it’s what the press listened to: the sentences, spoken by people in government, tech, and industry, that other people could not stop repeating.</summary>
+  </entry>
+  <entry>
+    <title>Friends of friends means no more “internet friends”</title>
+    <link href="https://gretchenpfeil.com/essays/friends-of-friends-means-no-more-internet-friends.html"/>
+    <id>https://gretchenpfeil.com/essays/friends-of-friends-means-no-more-internet-friends.html</id>
+    <updated>2026-12-17T12:00:00Z</updated>
+    <published>2026-12-17T12:00:00Z</published>
+    <category term="Note"/>
+    <summary>A riff on xkcd 3338, “Internet Friends”</summary>
+  </entry>
+  <entry>
+    <title>Not wet</title>
+    <link href="https://gretchenpfeil.com/essays/an-llm-is-a-model-of-language.html"/>
+    <id>https://gretchenpfeil.com/essays/an-llm-is-a-model-of-language.html</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <published>2026-12-13T12:00:00Z</published>
+    <category term="Note"/>
+    <summary>Nobody asks the model of the Bay whether it likes being wet. A chatbot gets asked whether it understands, though, because it answers in the very stuff it models. An LLM is a model of language →</summary>
+  </entry>
+  <entry>
+    <title>Unanticipated, not unintended</title>
+    <link href="https://gretchenpfeil.com/essays/unanticipated-not-unintended.html"/>
+    <id>https://gretchenpfeil.com/essays/unanticipated-not-unintended.html</id>
+    <updated>2026-12-11T12:00:00Z</updated>
+    <published>2026-12-11T12:00:00Z</published>
+    <category term="Research note"/>
+    <summary>Most unintended consequences are anticipated by someone. Usually the people closest to the work have already met the consequence and found a way around it. My work is finding them.</summary>
+  </entry>
+  <entry>
+    <title>Invention Is the Mother of Necessity</title>
+    <link href="https://gretchenpfeil.com/essays/invention-is-the-mother-of-necessity.html"/>
+    <id>https://gretchenpfeil.com/essays/invention-is-the-mother-of-necessity.html</id>
+    <updated>2026-12-10T12:00:00Z</updated>
+    <published>2026-12-10T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>The Algorithm™ has been serving me a lot of ads for tech products, pitched at mothers. So, in the grand tradition of reading gender off advertisements (see Erving Goffman’s Gender Advertisements, which still holds up in an undergrad classroom!), I thought I would write something here as a Christmas gift to someone important I lost, K. Surkan. Maybe we can find each other again out here like this, in some vector space.</summary>
+  </entry>
+  <entry>
+    <title>Why the NTSB works</title>
+    <link href="https://gretchenpfeil.com/essays/why-the-ntsb-works.html"/>
+    <id>https://gretchenpfeil.com/essays/why-the-ntsb-works.html</id>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <published>2026-12-08T12:00:00Z</published>
+    <category term="Research note"/>
+    <summary>Reading the Justice Department’s new guidance on AI agents, I kept thinking about what a spectacular feat of learning from disaster we have in the National Transportation Safety Board. The DOJ guidance is built to prosecute; the Board is built to learn.</summary>
+  </entry>
+  <entry>
+    <title>A skill for a hard diagnosis</title>
+    <link href="https://gretchenpfeil.com/skills/condition-research-workbook/"/>
+    <id>https://gretchenpfeil.com/skills/condition-research-workbook/</id>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <published>2026-12-08T12:00:00Z</published>
+    <category term="Note"/>
+    <summary>I’m learning to make skills for Claude. Here’s one I worked up when a friend was diagnosed with a fairly rare disease. Help yourself.</summary>
+  </entry>
+  <entry>
+    <title>The Aristocrat’s Alaunt or the Aleut Corporation</title>
+    <link href="https://gretchenpfeil.com/essays/alaunt-or-aleut-corporation.html"/>
+    <id>https://gretchenpfeil.com/essays/alaunt-or-aleut-corporation.html</id>
+    <updated>2026-12-04T12:00:00Z</updated>
+    <published>2026-12-04T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>The owner: Inuit sled dogs, Alaska Native corporations, and what kind of corporation should own an agent. In the Qikiqtani region of the Canadian Arctic, in the years when families were moved off the land and into permanent settlements, the dogs were shot.</summary>
+  </entry>
+  <entry>
+    <title>The terms were good</title>
+    <link href="https://gretchenpfeil.com/essays/the-terms-were-good.html"/>
+    <id>https://gretchenpfeil.com/essays/the-terms-were-good.html</id>
+    <updated>2026-12-02T12:00:00Z</updated>
+    <published>2026-12-02T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>The feeder: who wrote the bargain of domestication, and who should pay when an agent no one owns does harm. In the royal forests of medieval England, officers called regarders made their rounds with a loop of iron, asking two questions of every dog they met: whose dog is this, and is it a threat?</summary>
+  </entry>
+  <entry>
+    <title>Having data, being data</title>
+    <link href="https://gretchenpfeil.com/essays/having-data-being-data.html"/>
+    <id>https://gretchenpfeil.com/essays/having-data-being-data.html</id>
+    <updated>2026-11-27T12:00:00Z</updated>
+    <published>2026-11-27T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>Alphonse Bertillon’s Tableau synoptique des traits physionomiques is a reference sheet for clerks, and it is also a portrait of a new idea: that a person could be broken into measurable parts, filed by those parts, and found again by them, even under a false name. Bertillon’s question was who someone was. A century later the question has changed, and I argue that our laws have not yet caught up with the change.</summary>
+  </entry>
+  <entry>
+    <title>Keeping a face</title>
+    <link href="https://gretchenpfeil.com/essays/keeping-a-face.html"/>
+    <id>https://gretchenpfeil.com/essays/keeping-a-face.html</id>
+    <updated>2026-11-27T12:00:00Z</updated>
+    <published>2026-11-27T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>Right now, faces move. A face can now travel without the person who wears it. Against this seemingly unrestricted movement, the NO FAKES Act asks Congress a question that US law has never had to answer directly: who owns a face once it can leave home on its own?</summary>
+  </entry>
+  <entry>
+    <title>The NO FAKES Act and Senegal’s 2008 laws</title>
+    <link href="https://gretchenpfeil.com/essays/no-fakes-act-vs-senegal-2008.html"/>
+    <id>https://gretchenpfeil.com/essays/no-fakes-act-vs-senegal-2008.html</id>
+    <updated>2026-11-27T12:00:00Z</updated>
+    <published>2026-11-27T12:00:00Z</published>
+    <category term="Research brief"/>
+    <summary>The two systems protect the same thing in different ways. … In practice, in Dakar, the 2008 laws are widely understood as something stronger: as making an identifiable image the person’s own property, which no one may publish without consent and which can’t be signed away.</summary>
+  </entry>
+  <entry>
+    <title>The NO FAKES Act: background, players and the stall</title>
+    <link href="https://gretchenpfeil.com/essays/no-fakes-act.html"/>
+    <id>https://gretchenpfeil.com/essays/no-fakes-act.html</id>
+    <updated>2026-11-27T12:00:00Z</updated>
+    <published>2026-11-27T12:00:00Z</published>
+    <category term="Research brief"/>
+    <summary>The NO FAKES Act would create the first federal right over your own voice and likeness, enforced through a DMCA-style takedown system. After three Congresses it is closer than ever.</summary>
+  </entry>
+  <entry>
+    <title>AI video generation: industry and policy</title>
+    <link href="https://gretchenpfeil.com/essays/ai-video-generation-brief.html"/>
+    <id>https://gretchenpfeil.com/essays/ai-video-generation-brief.html</id>
+    <updated>2026-11-27T12:00:00Z</updated>
+    <published>2026-11-27T12:00:00Z</published>
+    <category term="Research brief"/>
+    <summary>AI video generation is a mature product category, led mostly by Chinese labs, with the US market defined as much by lawsuits as by models.</summary>
+  </entry>
+  <entry>
+    <title>What a collar can’t tell you</title>
+    <link href="https://gretchenpfeil.com/essays/what-a-collar-cant-tell-you.html"/>
+    <id>https://gretchenpfeil.com/essays/what-a-collar-cant-tell-you.html</id>
+    <updated>2026-11-20T12:00:00Z</updated>
+    <published>2026-11-20T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>The handler: working dogs, and reading a signal from a sense you don’t share. This week Harvard’s Berkman Klein Center put out a framework for holding AI agents accountable, built in parallel to a very old law about another much older technology of human agency: domestic dogs.</summary>
+  </entry>
+  <entry>
+    <title>What the trace doesn’t say</title>
+    <link href="https://gretchenpfeil.com/essays/what-the-trace-doesnt-say.html"/>
+    <id>https://gretchenpfeil.com/essays/what-the-trace-doesnt-say.html</id>
+    <updated>2026-11-03T12:00:00Z</updated>
+    <published>2026-11-03T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>The logs settled where the demand was. They couldn’t say what it was. That took observation. … An AI agent’s trace is an index in exactly this sense.</summary>
+  </entry>
+</feed>

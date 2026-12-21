@@ -4,6 +4,8 @@
 
 Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chicago) and product researcher. Her dissertation, "Sarax and Sutura: Alms and the Value of Discretion in Dakar, Senegal" (University of Chicago, 2020), is open access at https://doi.org/10.6082/uchicago.2194. Essays on this site are her own arguments; pages labeled "Research brief" are plain explainers.
 
+The full text of every essay and brief is in one file at https://gretchenpfeil.com/llms-full.txt. New pieces are announced in the Atom feed at https://gretchenpfeil.com/feed.xml.
+
 ## Essays
 
 - [No perspective, no values](https://gretchenpfeil.com/essays/no-perspective-no-values.html) (2026-12-20): Ask a New Yorker whether to take the A or the 1 and you will get an answer.
@@ -99,6 +101,16 @@ I’m a linguistic anthropologist and product researcher. I study how groups liv
 
 - [Project inquiry form](https://tally.so/r/EqXLkA): tell Gretchen what you're working on; the confirmation page offers a 30-minute intro call.
 - Email: gretchen@gretchenpfeil.com
+
+## Reading (https://gretchenpfeil.com/reading/)
+
+What Gretchen has read in full recently and thinks matters, newest first, with one line on why. "Industry documentation" is a company's own technical record; "Industry marketing" is a company making the case for its product.
+
+- [Request for Information Regarding Consumer-Facing Agentic AI](https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI) (Regulator; New York State Department of Financial Services, Dec 3, 2026 · responses due Feb 16, 2027; added 2026-12-20): A regulator noticing that the word “agent” promises a loyalty to the user that the software doesn’t supply, and asking who keeps the record of why an agent acted.
+- [Behavioral Trust and Runtime Accountability in an Agentic Financial Ecosystem](https://palqee.com/post/behavioral-trust-and-runtime-accountability-in-an-agentic-financial-ecosystem) (Industry marketing; Sabrina Palme, Palqee, Dec 15, 2026 · a vendor’s response to the DFS request; added 2026-12-20): Proposes licenses, suspensions and reinstatement for AI agents, and admits that fewer detected violations might only mean better hiding.
+- [Defending Authority When Artifacts No Longer Certify Expertise](https://arxiv.org/abs/2612.22768) (Preprint; Qing Xiao, Hancheng Cao and Arvind Karunakaran, arXiv, 2026; added 2026-12-19): Once plausible output is cheap, the work product stops saying whose expertise stands behind it, and engineers, designers and journalists are each rebuilding that evidence by hand.
+- [“TikTok Is One Long Conversation with the Universe”](https://ijoc.org/index.php/ijoc/article/view/23563) (Article; Sara Reinis, *International Journal of Communication*, 2025; added 2026-12-19): People reading the recommendation algorithm as the universe speaking to them: a platform’s commercial logic, supernaturalized.
+- [The Limits of Regulating AI Safety Through Liability and Insurance](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5411062) (Article; Daniel Schwarcz and Josephine Wolff, *Fordham Law Review*, 2026; added 2026-12-18): Twenty years of cyber insurance show insurers pricing firms by size and sector, not by how they behave, so insurance-based plans for AI safety leave the most dangerous risks unmeasured.
 
 ## License
 

@@ -169,3 +169,76 @@ html { scroll-behavior: smooth; }
 .quiet .essay__share a:hover, .quiet .essay__share button:hover { background: var(--ink); color: var(--paper); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .read-progress, .essay__share, .essay__toc { display: none; } }
+
+/* Reading page (/reading/, written by scripts/build-static.js from reading.js) */
+.quiet .reading { max-width: 44rem; margin: 2.6rem auto 0; }
+.quiet .reading h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 400; line-height: 1.05; }
+.quiet .reading__intro { margin: 0.7rem 0 2rem; font-size: 1.12rem; line-height: 1.5; color: var(--muted); }
+.quiet .reading ol { list-style: none; margin: 0; padding: 0; border-top: 4px solid var(--ink); }
+.quiet .reading li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.2rem 1.2rem; padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--hair); }
+.quiet .reading__date { margin: 0; padding-top: 0.35rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.quiet .reading__kind { display: block; margin-top: 0.35rem; }
+.quiet .reading h2 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.quiet .reading h2 a { text-decoration: none; }
+.quiet .reading h2 a:hover { text-decoration: underline; }
+.quiet .reading h2 a::after { content: " \2197"; font-weight: 400; font-size: 0.85em; }
+.quiet .reading__src { margin: 0.2rem 0 0.45rem; font-size: 0.92rem; color: var(--muted); }
+.quiet .reading__why { margin: 0; font-size: 1.08rem; line-height: 1.5; }
+.quiet .reading__key { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 1.4rem 0 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+.quiet .reading__key dt { padding-top: 0.15rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.quiet .reading__key dd { margin: 0; }
+@media (max-width: 40rem) {
+  .quiet .reading li { grid-template-columns: 1fr; }
+  .quiet .reading__date { padding-top: 0; }
+  .quiet .reading__kind { display: inline; margin: 0 0 0 0.6rem; }
+  .quiet .reading__key { grid-template-columns: 1fr; }
+  .quiet .reading__key dd { margin-bottom: 0.5rem; }
+}
+
+/* ===== Plain (Dec 21 2026) =====
+   The whole site in the front page's plain style: soft pinkish-grey paper, one serif
+   (Georgia), teal links, labels as ordinary small text, no graph paper, no black
+   frame. Overrides everything above; the old look is in archive/2026-12-plain-redesign/. */
+:root { --paper: #e8e2e2; --paper-band: #e8e2e2; --grid: transparent; --ink: #231f1e; --muted: #5d5452; --hair: #c3b8b8; --link: #0f5e6b; --serif: Georgia, "Times New Roman", serif; }
+[data-theme="dark"] { --paper: #1b1819; --paper-band: #1b1819; --grid: transparent; --ink: #ece6e6; --muted: #b3a9a9; --hair: #3e3739; --link: #9cc6cb; }
+html { background-color: var(--paper); }
+body.quiet { margin: 0; min-height: 100vh; padding: 0 1.5rem 2.5rem; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.1rem; line-height: 1.6; }
+@media (max-width: 40rem) { body.quiet { margin: 0; padding: 0 1.1rem 2rem; min-height: 100vh; } }
+body.quiet :is(h1, h2, h3, h4, p, li, dt, dd, figcaption, blockquote, button, input, select, span, a, div, nav, header, footer, label, small, strong, b, em, cite) { font-family: var(--serif); }
+.quiet a { color: var(--link); }
+.quiet h1 a, .quiet h2 a, .quiet h3 a, .quiet .home-nav__name { color: var(--ink); }
+
+/* Labels that were small monospace capitals: now ordinary small text. */
+.mono, .door__kicker, .strip__label, .right-now__label, .home-footer p,
+.quiet .essay__kicker, .quiet .essay__date, .quiet .essay__linkcard-kicker, .quiet .writing__heading,
+.quiet .card__kicker, .quiet .card__date, .about__label, .about__rows dt, .quiet .essay__toc-label,
+.quiet .essay__share-label, .quiet .reading__date, .quiet .reading__key dt, .site-header__name {
+  font-family: var(--serif) !important; text-transform: none !important; letter-spacing: normal !important; font-size: 0.95rem; font-weight: 400;
+}
+.quiet .writing__heading, .about__label { font-size: 1.1rem; font-weight: 700; color: var(--ink); border-top: 0; padding-top: 0; }
+
+/* Header: name, then a plain row of links. No band, no grid, no rule. */
+.home-nav { display: block; margin: 0 auto; padding: 2rem 0 0; max-width: 76rem; border: 0; background: none; background-image: none; }
+@media (max-width: 40rem) { .home-nav { margin: 0; padding: 1.4rem 0 0; } }
+.home-nav__name { display: inline-block; margin-bottom: 0.25rem; font-size: 1.05rem; font-weight: 700; }
+.home-nav ul { gap: 0.2rem 1.1rem; font-size: 1rem; }
+.home-nav a { text-decoration-thickness: 1px; }
+
+/* Footer: plain links and small print. */
+.home-footer { border-top: 0; margin-top: 3rem; padding-top: 0; color: var(--muted); font-size: 0.95rem; }
+.home-footer ul { gap: 0.3rem 1.1rem; }
+.home-footer p { color: var(--muted); }
+
+/* Cards and boxes lose their frames and shading. */
+.quiet .card, .quiet .essay__linkcard, .quiet .essay__share a, .quiet .essay__share button { border-radius: 0; box-shadow: none; }
+.quiet .essay__share a, .quiet .essay__share button { font-family: var(--serif); background: none; }
+.read-progress { background: var(--link); }
+
+/* Staring page (Dec 21 2026): pictures, newest first. Built from staring.js. */
+.quiet .staring { max-width: 60rem; }
+.staring__intro { margin: 0 0 2rem; }
+.staring__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.4rem; align-items: start; }
+.staring__grid figure { margin: 0; }
+.staring__grid img { display: block; width: 100%; height: auto; filter: none !important; }
+.staring__grid figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+.staring__credit { display: block; font-size: 0.85rem; }

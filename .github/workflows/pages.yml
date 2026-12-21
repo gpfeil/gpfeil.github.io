@@ -43,3 +43,27 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tell IndexNow (Bing and others) which pages changed, after the new version is live.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebuild (so sitemap.xml matches what was deployed)
+        run: node scripts/build-llms.js && node scripts/build-static.js
+      - name: Submit changed pages
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            node scripts/indexnow.js
+          else
+            git diff --name-only "$BEFORE" "${{ github.sha }}" | tr '\n' '\0' | xargs -0 -r node scripts/indexnow.js
+          fi

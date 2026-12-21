@@ -7,6 +7,10 @@
 //   wrapped-to-home     a click from any card to gretchenpfeil.com (also tagged ?ref=wrapped2026)
 (function () {
   "use strict";
+  // The lists as plain HTML (written by scripts/build-static.js for search engines,
+  // agents and visitors without JavaScript) give way to the cards.
+  var plain = document.getElementById("static-list");
+  if (plain) plain.parentNode.removeChild(plain);
   var W = window.WRAPPED, Q = {};
   W.quotes.forEach(function (q) { Q[q.n] = q; });
   var HOME = "https://gretchenpfeil.com/?ref=wrapped2026";

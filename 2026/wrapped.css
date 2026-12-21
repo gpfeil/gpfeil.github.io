@@ -177,3 +177,18 @@ noscript p { color: var(--cream); padding: 24px; font-size: 18px; }
 }
 .your-link { margin: 10px 0 0; text-align: center; font-size: 14px; font-weight: 600; }
 .your-link a { text-decoration-thickness: 2px; text-decoration-color: var(--pink); }
+
+/* The lists as plain HTML (#static-list, written by scripts/build-static.js): shown only
+   when JavaScript is off; with JavaScript, wrapped.js removes them and draws the cards. */
+.static-list { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--cream); line-height: 1.5; }
+.static-list h2 { font-family: var(--display); font-size: 1.9rem; margin: 2.2rem 0 0.8rem; }
+.static-list ol { padding-left: 1.4rem; }
+.static-list li { margin: 0 0 1.4rem; }
+.static-list blockquote { margin: 0 0 0.3rem; font-family: var(--display); font-size: 1.25rem; line-height: 1.3; }
+.static-list blockquote p { margin: 0; }
+.static-list p { margin: 0 0 0.6rem; }
+@media (scripting: enabled) { .static-list { display: none; } }
+@media (scripting: none) {
+  body { overflow: auto; display: block; height: auto; }
+  .frame, .desk-nav { display: none; }
+}
