@@ -20,6 +20,8 @@
 //   added     date the tile was first made (YYYY-MM-DD), shown at the bottom
 //   dateLabel optional wording to show instead of that date (e.g. "Mid-August 2026")
 //   hidden    true to keep a tile in the file without showing it
+//   pinned    a short label (e.g. "Skill") to keep this tile at the front of the
+//             landing page's "New" line, whatever is newer
 //   section   which page shows it: "writing" (essays and briefs, left column),
 //             "notes" (the feed on the right of the writing page, newest first),
 //             "about" (the about page). Notes need an `added` date to sort.
@@ -310,6 +312,7 @@ window.SITE = {
     {
       section: "notes",
       added: "2026-12-08",
+      pinned: "Skill",
       title: "A skill for a hard diagnosis",
       text: [
         "I’m learning to make skills for Claude. Here’s one I worked up when a friend was diagnosed with a fairly rare disease. Help yourself.",

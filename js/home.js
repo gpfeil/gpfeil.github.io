@@ -1,72 +1,91 @@
-// Fills the landing page's "Writing" door with the three newest essays from
-// tiles.js, so it stays current. The HTML already lists three as a fallback.
+// Landing page. Two parts, both built from tiles.js (window.SITE):
+//
+// 1. The lead essay. scripts/build-static.js writes the newest essay into the
+//    page (between <!-- lead:start --> and <!-- lead:end -->) so it works with no
+//    JavaScript. In the browser this script swaps in the essay most read this
+//    month that this visitor hasn't read yet:
+//      - counts come from GoatCounter's public counter (Settings: "Allow adding
+//        visitor counts on your website" must be on; if it is off, the newest
+//        essay stays), cached in this browser for six hours;
+//      - essays this visitor has read are remembered in this browser only
+//        (localStorage "read-essays", written by js/read.js on essay pages).
+// 2. The "New" line (three newest pieces of any kind) is written by
+//    build-static.js only; nothing to do here.
+//
+// window.HOME.lead() is shared with build-static.js so both draw the same HTML.
 (function () {
-  var tiles = (window.SITE && window.SITE.tiles) || [];
-  var list = document.getElementById("latest");
-  if (!list) return;
-  var essays = tiles.filter(function (t) {
-    return !t.hidden && t.url && /^essays\//.test(t.url) && t.kicker === "Essay" && t.added;
-  }).sort(function (a, b) { return b.added.localeCompare(a.added); }).slice(0, 3);
-  if (!essays.length) return;
   function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
-  list.innerHTML = essays.map(function (t) {
-    var d = new Date(t.added + "T12:00:00");
-    var label = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    return '<li><a href="' + esc(t.url) + '">' + t.title + '</a> <time datetime="' + esc(t.added) + '">' + esc(label) + '</time></li>';
-  }).join("");
-})();
-
-// "Right now": the newest note from tiles.js, and the three most-read pieces
-// this month from GoatCounter's public counter (Settings: "Allow adding
-// visitor counts on your website" must be on; if it is off, the box stays hidden).
-(function () {
-  var tiles = (window.SITE && window.SITE.tiles) || [];
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-    });
+  // The opening of an essay in her words: the first paragraph of its tile,
+  // italics kept, other markup dropped, cut at a sentence after ~320 characters.
+  function hook(t) {
+    var h = String((t.text && t.text[0]) || "")
+      .replace(/<(\/?)(em|i|cite)>/gi, "\u0001$1$2\u0002")
+      .replace(/<[^>]+>/g, "")
+      .replace(/\u0001/g, "<").replace(/\u0002/g, ">");
+    if (h.replace(/<[^>]+>/g, "").length > 320) {
+      var parts = h.match(/[^.!?…]+[.!?…]+["”’)]*\s*/g) || [h], out = "";
+      for (var i = 0; i < parts.length; i++) {
+        if (out && (out + parts[i]).replace(/<[^>]+>/g, "").length > 320) break;
+        out += parts[i];
+      }
+      h = out.trim();
+    }
+    return h;
   }
-  function strip(html) { var d = document.createElement("div"); d.innerHTML = html || ""; return d.textContent || ""; }
-
-  // Newest note
-  var notes = tiles.filter(function (t) { return !t.hidden && t.section === "notes" && t.added; })
-    .sort(function (a, b) { return b.added.localeCompare(a.added); });
-  var box = document.getElementById("newest-note");
-  if (box && notes.length) {
-    var n = notes[0];
-    var body = (n.text && n.text[0]) || (n.quote && [].concat(n.quote.text).join(" ")) || n.verse || "";
-    body = strip(body); if (body.length > 220) body = body.slice(0, 217).replace(/\s+\S*$/, "") + "…";
-    var title = n.title ? strip(n.title) : "";
-    box.querySelector(".right-now__label").textContent = "Newest note · " +
-      new Date(n.added + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    box.querySelector(".right-now__note").innerHTML =
-      (title ? '<p class="right-now__title">' + (n.url ? '<a href="' + esc(n.url) + '">' + esc(title) + '</a>' : esc(title)) + '</p>' : '') +
-      (body ? '<p>' + esc(body) + '</p>' : '');
-    box.hidden = false;
+  function lead(t, label) {
+    var pos = t.imagePosition ? ' style="object-position:' + esc(t.imagePosition) + '"' : "";
+    return '<a class="lead__img" href="' + esc(t.url) + '" tabindex="-1" aria-hidden="true">' +
+      '<img src="' + esc(t.image) + '" alt="' + esc(t.imageAlt || "") + '"' + pos + '></a>' +
+      '<div class="lead__text"><p class="k">' + esc(label) + '</p>' +
+      '<h2><a href="' + esc(t.url) + '">' + t.title + '</a></h2>' +
+      '<p class="lead__hook">' + hook(t) + '</p>' +
+      '<a class="more" href="' + esc(t.url) + '">Read the essay →</a></div>';
   }
+  function essays(tiles) {
+    return tiles.filter(function (t) {
+      return !t.hidden && t.kicker === "Essay" && t.image && t.url && /^essays\//.test(t.url) && t.added;
+    }).sort(function (a, b) { return b.added.localeCompare(a.added); });
+  }
+  window.HOME = { lead: lead, hook: hook, essays: essays };
 
-  // Most read this month
-  var list = document.getElementById("most-read");
-  var pieces = tiles.filter(function (t) { return !t.hidden && t.url && /^essays\//.test(t.url); });
-  if (!list || !pieces.length || !window.fetch) return;
-  Promise.all(pieces.map(function (t) {
-    var path = "/" + t.url;
-    return fetch("https://gpfeil.goatcounter.com/counter/" + encodeURIComponent(path) + ".json?start=month")
+  var box = typeof document !== "undefined" && document.getElementById && document.getElementById("lead");
+  if (!box || !window.fetch) return;
+  var list = essays((window.SITE && window.SITE.tiles) || []);
+  if (!list.length) return;
+
+  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var read = get("read-essays") || [];
+  var unread = list.filter(function (t) { return read.indexOf("/" + t.url) < 0; });
+  if (!unread.length) return; // read them all: leave the newest
+
+  function show(t, label) {
+    box.innerHTML = lead(t, label);
+    box.setAttribute("data-lead", t.url);
+  }
+  // Until counts arrive, the newest unread essay (often the one already shown).
+  if (unread[0] !== list[0]) show(unread[0], "New to you");
+
+  function pick(counts) {
+    var ranked = unread.filter(function (t) { return counts[t.url] > 0; })
+      .sort(function (a, b) { return counts[b.url] - counts[a.url]; });
+    if (ranked.length) show(ranked[0], "Most read this month");
+  }
+  var cache = get("home-counts");
+  if (cache && cache.t && Date.now() - cache.t < 6 * 3600 * 1000 && cache.counts) return pick(cache.counts);
+  Promise.all(list.map(function (t) {
+    return fetch("https://gpfeil.goatcounter.com/counter/" + encodeURIComponent("/" + t.url) + ".json?start=month")
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { return { t: t, n: j ? parseInt(String(j.count).replace(/[^0-9]/g, ""), 10) || 0 : 0 }; })
-      .catch(function () { return { t: t, n: 0 }; });
+      .then(function (j) { return [t.url, j ? parseInt(String(j.count).replace(/[^0-9]/g, ""), 10) || 0 : 0]; })
+      .catch(function () { return [t.url, 0]; });
   })).then(function (rows) {
-    rows = rows.filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
-    if (!rows.length) return;
-    var top = rows[0].n;
-    list.querySelector("ol").innerHTML = rows.map(function (r) {
-      var w = Math.max(12, Math.round(100 * r.n / top));
-      return '<li><a href="' + esc(r.t.url) + '">' + r.t.title + '</a><span class="right-now__bar" style="width:' + w + '%" aria-hidden="true"></span></li>';
-    }).join("");
-    list.hidden = false;
+    var counts = {};
+    rows.forEach(function (r) { counts[r[0]] = r[1]; });
+    set("home-counts", { t: Date.now(), counts: counts });
+    pick(counts);
   });
 })();

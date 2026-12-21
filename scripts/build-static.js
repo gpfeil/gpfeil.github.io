@@ -9,6 +9,7 @@
 //    <!-- ld:start --> and <!-- ld:end --> in <head> (added if missing), and the
 //    reading aids: progress line, "In this essay" contents list, share row.
 // 3. sitemap.xml: every page, with the essay dates as lastmod.
+// 4. index.html: the lead essay and the "New" line (see section 4 below).
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -107,6 +108,7 @@ function readingAids(h, rel, url) {
   if (at > 0) h = h.slice(0, at) + share + h.slice(at);
 
   // 4. share script, loaded with the same cache tag as track.js
+  if (!/js\/read\.js/.test(h)) h = h.replace(/(<script src="\.\.\/js\/track\.js(\?v=[^"]*)?"><\/script>)/, '<script src="../js/read.js$2"></script>\n$1');
   if (!/js\/share\.js/.test(h)) h = h.replace(/(<script src="\.\.\/js\/track\.js(\?v=[^"]*)?"><\/script>)/, '<script src="../js/share.js$2"></script>\n$1');
   return { h, heads: heads.length };
 }
@@ -144,6 +146,34 @@ for (const f of essays) {
   else h = h.replace("</head>", block + "\n</head>");
   write(rel, h);
   if (!/<meta name="robots" content="noindex">/i.test(h)) pages.push({ url, date }); // unlisted pages stay out of the sitemap
+}
+
+// 4. Landing page: the lead essay (newest; js/home.js swaps in the most-read unread
+//    one in the browser) and the "New" line, so both are in the HTML for crawlers and
+//    for visitors without JavaScript. The New line starts with any tile marked
+//    pinned: "<label>" in tiles.js (always shown, with that label), then the three
+//    newest pieces of any kind that have a page.
+{
+  vm.runInNewContext(read("js/home.js"), sandbox);
+  const H = sandbox.window.HOME;
+  let idx = read("index.html");
+  const es = H.essays(site.tiles);
+  if (es.length) idx = idx.replace(/<!-- lead:start -->[\s\S]*?<!-- lead:end -->/, "<!-- lead:start -->" + H.lead(es[0], "Latest essay") + "<!-- lead:end -->");
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const href = (t) => t.url || ((String((t.text || []).join(" ")).match(/href="([^"]+)"/) || [])[1]) || "";
+  const date = (t) => { const p = (t.added || "").split("-"); return p.length === 3 ? MON[+p[1] - 1] + " " + (+p[2]) : ""; };
+  const kind = (t) => t.section === "notes" ? "Note" : (t.kicker || "Essay");
+  const pinned = site.tiles.filter((t) => !t.hidden && t.pinned && t.title && href(t));
+  const seen = new Set(pinned.map(href));
+  const fresh = site.tiles.filter((t) => !t.hidden && !t.pinned && t.added && t.url && t.title && (t.section === "notes" || t.section === "writing"))
+    .sort((a, b) => b.added.localeCompare(a.added))
+    .filter((t) => (seen.has(t.url) ? false : seen.add(t.url)))
+    .slice(0, 3);
+  const li = (t, meta, cls) => '<li' + (cls ? ' class="' + cls + '"' : "") + '><a href="' + href(t) + '">' + t.title + '</a> <span class="new__meta">' + meta + "</span></li>";
+  const items = pinned.map((t) => li(t, typeof t.pinned === "string" ? t.pinned : kind(t), "new__pinned"))
+    .concat(fresh.map((t) => li(t, kind(t) + " · " + date(t))));
+  idx = idx.replace(/<!-- new:start -->[\s\S]*?<!-- new:end -->/, "<!-- new:start -->" + items.join("") + "<!-- new:end -->");
+  write("index.html", idx);
 }
 
 // 3. sitemap.xml
