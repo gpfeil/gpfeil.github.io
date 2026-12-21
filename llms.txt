@@ -28,7 +28,7 @@ Gretchen Pfeil, Ph.D., is a linguistic anthropologist (Ph.D., University of Chic
 
 ## Notes (https://gretchenpfeil.com/writing/)
 
-- **The Charter of the AI Forest, three ways** (Essay series): Harvard’s Berkman Klein Center proposes governing AI agents through the legal history of dogs. These three essays take the analogy more seriously than its authors do, each from a different place around the dog: the handler who reads it, the people who feed it, and the body that owns it.
+- **The Charter of the AI Forest, three ways** (Essay series): Harvard’s [Berkman Klein Center](https://cyber.harvard.edu/) [proposes](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7617158) governing AI agents through the legal history of dogs.
 - [What the press heard](https://gretchenpfeil.com/2026/): Every December, the year comes back to us as a list: songs played, miles run, words searched. Spotify Wrapped made that into a genre, the year reflected back as a set of countable habits, bright enough to share.
 - **Not wet**: Nobody asks the model of the Bay whether it likes being wet. A chatbot gets asked whether it understands, though, because it answers in the very stuff it models. [An LLM is a model of language →](https://gretchenpfeil.com/essays/an-llm-is-a-model-of-language.html)
 - [Linguistic anthropology for AI: a bibliography and syllabus builder](https://docs.google.com/spreadsheets/d/1hrVsXGKTA6AF7Y6Vpp0vytlFMj_wCzbRhZrh1ojWGik/edit) (Bibliography): About 120 works, from Hymes, Silverstein and Irvine & Gal to the 2026 *Journal of Linguistic Anthropology* and *JRAI* collections on language machines, sorted into nine units (language ideology, meaning, performativity, indexicality, interaction, corpora, multilingualism, ethnographies of AI, …

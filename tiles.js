@@ -65,7 +65,7 @@ window.SITE = {
       kicker: "Essay series",
       title: "The Charter of the AI Forest, three ways",
       text: [
-        "Harvard’s Berkman Klein Center proposes governing AI agents through the legal history of dogs. These three essays take the analogy more seriously than its authors do, each from a different place around the dog: the handler who reads it, the people who feed it, and the body that owns it. Read together, they argue that the Charter’s categories sort keepers, not animals."
+        "Harvard’s <a href=\"https://cyber.harvard.edu/\">Berkman Klein Center</a> <a href=\"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7617158\">proposes</a> governing AI agents through the legal history of dogs. These three essays take the analogy more seriously than its authors do, each from a different place around the dog: the handler who reads it, the people who feed it, and the body that owns it. Read together, they argue that the Charter’s categories sort keepers, not animals."
       ],
       list: [
         { label: "What a collar can’t tell you", url: "essays/what-a-collar-cant-tell-you.html", note: "— the handler: working dogs, and reading a signal from a sense you don’t share." },
