@@ -126,6 +126,19 @@ window.SITE = {
     },
     {
       section: "writing",
+      added: "2026-12-24",
+      kicker: "Essay",
+      title: "Good dogs, bad dogs",
+      image: "images/cash-and-chase.jpg",
+      imageAlt: "Two pit mixes in black coats, on leashes, walking a narrow path through deep snow.",
+      imagePosition: "50% 70%",
+      url: "essays/good-dogs-bad-dogs.html",
+      text: [
+        "My dog Cash is a pit mix I adopted as an adult from New York City’s shelter, with a history from before me that I have never been told. He is also, as dogs tend to be, the most attentive reader of my household that I know."
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-12-12",
       kicker: "Essay",
       title: "An LLM is a model of language",

@@ -8,6 +8,7 @@ The full text of every essay and brief is in one file at https://gretchenpfeil.c
 
 ## Essays
 
+- [Good dogs, bad dogs](https://gretchenpfeil.com/essays/good-dogs-bad-dogs.html) (2026-12-24): Models, like dogs, learn from all of our conduct, not only from the rewards we mean to give.
 - [No perspective, no values](https://gretchenpfeil.com/essays/no-perspective-no-values.html) (2026-12-20): Ask a New Yorker whether to take the A or the 1 and you will get an answer.
 - [The poison oracle, or Pangram](https://gretchenpfeil.com/essays/the-poison-oracle.html) (2026-12-20): A Zande man’s child falls sick, and he does not ask why. He asks who.
 - [Friends of friends means no more “internet friends”](https://gretchenpfeil.com/essays/friends-of-friends-means-no-more-internet-friends.html) (2026-12-17): A riff on xkcd’s “Internet Friends”: the web of trust keeps the bots out, and the strangers too.

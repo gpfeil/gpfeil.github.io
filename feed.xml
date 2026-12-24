@@ -5,9 +5,18 @@
   <link href="https://gretchenpfeil.com/"/>
   <link rel="self" href="https://gretchenpfeil.com/feed.xml"/>
   <id>https://gretchenpfeil.com/</id>
-  <updated>2026-12-20T12:00:00Z</updated>
+  <updated>2026-12-24T12:00:00Z</updated>
   <author><name>Gretchen Pfeil</name><uri>https://gretchenpfeil.com/</uri></author>
   <rights>Text © Gretchen Pfeil, CC BY-NC-ND 4.0</rights>
+  <entry>
+    <title>Good dogs, bad dogs</title>
+    <link href="https://gretchenpfeil.com/essays/good-dogs-bad-dogs.html"/>
+    <id>https://gretchenpfeil.com/essays/good-dogs-bad-dogs.html</id>
+    <updated>2026-12-24T12:00:00Z</updated>
+    <published>2026-12-24T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>My dog Cash is a pit mix I adopted as an adult from New York City’s shelter, with a history from before me that I have never been told. He is also, as dogs tend to be, the most attentive reader of my household that I know.</summary>
+  </entry>
   <entry>
     <title>The poison oracle, or Pangram</title>
     <link href="https://gretchenpfeil.com/essays/the-poison-oracle.html"/>
