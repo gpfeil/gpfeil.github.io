@@ -129,9 +129,9 @@ window.SITE = {
       added: "2026-12-24",
       kicker: "Essay",
       title: "Good dogs, bad dogs",
-      image: "images/cash-and-chase.jpg",
-      imageAlt: "Two pit mixes in black coats, on leashes, walking a narrow path through deep snow.",
-      imagePosition: "50% 70%",
+      image: "images/cash-and-chase-sweaters.jpg",
+      imageAlt: "Cash, a tan pit mix, in front, and Chase, a white one with a dark ear, behind him, both in gray sweaters, on leashes on a city sidewalk at night, blurred by motion. The shadow of the person holding the leashes falls across the pavement.",
+      imagePosition: "50% 28%",
       url: "essays/good-dogs-bad-dogs.html",
       text: [
         "My dog Cash is a pit mix I adopted as an adult from New York City’s shelter, with a history from before me that I have never been told. He is also, as dogs tend to be, the most attentive reader of my household that I know."
