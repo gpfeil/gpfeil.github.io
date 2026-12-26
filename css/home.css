@@ -28,3 +28,6 @@
 /* Staring strip: three small thumbnails from staring.js. */
 .plain .staring-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0.6rem 0 0.6rem; }
 .plain .staring-strip img { aspect-ratio: 1; object-fit: cover; filter: none !important; }
+/* A video in the strip gets a small play mark. */
+.plain .staring-strip a { position: relative; display: block; }
+.plain .staring-strip a.is-video::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-40%, -50%); border-style: solid; border-width: 0.9rem 0 0.9rem 1.5rem; border-color: transparent transparent transparent rgba(255,255,255,0.92); filter: drop-shadow(0 0 3px rgba(0,0,0,0.5)); }

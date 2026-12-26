@@ -11,6 +11,8 @@
 //   caption  a few words, in Gretchen's voice (optional)
 //   url      where it leads, e.g. the artwork's museum page (optional)
 //   credit   artist, title, place, date, for work that isn't hers (optional)
+//   video    a YouTube video id (the part after v=); shown as a player on /staring/
+//            and as its YouTube thumbnail on the front page. No image file needed.
 //   mine     true for her own photos
 //   position CSS object-position for the thumbnail crop, e.g. "50% 75%" (optional)
 window.STARING = {
@@ -36,6 +38,14 @@ window.STARING = {
       alt: "A printed page reading “Everything not saved will be lost.” — Nintendo “Quit Screen” message",
       caption: "Quit screen, February 21, 2024.",
       mine: true
+    },
+    {
+      added: "2026-12-26",
+      video: "jpd_sxqFNng",
+      alt: "A common octopus squeezing its whole body through a hole much smaller than itself.",
+      caption: "An octopus fitting through a hole much smaller than its body.",
+      url: "https://www.earth.com/animals/researchers-discover-the-clever-tactics-octopuses-use-to-fit-through-holes-much-smaller-than-their-bodies/",
+      credit: "Video: Earth.com, “Common octopus squeezes through tiny hole – Part 2.” From research by Wenci Xin and colleagues in the <cite>Journal of Experimental Biology</cite>."
     }
   ]
 };

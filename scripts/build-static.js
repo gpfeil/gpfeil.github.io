@@ -326,25 +326,31 @@ for (const f of essays) {
 //    <!-- staring:start --> and <!-- staring:end -->, plus its JSON-LD, and the three
 //    newest as small thumbnails on the front page (<!-- staring-strip:start/end -->).
 {
-  const missing = staringItems.filter((s) => !s.image || !fs.existsSync(path.join(ROOT, s.image)));
+  const missing = staringItems.filter((s) => !s.video && (!s.image || !fs.existsSync(path.join(ROOT, s.image))));
   if (missing.length) throw new Error("staring.js: image file not found for " + missing.map((s) => s.image || s.added).join(", "));
   const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const when = (d) => { const p = d.split("-"); return MON[+p[1] - 1] + " " + (+p[2]) + ", " + p[0]; };
-  const img = (s, lazy) => '<img src="' + s.image + '" alt="' + escAttr(s.alt || "") + '"' + (s.position ? ' style="object-position:' + escAttr(s.position) + '"' : "") + (lazy ? ' loading="lazy"' : "") + ">";
+  const vid = (s) => String(s.video).replace(/[^A-Za-z0-9_-]/g, "");
+  const thumb = (s) => s.image || "https://i.ytimg.com/vi/" + vid(s) + "/hqdefault.jpg";
+  const slug = (s) => s.added + "-" + (s.video ? "video-" + vid(s) : path.basename(s.image).replace(/\.[a-z0-9]+$/i, ""));
+  const img = (s, lazy) => '<img src="' + thumb(s) + '" alt="' + escAttr(s.alt || "") + '"' + (s.position ? ' style="object-position:' + escAttr(s.position) + '"' : "") + (lazy ? ' loading="lazy"' : "") + ">";
   const fig = (s, i) => {
-    const pic = s.url ? '<a href="' + escAttr(s.url) + '">' + img(s, i > 3) + "</a>" : img(s, i > 3);
-    const cap = [s.caption, s.credit ? '<span class="staring__credit">' + s.credit + "</span>" : ""].filter(Boolean).join(" ");
-    return '<figure id="' + s.added + "-" + path.basename(s.image).replace(/\.[a-z0-9]+$/i, "") + '">' + pic + (cap ? "<figcaption>" + cap + "</figcaption>" : "") + "</figure>";
+    const pic = s.video
+      ? '<div class="staring__video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid(s) + '" title="' + escAttr(s.alt || s.caption || "Video") + '" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+      : (s.url ? '<a href="' + escAttr(s.url) + '">' + img(s, i > 3) + "</a>" : img(s, i > 3));
+    const capText = s.video && s.url && s.caption ? '<a href="' + escAttr(s.url) + '">' + s.caption + "</a>" : s.caption;
+    const cap = [capText, s.credit ? '<span class="staring__credit">' + s.credit + "</span>" : ""].filter(Boolean).join(" ");
+    return '<figure id="' + slug(s) + '">' + pic + (cap ? "<figcaption>" + cap + "</figcaption>" : "") + "</figure>";
   };
   let h = read("staring/index.html");
   h = h.replace(/<!-- staring:start -->[\s\S]*?<!-- staring:end -->/, '<!-- staring:start --><div class="staring__grid">' + staringItems.map(fig).join("") + "</div><!-- staring:end -->");
   const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "staring/", name: "Staring · Gretchen Pfeil",
     description: "Pictures Gretchen Pfeil has been looking at: art, pretty things and her own photos.", author: { "@id": BASE + "#person" }, inLanguage: "en",
-    mainEntity: { "@type": "ItemList", itemListElement: staringItems.map((s, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "ImageObject", contentUrl: BASE + s.image, caption: text(s.caption || s.alt || ""), ...(s.mine ? { creator: { "@id": BASE + "#person" } } : {}) } })) } };
+    mainEntity: { "@type": "ItemList", itemListElement: staringItems.map((s, i) => ({ "@type": "ListItem", position: i + 1, item: s.video ? { "@type": "VideoObject", name: text(s.caption || s.alt || ""), uploadDate: s.added, embedUrl: "https://www.youtube-nocookie.com/embed/" + vid(s), thumbnailUrl: thumb(s), url: s.url || undefined, description: text(s.alt || "") } : { "@type": "ImageObject", contentUrl: BASE + s.image, caption: text(s.caption || s.alt || ""), ...(s.mine ? { creator: { "@id": BASE + "#person" } } : {}) } })) } };
   h = h.replace(/<!-- ld:start -->[\s\S]*?<!-- ld:end -->/, "<!-- ld:start --><script type=\"application/ld+json\">" + JSON.stringify(ld) + "</script><!-- ld:end -->");
   write("staring/index.html", h);
   let idx = read("index.html");
-  const strip = staringItems.slice(0, 3).map((s) => '<a href="staring/#' + s.added + "-" + path.basename(s.image).replace(/\.[a-z0-9]+$/i, "") + '">' + img(s, true) + "</a>").join("");
+  const strip = staringItems.slice(0, 3).map((s) => '<a href="staring/#' + slug(s) + '"' + (s.video ? ' class="is-video"' : "") + ">" + img(s, true) + "</a>").join("");
   idx = idx.replace(/<!-- staring-strip:start -->[\s\S]*?<!-- staring-strip:end -->/, "<!-- staring-strip:start -->" + strip + "<!-- staring-strip:end -->");
   write("index.html", idx);
 }
