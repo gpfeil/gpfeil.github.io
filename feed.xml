@@ -5,9 +5,18 @@
   <link href="https://gretchenpfeil.com/"/>
   <link rel="self" href="https://gretchenpfeil.com/feed.xml"/>
   <id>https://gretchenpfeil.com/</id>
-  <updated>2026-12-24T12:00:00Z</updated>
+  <updated>2026-12-25T12:00:00Z</updated>
   <author><name>Gretchen Pfeil</name><uri>https://gretchenpfeil.com/</uri></author>
   <rights>Text © Gretchen Pfeil, CC BY-NC-ND 4.0</rights>
+  <entry>
+    <title>You Need a Crew in the Loop</title>
+    <link href="https://gretchenpfeil.com/essays/you-need-a-crew-in-the-loop.html"/>
+    <id>https://gretchenpfeil.com/essays/you-need-a-crew-in-the-loop.html</id>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <published>2026-12-25T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>In late 2023, AI chatbots kept telling people to install a software package called huggingface-cli. It’s a good name. It sounds exactly like something that should exist. It did not exist.</summary>
+  </entry>
   <entry>
     <title>Good dogs, bad dogs</title>
     <link href="https://gretchenpfeil.com/essays/good-dogs-bad-dogs.html"/>

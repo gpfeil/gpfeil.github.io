@@ -126,6 +126,16 @@ window.SITE = {
     },
     {
       section: "writing",
+      added: "2026-12-25",
+      kicker: "Essay",
+      title: "You Need a Crew in the Loop",
+      url: "essays/you-need-a-crew-in-the-loop.html",
+      text: [
+        "In late 2023, AI chatbots kept telling people to install a software package called huggingface-cli. It’s a good name. It sounds exactly like something that should exist. It did not exist."
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-12-24",
       kicker: "Essay",
       title: "Good dogs, bad dogs",

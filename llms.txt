@@ -8,6 +8,7 @@ The full text of every essay and brief is in one file at https://gretchenpfeil.c
 
 ## Essays
 
+- [You Need a Crew in the Loop](https://gretchenpfeil.com/essays/you-need-a-crew-in-the-loop.html) (2026-12-25): What my favorite paper in the philosophy of language tells me about trust in enterprise LLMs
 - [Good dogs, bad dogs](https://gretchenpfeil.com/essays/good-dogs-bad-dogs.html) (2026-12-24): Models, like dogs, learn from all of our conduct, not only from the rewards we mean to give.
 - [No perspective, no values](https://gretchenpfeil.com/essays/no-perspective-no-values.html) (2026-12-20): Ask a New Yorker whether to take the A or the 1 and you will get an answer.
 - [The poison oracle, or Pangram](https://gretchenpfeil.com/essays/the-poison-oracle.html) (2026-12-20): A Zande man’s child falls sick, and he does not ask why. He asks who.
