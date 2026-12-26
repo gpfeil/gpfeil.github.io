@@ -129,6 +129,9 @@ window.SITE = {
       added: "2026-12-25",
       kicker: "Essay",
       title: "You Need a Crew in the Loop",
+      image: "images/grosser-kurfurst-crew.jpg",
+      imageAlt: "About twenty of the ship’s crew posed on the deck of a steamship in caps and bulky block life jackets, some standing, some seated or kneeling. One man rests an arm by a life ring that reads “Grosser Kurfürst, Bremen.” Ventilation funnels rise behind them, and “CREW” is handwritten in the top right corner.",
+      imagePosition: "50% 75%",
       url: "essays/you-need-a-crew-in-the-loop.html",
       text: [
         "In late 2023, AI chatbots kept telling people to install a software package called huggingface-cli. It’s a good name. It sounds exactly like something that should exist. It did not exist."
