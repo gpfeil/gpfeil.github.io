@@ -48,7 +48,7 @@
   }
   function essays(tiles) {
     return tiles.filter(function (t) {
-      return !t.hidden && t.kicker === "Essay" && t.image && t.url && /^essays\//.test(t.url) && t.added;
+      return !t.hidden && t.kicker === "Essay" && t.url && /^essays\//.test(t.url) && t.added;
     }).sort(function (a, b) { return b.added.localeCompare(a.added); });
   }
   window.HOME = { lead: lead, hook: hook, essays: essays };

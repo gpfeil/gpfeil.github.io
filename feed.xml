@@ -5,9 +5,18 @@
   <link href="https://gretchenpfeil.com/"/>
   <link rel="self" href="https://gretchenpfeil.com/feed.xml"/>
   <id>https://gretchenpfeil.com/</id>
-  <updated>2026-12-25T12:00:00Z</updated>
+  <updated>2026-12-26T12:00:00Z</updated>
   <author><name>Gretchen Pfeil</name><uri>https://gretchenpfeil.com/</uri></author>
   <rights>Text © Gretchen Pfeil, CC BY-NC-ND 4.0</rights>
+  <entry>
+    <title>Denial of service: what’s worse than a flood?</title>
+    <link href="https://gretchenpfeil.com/essays/denial-of-service.html"/>
+    <id>https://gretchenpfeil.com/essays/denial-of-service.html</id>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <published>2026-12-26T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>Right now bots and agent requests are gumming up authoritative sources (scientific journals and government websites, for a start). Soon agentic AI will clog up the courts. And that’s a best-case scenario.</summary>
+  </entry>
   <entry>
     <title>You Need a Crew in the Loop</title>
     <link href="https://gretchenpfeil.com/essays/you-need-a-crew-in-the-loop.html"/>

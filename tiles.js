@@ -126,6 +126,19 @@ window.SITE = {
     },
     {
       section: "writing",
+      added: "2026-12-26",
+      kicker: "Essay",
+      title: "Denial of service: what’s worse than a flood?",
+      image: "images/lawrenceburg-flood-1884.jpg",
+      imageAlt: "Photograph from above of a town deep in floodwater. At right, city hall, a long brick building with a white bell tower, stands in water, its reflection below it. A white brick building and half-submerged roofs are in the middle, with wreckage floating between them, and a row of storefronts runs back toward the river. Printed underneath: “The Great Flood of 1884, at Lawrenceburg, Ind.”",
+      imagePosition: "50% 45%",
+      url: "essays/denial-of-service.html",
+      text: [
+        "Right now bots and agent requests are gumming up authoritative sources (scientific journals and government websites, for a start). Soon agentic AI will clog up the courts. And that’s a best-case scenario."
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-12-25",
       kicker: "Essay",
       title: "You Need a Crew in the Loop",
