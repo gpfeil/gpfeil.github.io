@@ -5,9 +5,18 @@
   <link href="https://gretchenpfeil.com/"/>
   <link rel="self" href="https://gretchenpfeil.com/feed.xml"/>
   <id>https://gretchenpfeil.com/</id>
-  <updated>2026-12-26T12:00:00Z</updated>
+  <updated>2026-12-29T12:00:00Z</updated>
   <author><name>Gretchen Pfeil</name><uri>https://gretchenpfeil.com/</uri></author>
   <rights>Text © Gretchen Pfeil, CC BY-NC-ND 4.0</rights>
+  <entry>
+    <title>Structural Friction/Structural Cardboard</title>
+    <link href="https://gretchenpfeil.com/essays/structural-friction-structural-cardboard.html"/>
+    <id>https://gretchenpfeil.com/essays/structural-friction-structural-cardboard.html</id>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <published>2026-12-29T12:00:00Z</published>
+    <category term="Essay"/>
+    <summary>Working as an anthropologist in industry, so much of my job has been identifying “pain points” and “friction” so that users of technology can have a “seamless experience.”</summary>
+  </entry>
   <entry>
     <title>Denial of service: what’s worse than a flood?</title>
     <link href="https://gretchenpfeil.com/essays/denial-of-service.html"/>

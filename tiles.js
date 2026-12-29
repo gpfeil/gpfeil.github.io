@@ -126,6 +126,19 @@ window.SITE = {
     },
     {
       section: "writing",
+      added: "2026-12-29",
+      kicker: "Essay",
+      title: "Structural Friction/Structural Cardboard",
+      image: "images/house-of-cards-kitchen-table.jpg",
+      imageAlt: "A house of cards nine stories tall on a wooden kitchen table beside a window, built on a layer of white paper towels. Potted plants stand on the windowsill, a microwave with its door open is behind, and spare cards are scattered on the bare wood.",
+      imagePosition: "50% 60%",
+      url: "essays/structural-friction-structural-cardboard.html",
+      text: [
+        "Working as an anthropologist in industry, so much of my job has been identifying “pain points” and “friction” so that users of technology can have a “seamless experience.”"
+      ]
+    },
+    {
+      section: "writing",
       added: "2026-12-26",
       kicker: "Essay",
       title: "Denial of service: what’s worse than a flood?",
