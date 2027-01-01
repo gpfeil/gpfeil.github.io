@@ -29,6 +29,13 @@ window.READING = {
   },
   items: [
     {
+      added: "2026-12-29", kind: "article",
+      title: "Agile and the Long Crisis of Software",
+      url: "https://logicmag.io/clouds/agile-and-the-long-crisis-of-software/",
+      source: "Miriam Posner, <em>Logic</em>, issue 16, “Clouds,” Mar 27, 2022",
+      why: "I’m so looking forward to reading Posner’s new book on supply chains, <em>Seeing Like a Supply Chain</em> (Yale University Press, 2026)."
+    },
+    {
       added: "2026-12-20", kind: "regulator",
       title: "Request for Information Regarding Consumer-Facing Agentic AI",
       url: "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI",
